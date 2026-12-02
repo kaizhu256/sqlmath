@@ -158,11 +158,13 @@ file sqlmath_h - start
 
 // This function will, if lgbm_dlopen() was never called, error instead of
 // calling a NULL function-pointer, which segfaults [2026-11-29].
+// return, not goto catch_error: 3 cleanups free through LGBM pointers still
+// NULL [review 2026-11-30]; every site asserts before allocating.
 #define LGBM_ASSERT_DLOPEN() \
     if (lgbm_library == NULL) { \
         sqlite3_result_error(context, \
             "lgbm - library not loaded - call lgbm_dlopen() first", -1); \
-        goto catch_error; \
+        return; \
     }
 
 #define LGBM_ASSERT_OK() \
@@ -2645,7 +2647,6 @@ SQLMATH_FUNC static void sql2_lgbm_datasetcreatefromtable_final0(
         }
     }
     // dataset - init
-    LGBM_ASSERT_DLOPEN();
     errcode = LGBM_DatasetCreateFromMat(        //
         dblwin_body,            // const void *data,
         C_API_DTYPE_FLOAT64,    // int data_type,
@@ -2704,6 +2705,8 @@ SQLMATH_FUNC static void sql2_lgbm_datasetcreatefromtable_step0(
             "lgbm_datasetcreatefromtable - wrong number of arguments", -1);
         return;
     }
+    // Asserted here, before a row is stored, so final0 leaves by nbody == 0.
+    LGBM_ASSERT_DLOPEN();
     DOUBLEWIN_AGGREGATE_CONTEXT(sizeof(AggLgbmDataset) / sizeof(double) + 1);
     if (dblwin->nbody == 0) {
         // dblwin - init ncol
