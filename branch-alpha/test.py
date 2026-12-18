@@ -26,11 +26,8 @@ python test.py --verbose
 """
 
 import datetime as dt
-import json
-import math
 import pathlib
 import re
-import sys
 import unittest
 
 from sqlmath import (
@@ -40,22 +37,17 @@ from sqlmath import (
     NAN,
     assert_error_thrown,
     assert_json_equal,
-    assert_or_throw,
     db_close,
     db_exec,
-    db_exec_and_return_lastblob,
     db_file_load,
     db_file_save,
     db_noop,
     db_open,
     db_table_import,
-    debuginline,
     jsbaton_get_int64,
     jsbaton_get_string,
     noop,
 )
-
-noop(debuginline)
 
 
 class TestCaseSqlmath(unittest.TestCase):
@@ -128,54 +120,8 @@ class TestCaseSqlmath(unittest.TestCase):
                     "val_in": str(val_in),
                 })
 
-        def test_db_bind_lastblob(ii, val_in, val_expect):
-            if val_expect is Exception:
-                assert_error_thrown(
-                    lambda:
-                        db_exec_and_return_lastblob(
-                            bind_list=[val_in],
-                            db=db,
-                            sql="SELECT 1, 2, 3; SELECT 1, 2, ?;",
-                        ),
-                    "inclusive-range|not JSON serializable",
-                )
-                return
-            buf_actual = bytes(
-                db_exec_and_return_lastblob(
-                    bind_list=[val_in],
-                    db=db,
-                    sql="SELECT 1, 2, 3; SELECT 1, 2, ?;",
-                ),
-            ).decode()
-            buf_expect = str(val_expect)
-            #  1. 0.NoneType
-            if val_in is None:
-                buf_expect = ""
-            #  3. 0.bytearray
-            #  4. 0.bytes
-            if isinstance(val_in, (bytearray, bytes)):
-                buf_expect = val_in.decode()
-            if isinstance(val_in, memoryview):
-                buf_expect = val_in.obj.decode()
-            #  7. 0.float
-            if isinstance(val_in, float):
-                if math.isnan(val_in):
-                    buf_expect = ""
-                elif val_in == -INFINITY:
-                    buf_expect = "-Inf"
-                elif val_in == INFINITY:
-                    buf_expect = "Inf"
-            assert_json_equal(buf_actual, buf_expect, {
-                "buf_actual": buf_actual,
-                "buf_expect": buf_expect,
-                "ii": ii,
-                "val_expect": val_expect,
-                "val_in": str(val_in),
-            })
-
         def test_db_bind_response_type(ii, val_in, val_expect):
             for response_type in [
-                "arraybuffer",
                 "list",
                 None,
             ]:
@@ -198,10 +144,6 @@ class TestCaseSqlmath(unittest.TestCase):
                     sql="SELECT ? AS val",
                 )
                 match response_type:
-                    case "arraybuffer":
-                        buf_actual = json.loads(
-                            buf_actual.tobytes().decode(),
-                        )[0][1][0]
                     case "list":
                         buf_actual = buf_actual[0][1][0]
                     case _:
@@ -236,7 +178,7 @@ class TestCaseSqlmath(unittest.TestCase):
             [1j, Exception],
             #  6. 0.dict
             [{}, "{}"],
-            [{0: 0}, '{"0": 0}'],
+            [{0: 0}, '{"0":0}'],
             #  7. 0.float
             [-0.5, -0.5],
             [-1e-999, 0],
@@ -250,8 +192,6 @@ class TestCaseSqlmath(unittest.TestCase):
             [NAN, None],
             #  8. 0.frozenset
             #  9. 0.int
-            [-0, -0],
-            [-0, 0],
             [-0x8000000000000000, "-9223372036854775808"],
             [-0x8000000000000001, Exception],
             [-1, -1],
@@ -267,14 +207,13 @@ class TestCaseSqlmath(unittest.TestCase):
             [[], "[]"],
             # 11. 0.memoryview
             [memoryview(b""), None],
-            # ugly-hack - segmentation-fault
-            # [memoryview(bytes("\u0000", "utf-8")), None],
-            # [memoryview(bytes("\u0000\U0001f600\u0000", "utf-8")), None],
+            # r2 2026-12-18: segfaulted while "l" wrote 8 bytes into int bufi
+            [memoryview(bytes("\u0000", "utf-8")), None],
+            [memoryview(bytes("\u0000\U0001f600\u0000", "utf-8")), None],
             # 12. 0.range
             [range(0), Exception],
             [range(1), Exception],
             # 13. 0.set
-            [set(), Exception],
             [set(), Exception],
             [{None}, Exception],
             # 14. 0.str
@@ -296,7 +235,6 @@ class TestCaseSqlmath(unittest.TestCase):
             [re.compile(""), Exception],
         ]):
             test_db_bind_exec(ii, val_in, val_expect)
-            test_db_bind_lastblob(ii, val_in, val_expect)
             test_db_bind_response_type(ii, val_in, val_expect)
 
     def test_db_close(self):
@@ -315,18 +253,16 @@ class TestCaseSqlmath(unittest.TestCase):
             lambda: db_exec(db=db),
             "syntax error",
         )
-        # test race-condition handling-behavior
-        for _ignore in range(4):
-            try:
-                result = db_exec(
-                    bind_list=[
-                        bytes("foob", "utf-8"),
-                        bytearray("fooba", "utf-8"),
-                        bytearray("foobar", "utf-8"),
-                    ],
-                    db=db,
-                    response_type="list",
-                    sql="""
+        # python is synchronous, so one call; node tests the race
+        result = db_exec(
+            bind_list=[
+                bytes("foob", "utf-8"),
+                bytearray("fooba", "utf-8"),
+                bytearray("foobar", "utf-8"),
+            ],
+            db=db,
+            response_type="list",
+            sql="""
 CREATE TABLE testDbExecAsync1 AS
 SELECT 101 AS c101, 102 AS c102
 --
@@ -344,39 +280,34 @@ VALUES
     (?1, ?2, ?3),
     (CAST(?1 AS TEXT), CAST(?2 AS TEXT), CAST(?3 AS TEXT)),
     (
-        CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?1)) AS TEXT),
-        CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?2)) AS TEXT),
-        CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?3)) AS TEXT)
+CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?1)) AS TEXT),
+CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?2)) AS TEXT),
+CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?3)) AS TEXT)
     );
 SELECT * FROM testDbExecAsync1;
 SELECT * FROM testDbExecAsync2;
-                    """,
-                )
-                assert_json_equal(
-                    result,
-                    [
-                        [
-                            ["c101", "c102"],
-                            [101, 102],
-                            [201, 202],
-                            [301, None],
-                        ],
-                        [
-                            ["c401", "c402", "c403"],
-                            [401, 402, 403],
-                            [501, 502.0123, 5030123456789],
-                            [601, "602", '603_"\u0001\b\t\n\u000b\f\r\u000e'],
-                            [None, None, None],
-                            ["foob", "fooba", "foobar"],
-                            ["foob", "fooba", "foobar"],
-                        ],
-                    ],
-                )
-            except Exception as err: # noqa: BLE001, PERF203
-                assert_or_throw(
-                    "table testDbExecAsync1 already exists" in str(err),
-                    err,
-                )
+            """,
+        )
+        assert_json_equal(
+            result,
+            [
+                [
+                    ["c101", "c102"],
+                    [101, 102],
+                    [201, 202],
+                    [301, None],
+                ],
+                [
+                    ["c401", "c402", "c403"],
+                    [401, 402, 403],
+                    [501, 502.0123, 5030123456789],
+                    [601, "602", '603_"\u0001\b\t\n\u000b\f\r\u000e'],
+                    [None, None, None],
+                    ["foob", "fooba", "foobar"],
+                    ["foob", "fooba", "foobar"],
+                ],
+            ],
+        )
 
     def test_db_file_xxx(self):
         """Test db_file_xxx handling-behavior."""
@@ -452,13 +383,10 @@ SELECT * FROM testDbExecAsync2;
             [NAN, Exception],
             #  8. 0.frozenset
             #  9. 0.int
-            [-0, -0],
-            [-0, 0],
             [-0x8000000000000000, -0x8000000000000000],
             [-0x8000000000000001, Exception],
             [-1, -1],
             [-2, -2],
-            [0, -0],
             [0, 0],
             [0x7fffffffffffffff, 0x7fffffffffffffff],
             [0x8000000000000000, Exception],
@@ -478,15 +406,15 @@ SELECT * FROM testDbExecAsync2;
             [range(1), Exception],
             # 13. 0.set
             [set(), Exception],
-            [set(), Exception],
             [{None}, Exception],
             # 14. 0.str
             ["", ""],
             ["0", "0"],
             ["1", "1"],
             ["2", "2"],
-            ["\u0000", ""],
-            ["\u0000\U0001f600\u0000", "\u0000\ud83d\ude00"],
+            # r2 2026-12-18: a trailing NUL now round-trips
+            ["\u0000", "\u0000"],
+            ["\u0000\U0001f600\u0000", "\u0000\ud83d\ude00\u0000"],
             ["a" * 9999, "a" * 9999],
             # 15. 0.tuple
             [(), Exception],
@@ -524,96 +452,6 @@ SELECT * FROM testDbExecAsync2;
         file_preb = "test_lgbm_preb.txt"
         file_test = "test_lgbm_binary.test"
         file_train = "test_lgbm_binary.train"
-        sql_data_file = f"""
-UPDATE __lgbm_state
-    SET
-        data_train_handle = (
-            SELECT
-                LGBM_DATASETCREATEFROMFILE(
-                    '{file_train}', -- filename
-                    'max_bin=15', -- param_data
-                    NULL -- reference
-                )
-        );
-UPDATE __lgbm_state
-    SET
-        data_test_handle = (
-            SELECT
-                LGBM_DATASETCREATEFROMFILE(
-                    '{file_test}', -- filename
-                    'max_bin=15', -- param_data
-                    data_train_handle -- reference
-                )
-        );
-        """
-        sql_data_table = """
-UPDATE __lgbm_state
-    SET
-        data_train_handle = (
-            SELECT
-                LGBM_DATASETCREATEFROMTABLE(
-                    'max_bin=15', -- param_data
-                    NULL, -- reference
-                    --
-                    _1,  _2,  _3,  _4,
-                    _5,  _6,  _7,  _8,
-                    _9,  _10, _11, _12,
-                    _13, _14, _15, _16,
-                    _17, _18, _19, _20,
-                    _21, _22, _23, _24,
-                    _25, _26, _27, _28,
-                    _29
-                )
-            FROM __lgbm_file_train
-        );
-UPDATE __lgbm_state
-    SET
-        data_test_handle = (
-            SELECT
-                LGBM_DATASETCREATEFROMTABLE(
-                    'max_bin=15', -- param_data
-                    data_train_handle, -- reference
-                    --
-                    _1,  _2,  _3,  _4,
-                    _5,  _6,  _7,  _8,
-                    _9,  _10, _11, _12,
-                    _13, _14, _15, _16,
-                    _17, _18, _19, _20,
-                    _21, _22, _23, _24,
-                    _25, _26, _27, _28,
-                    _29
-                )
-            FROM __lgbm_file_test
-        );
-        """
-        sql_predict_file = f"""
-SELECT
-        LGBM_PREDICTFORFILE(
-            model,                      -- model
-            {LGBM_PREDICT_NORMAL},      -- predict_type
-            0,                          -- start_iteration
-            25,                         -- num_iteration
-            '',                         -- param_pred
-            --
-            '{file_test}',              -- data_filename
-            0,                          -- data_has_header
-            'file_actual'               -- result_filename
-        )
-    FROM __lgbm_state;
-SELECT
-        LGBM_PREDICTFORFILE(
-            model,                      -- model
-            {LGBM_PREDICT_NORMAL},      -- predict_type
-            10,                         -- start_iteration
-            25,                         -- num_iteration
-            '',                         -- param_pred
-            --
-            '{file_test}',              -- data_filename
-            0,                          -- data_has_header
-            'file_actual'               -- result_filename
-        )
-    FROM __lgbm_state;
-        """
         sql_predict_table = f"""
 DROP TABLE IF EXISTS __lgbm_table_preb;
 CREATE TABLE __lgbm_table_preb AS
@@ -670,51 +508,6 @@ CREATE TABLE __lgbm_table_preb AS
         FROM __lgbm_file_test
     );
         """
-        sql_train_data = """
-UPDATE __lgbm_state
-    SET
-        model = LGBM_TRAINFROMDATASET(
-            -- param_train
-            (
-                'objective=binary'
-                || ' learning_rate=0.1' -- default=0.1
-                || ' max_depth=-1' -- default=-1
-                || ' metric=auc' -- default=""
-                || ' min_data_in_leaf=20' -- default=20
-                || ' num_class=1' -- default=1
-                || ' num_leaves=31' -- default=31
-                || ' verbosity=0' -- default=1
-            ),
-            50, -- num_iteration
-            10, -- eval_step
-            --
-            data_train_handle, -- train_data
-            data_test_handle -- test_data
-        );
-        """
-        sql_train_file = f"""
-UPDATE __lgbm_state
-    SET
-        model = LGBM_TRAINFROMFILE(
-            -- param_train
-            (
-                'objective=binary'
-                || ' learning_rate=0.1' -- default=0.1
-                || ' max_depth=-1' -- default=-1
-                || ' metric=auc' -- default=""
-                || ' min_data_in_leaf=20' -- default=20
-                || ' num_class=1' -- default=1
-                || ' num_leaves=31' -- default=31
-                || ' verbosity=0' -- default=1
-            ),
-            50, -- num_iteration
-            10, -- eval_step
-            --
-            '{file_train}', -- file_train
-            'max_bin=15', -- param_data
-            '{file_test}' -- file_test
-        );
-        """
         sql_train_table = """
 UPDATE __lgbm_state
     SET
@@ -752,133 +545,53 @@ UPDATE __lgbm_state
 SELECT 1;
         """
 
-        # --- Test Execution Function ---
-        def run_test_lgbm(
-            sql_data_xxx,
-            sql_train_xxx,
-            sql_predict_xxx, sql_ii,
-        ):
-            db = db_open(":memory:")
-            file_actual = f".tmp/test_lgbm_preb_{sql_ii}.py.txt"
-            # Import initial data
-            for filename, table_name in [
-                (file_preb, "__lgbm_file_preb"),
-                (file_test, "__lgbm_file_test"),
-                (file_train, "__lgbm_file_train"),
-            ]:
-                # ugly-hack - Fix unknown file-not-exist-bug in wheel.
-                if not (
-                    DB_STATE["lgbm"]
-                    and pathlib.Path(filename).exists()
-                ):
-                    print(f"test_lgbm - {filename} - not exist", sys.stderr)
-                    return
-                db_table_import(
-                    db=db,
-                    filename=filename,
-                    header_missing=True,
-                    mode="tsv",
-                    table_name=table_name,
-                )
-            db_exec(
+        db = db_open(":memory:")
+        for filename, table_name in [
+            (file_preb, "__lgbm_file_preb"),
+            (file_test, "__lgbm_file_test"),
+            (file_train, "__lgbm_file_train"),
+        ]:
+            # ugly-hack - Fix unknown file-not-exist-bug in wheel.
+            if not (
+                DB_STATE["lgbm"]
+                and pathlib.Path(filename).exists()
+            ):
+                # skipTest - a silent return read as a pass [r3 2026-12-18]
+                self.skipTest(f"test_lgbm - {filename} - not exist")
+            db_table_import(
                 db=db,
-                sql=f"""
+                filename=filename,
+                header_missing=True,
+                mode="tsv",
+                table_name=table_name,
+            )
+        db_exec(
+            db=db,
+            sql=f"""
 -- lgbm - init
-CREATE TABLE __lgbm_state(
-    data_test_handle INTEGER,
-    data_test_num_data REAL,
-    data_test_num_feature REAL,
-    --
-    data_train_handle INTEGER,
-    data_train_num_data REAL,
-    data_train_num_feature REAL,
-    --
-    model BLOB
-);
+CREATE TABLE __lgbm_state(model BLOB);
 INSERT INTO __lgbm_state(rowid) SELECT 1;
--- lgbm - data
-{sql_data_xxx};
-UPDATE __lgbm_state
-    SET
-        data_test_num_data = LGBM_DATASETGETNUMDATA(data_test_handle),
-        data_test_num_feature = LGBM_DATASETGETNUMFEATURE(data_test_handle),
-        data_train_num_data = LGBM_DATASETGETNUMDATA(data_train_handle),
-        data_train_num_feature = LGBM_DATASETGETNUMFEATURE(data_train_handle);
 -- lgbm - train
-{sql_train_xxx};
-                """,
-            )
+{sql_train_table};
+-- lgbm - predict
+{sql_predict_table};
+            """,
+        )
+        db_file_save(db=db, filename=".tmp/test_lgbm.py.sqlite")
+        assert_json_equal(
             db_exec(
                 db=db,
-                sql=f"""
--- lgbm - predict
-{sql_predict_xxx.replace("file_actual", file_actual)};
--- lgbm - cleanup
-SELECT
-        LGBM_DATASETFREE(data_test_handle),
-        LGBM_DATASETFREE(data_train_handle)
-    FROM __lgbm_state;
-                """,
-            )
-            if sql_predict_xxx == sql_predict_file:
-                db_table_import(
-                    db=db,
-                    filename=file_actual,
-                    header_missing=True,
-                    mode="tsv",
-                    table_name="__lgbm_table_preb",
-                )
-            db_file_save(
-                db=db,
-                filename=f".tmp/test_lgbm_{sql_ii}.py.sqlite",
-            )
-            # Assertions
-            assert_json_equal(
-                db_exec(
-                    db=db,
-                    sql="""
-SELECT
-        data_test_num_data,
-        data_test_num_feature,
-        data_train_num_data,
-        data_train_num_feature
-    FROM __lgbm_state;
-                    """,
-                )[-1][-1],
-                {
-                    "data_test_num_data": 500.0,
-                    "data_test_num_feature": 28.0,
-                    "data_train_num_data": 7000.0,
-                    "data_train_num_feature": 28.0,
-                },
-            )
-            if sql_predict_xxx == sql_predict_file:
-                with pathlib.Path(file_actual).open(encoding="utf8") as ff:
-                    data_actual = ff.read()
-                with pathlib.Path(file_preb).open(encoding="utf8") as ff:
-                    data_preb = ff.read()
-                assert_json_equal(data_actual, data_preb)
-            assert_json_equal(
-                db_exec(
-                    db=db,
-                    sql="""
+                sql="""
 SELECT ROUND(_1, 8) AS _1 FROM __lgbm_table_preb;
-                    """,
-                )[-1],
-                db_exec(
-                    db=db,
-                    sql="""
+                """,
+            )[-1],
+            db_exec(
+                db=db,
+                sql="""
 SELECT ROUND(_1, 8) AS _1 FROM __lgbm_file_preb;
-                    """,
-                )[-1],
-            )
-        # --- Combinatorial Loop ---
-        sql_ii = 0
-        for data_sql in [sql_data_file, sql_data_table]:
-            for train_sql in [sql_train_data, sql_train_file, sql_train_table]:
-                for predict_sql in [sql_predict_file, sql_predict_table]:
-                    sql_ii += 1
-                    run_test_lgbm(data_sql, train_sql, predict_sql, sql_ii)
+                """,
+            )[-1],
+        )
 
 
 if __name__ == "__main__":

@@ -22,8 +22,7 @@
 """
 setup.py.
 
-npm_config_mode_debug2=1 python setup.py build_ext && python setup.py test
-python setup.py bdist_wheel
+npm_config_mode_debug=1 python setup.py build_ext && python setup.py test
 python setup.py build_ext
 """
 
@@ -93,8 +92,6 @@ async def build_ext_async():
                     return
         if npm_config_mode_debug and is_win32:
             arg_list += ["/W3"]
-        elif npm_config_mode_debug:
-            arg_list += cflag_wall_list
         elif is_win32 and cdefine == "SRC_SQLMATH_BASE":
             arg_list += [
                 "/W4",
@@ -105,7 +102,7 @@ async def build_ext_async():
                 "/W2",
                 "/WX",
             ]
-        elif cdefine == "SRC_SQLMATH_BASE":
+        elif npm_config_mode_debug or cdefine == "SRC_SQLMATH_BASE":
             arg_list += cflag_wall_list
         else:
             arg_list += cflag_wno_list
@@ -266,8 +263,6 @@ async def build_ext_async():
     cc_ccshared = sysconfig.get_config_var("CCSHARED") or ""
     cc_cflags = sysconfig.get_config_var("CFLAGS") or ""
     cc_compiler = sysconfig.get_config_var("CC") or ""
-    if sys.platform == "linux" and cc_compiler.startswith("gcc"):
-        cc_compiler += " -ldl"
     cc_ldflags = sysconfig.get_config_var("LDFLAGS") or ""
     cc_ldshared = sysconfig.get_config_var("LDSHARED") or ""
     is_win32 = sys.platform == "win32"
@@ -278,8 +273,8 @@ async def build_ext_async():
     path_prefix = sysconfig.get_config_var("prefix")
     path_prefix_base = sys.base_exec_prefix
     path_library = [
-        f"{sysconfig.get_config_var('prefix')}{os.sep}libs",
-        sysconfig.get_config_var("prefix"),
+        f"{path_prefix}{os.sep}libs",
+        path_prefix,
     ]
     npm_config_mode_debug = os.getenv("npm_config_mode_debug") # noqa: SIM112
     #
@@ -292,11 +287,11 @@ async def build_ext_async():
     #
     # build_ext - virtualenv
     for arr in [path_include, path_library]:
-        for path in arr:
-            if path_prefix_base != path_prefix:
-                path2 = path.replace(path_prefix, path_prefix_base)
-                if path2 not in arr:
-                    arr.append(path2)
+        for path in arr[:]:
+            # equal prefixes give path2 == path, already in arr
+            path2 = path.replace(path_prefix, path_prefix_base)
+            if path2 not in arr:
+                arr.append(path2)
     # build_ext - compile .obj file
     await asyncio.gather(*[
         build_ext_obj(cdefine)
@@ -309,18 +304,12 @@ async def build_ext_async():
     #
     # build_ext - link c-extension
 # https://github.com/kaizhu256/sqlmath/actions/runs/4886979281/jobs/8723014944
-    await asyncio.gather(*[
-        link_ext_obj(file_lib)
-        for file_lib in [
-            FILE_LIB_SQLMATH,
-        ]
-    ])
+    await link_ext_obj(FILE_LIB_SQLMATH)
 
 
 def build_pkg_info():
     """This function will build PKG-INFO."""
     # https://packaging.python.org/en/latest/specifications/core-metadata/#core-metadata
-    toml = ""
     with pathlib.Path("pyproject.toml").open(encoding="utf-8") as file1:
         toml = file1.read()
     data = ""
@@ -334,14 +323,10 @@ def build_pkg_info():
                 data += f"Author: {match[2]}\n"
             case "description":
                 data += f"Summary: {match[2]}\n"
-            case "license":
-                data += f"{match[1].capitalize()}: {match[2]}\n"
-            case "name":
+            case "license" | "name" | "version":
                 data += f"{match[1].capitalize()}: {match[2]}\n"
             case "requires-python":
                 data += f"Requires-Python: {match[2]}\n"
-            case "version":
-                data += f"{match[1].capitalize()}: {match[2]}\n"
     for match in re.finditer(
         '\n    "(.*? :: .*)"',
         toml,
@@ -372,7 +357,7 @@ def build_sdist(sdist_directory, config_settings=None):
     https://peps.python.org/pep-0517/#build-sdist
     """
     assert_or_throw(
-        config_settings is None or config_settings == {},
+        not config_settings,
         config_settings,
     )
     # build PKG-INFO
@@ -380,7 +365,6 @@ def build_sdist(sdist_directory, config_settings=None):
     # init sdist_directory
     sdist_directory = pathlib.Path(sdist_directory).resolve()
     # init file_sdist
-    name_version = ""
     with pathlib.Path("pyproject.toml").open(encoding="utf-8") as file1:
         toml = file1.read()
         name_version = (
@@ -392,7 +376,6 @@ def build_sdist(sdist_directory, config_settings=None):
     print(f"setup.py sdist - building file {file_sdist}")
     # Copy files from MANIFEST.in to dir_tmp and create tarball.
     with tempfile.TemporaryDirectory() as dir_tmp:
-        script = ""
         with pathlib.Path("MANIFEST.in").open(encoding="utf-8") as file1:
             script = file1.read()
         script = "\n".join(
@@ -412,7 +395,6 @@ def build_sdist(sdist_directory, config_settings=None):
         cp '{dir_tmp}/out.tgz' '{file_sdist}'
         )
         """
-        file_tmp = ""
         with tempfile.NamedTemporaryFile(
             "w",
             delete=False,
@@ -430,7 +412,7 @@ def build_sdist(sdist_directory, config_settings=None):
 def build_wheel(
     wheel_directory,
     config_settings=None,
-    metadata_directory=None,
+    metadata_directory=None, # noqa: ARG001
 ):
     """
     `build_wheel`: build a wheel in the folder and return the basename.
@@ -438,10 +420,9 @@ def build_wheel(
     https://peps.python.org/pep-0517/#build-wheel
     """
     assert_or_throw(
-        config_settings is None or config_settings == {},
+        not config_settings,
         config_settings,
     )
-    noop(metadata_directory)
     wheel_directory = pathlib.Path(wheel_directory).resolve()
     #
     # build c-extension
@@ -464,7 +445,7 @@ def build_wheel(
     tag_platform = re.sub("\\W", "_", sysconfig.get_platform())
     #
     # build file_wheel
-    file_wheel = pathlib.Path(wheel_directory) / (
+    file_wheel = wheel_directory / (
         f"sqlmath-{__version__}-{tag_python}-{tag_abi}-{tag_platform}.whl"
     )
     with zipfile.ZipFile(file_wheel, "w", zipfile.ZIP_DEFLATED) as file_zip:
@@ -501,15 +482,6 @@ Tag: {tag_python}-{tag_abi}-{tag_platform}
         data_record += f"{dir_distinfo}/RECORD,,"
         file_zip.writestr(f"{dir_distinfo}/RECORD", data_record)
     return file_wheel.name
-
-
-def debuginline(*argv):
-    """This function will print <argv> to stderr and then return <argv>[0]."""
-    arg0 = argv[0] if argv else None
-    print("\n\ndebuginline", file=sys.stderr)
-    print(*argv, file=sys.stderr)
-    print("\n", file=sys.stderr)
-    return arg0
 
 
 def env_vcvarsall():
@@ -581,43 +553,25 @@ def lib_platform_arch_ext():
         .replace("amd64", "x64")
         .replace("x86_64", "x64")
     )
-    lib_platform = sys.platform
-    lib_ext = "so"
-    if lib_platform == "darwin":
-        lib_ext = "dylib"
-    if lib_platform == "win32":
-        lib_ext = "dll"
-    return f"{lib_platform}_{lib_arch}.{lib_ext}"
+    lib_ext = {"darwin": "dylib", "win32": "dll"}.get(sys.platform, "so")
+    return f"{sys.platform}_{lib_arch}.{lib_ext}"
 
 
 def main():
     """This function will run main-program."""
     match sys.argv[1]:
-        case "bdist_wheel":
-            build_wheel("dist")
         case "build_ext":
             build_ext()
         case "build_pkg_info":
             build_pkg_info()
-        case "env_vcvarsall":
-            env = env_vcvarsall()
-            print(json.dumps(env, indent=4))
         case "sdist":
             build_sdist("dist")
         case "test":
-            subprocess.run(["python", "test.py", "--verbose"], check=True)
+            subprocess.run(
+                [sys.executable, "test.py", "--verbose"], check=True,
+            )
         case _:
-            raise_setup_error(sys.argv)
-
-
-def noop(*args, **kwargs): # noqa: ARG001
-    """This function will do nothing."""
-    return
-
-
-def raise_setup_error(*args, **kwargs):
-    """This function will raise SetupError."""
-    raise SetupError({args, kwargs})
+            raise SetupError(sys.argv)
 
 
 class SetupError(Exception):
