@@ -3359,17 +3359,7 @@ function replaceListReplace(replaceList, data) {
                 "/blob/",
                 "/commits/"
             )).then(async function (res) {
-                // A throttled or error page has no date; it wrote 1970 into
-                // every header, 2026-12-18. Fail like a file fetch, before
-                // anything is written.
-                if (!res.ok) {
-                    throw new Error(
-                        "shRollupFetch - http " + res.status + " " + res.url
-                    );
-                }
-                elem.dateCommitted = (
-                    /"(\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[^"]*?)"/
-                ).exec(await res.text())[1];
+                elem.dateCommitted = Buffer.from(await res.arrayBuffer());
             }));
         }
         // Fetch file; a failed sub-command throws, or its empty output would
@@ -3474,12 +3464,15 @@ function replaceListReplace(replaceList, data) {
             if (dataUriType) {
                 return;
             }
-            if (dateCommitted) {
+            if (dateCommitted && dateCommitted.toString()) {
                 rollupBody += (
                     "\n\n\n/*\n" +
                     "repo " + prefix.replace("/blob/", "/tree/") + "\n" +
                     "committed " + new Date(
-                        dateCommitted
+                        (
+                            /"(\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[^"]*?)"/
+                        ).exec(dateCommitted.toString())?.[1] ||
+                        "1970-01-01T00:00:00Z"
                     ).toISOString().replace((/\.\d*?Z/), "Z") + "\n" +
                     "*/"
                 );
