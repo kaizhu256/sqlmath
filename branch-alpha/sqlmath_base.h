@@ -174,7 +174,7 @@ shRollupFetch
 
 /*
 repo https://github.com/madler/zlib/tree/v1.3.1
-committed 2024-01-22T18:14:31Z
+committed 1970-01-01T00:00:00Z
 */
 
 
@@ -2672,7 +2672,7 @@ ZEXTERN int            ZEXPORTVA gzvprintf(gzFile file,
 
 /*
 repo https://github.com/intel/tinycrypt/tree/v0.2.8
-committed 2017-08-29T21:21:56Z
+committed 1970-01-01T00:00:00Z
 */
 
 
@@ -3287,7 +3287,7 @@ static void tc_sha256_compress(unsigned int *iv, const uint8_t *data)
 
 /*
 repo https://github.com/lightgbm-org/LightGBM/tree/v4.7.0
-committed 2026-07-18T20:10:03Z
+committed 1970-01-01T00:00:00Z
 */
 
 
@@ -5335,7 +5335,7 @@ LGBM_DLSYM(LGBM_GetMaxThreads);
 
 /*
 repo https://github.com/nodejs/node/tree/v10.22.1
-committed 2020-09-08T23:55:04Z
+committed 1970-01-01T00:00:00Z
 */
 
 
@@ -6708,7 +6708,7 @@ The externally maintained libraries used by Node.js are:
 
 /*
 repo https://github.com/nodejs/node/tree/v10.24.1
-committed 2021-04-04T20:08:54Z
+committed 1970-01-01T00:00:00Z
 */
 
 

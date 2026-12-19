@@ -7,6 +7,9 @@
 - sqlite - Add similar error-handling from builtin-sql-function PERCENTILE() into custom-sql-function QUANTILE().
 - none
 
+# v2026.12.30
+- none
+
 # v2026.11.29
 - sqlmath - win_sinefit2 drops dead keys mrr, vrr, rra; window step 3 -> 2, blob layout changed.
 - sqlmath - bugfix - win_sinefit2 sine fits residuals of the current window line, not each point's insertion-time line.

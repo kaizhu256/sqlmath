@@ -26,7 +26,7 @@ npm_config_mode_debug=1 python setup.py build_ext && python setup.py test
 python setup.py build_ext
 """
 
-__version__ = "2026.11.29"
+__version__ = "2026.12.30"
 
 import asyncio
 import base64

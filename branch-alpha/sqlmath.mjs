@@ -61,7 +61,7 @@ const SQLITE_OPEN_URI = 0x00000040;             /* Ok for sqlite3_open_v2() */
 
 const DB_EXEC_PROFILE_DICT = {}; //jslint-ignore-line
 const DB_STATE = {};
-const version = "v2026.11.29";
+const version = "v2026.12.30";
 let DB_EXEC_PROFILE_MODE;
 let IS_BROWSER;
 let SQLMATH_EXE;
