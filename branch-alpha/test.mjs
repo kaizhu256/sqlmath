@@ -592,6 +592,18 @@ jstestDescribe((
                 sql: undefined
             });
         }, "syntax error");
+        // an empty sqlite message still fails [squash review 2026-12-19]
+        await assertErrorThrownAsync(function () {
+            return dbExecAsync({
+                db,
+                sql: (
+                    "CREATE TEMP TABLE tt1(a);" +
+                    " CREATE TEMP TRIGGER tr1 BEFORE INSERT ON tt1" +
+                    " BEGIN SELECT RAISE(ABORT, ''); END;" +
+                    " INSERT INTO tt1 VALUES (1);"
+                )
+            });
+        }, "^\\?");
         // test race-condition handling-behavior
         Array.from(new Array(4)).forEach(async function () {
             let result;

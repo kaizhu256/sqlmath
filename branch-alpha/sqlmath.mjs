@@ -1026,7 +1026,7 @@ async function dbTableImportAsync({
         });
     }
     // headerMissing
-    if (headerMissing && rowList.length > 0) {
+    if (headerMissing && rowList.length > 0 && Array.isArray(rowList[0])) {
         rowList.unshift(Array.from(rowList[0]).map(function (ignore, ii) {
             return String(ii + 1);
         }));
@@ -1604,6 +1604,10 @@ function waitAsync(timeout) {
 await sqlmathInit();
 sqlmathInit(); // coverage-hack
 
+// REVIEWED 2026-12-19 squash review, KEPT: zero-arg IDATEFROM() now errors
+// (base read argv[0] unguarded); a failed LGBM_DLOPEN rejects later opens;
+// an unterminated csv quote throws; test rows CASTREALORNULL(1e999), COPYBLOB
+// dropped, behaviour unchanged.
 // REVIEWED 2026-12-18 review loop r8, KEPT: a whole Number other than 0 and 1
 // binds REAL (2 -> "2.0" as text) - changing it is a behaviour change plus a
 // branch; dbFileLoadAsync of a missing file creates it (betadog_tos cold start

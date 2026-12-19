@@ -1345,6 +1345,10 @@ SQLMATH_API void jsbatonSetErrmsg(
     va_start(argptr, format);
     vsnprintf(buf, SIZEOF_ERRMSG, format, argptr);
     va_end(argptr);
+    // an empty message would read as success [squash review 2026-12-19]
+    if (buf[0] == '\x00') {
+        buf[0] = '?';
+    }
 }
 
 SQLMATH_API void jsonResultDoublearray(

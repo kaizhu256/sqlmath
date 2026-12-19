@@ -150,11 +150,11 @@ body {
  </td>
  <td style="text-align: right;">
    100.00 %<br>
-  1678 / 1678
+  1682 / 1682
  </td>
  <td style="text-align: right;">
   <br>
-  0 / 1678
+  0 / 1682
  </td>
  </tr>
 </tbody>
@@ -247,35 +247,35 @@ body {
 <pre><span class="lineno"><a href="#line_82" id="line_82">   82.</a></span><span class="count    ">      1</span><span>let sqlMessageId = 0;</span></pre>
 <pre><span class="lineno"><a href="#line_83" id="line_83">   83.</a></span><span class="count    ">      1</span><span>let sqlWorker;</span></pre>
 <pre><span class="lineno"><a href="#line_84" id="line_84">   84.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_85" id="line_85">   85.</a></span><span class="count    ">     98</span><span>async function assertErrorThrownAsync(asyncFunc, regexp) {</span></pre>
-<pre><span class="lineno"><a href="#line_86" id="line_86">   86.</a></span><span class="count    ">     98</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_87" id="line_87">   87.</a></span><span class="count    ">     98</span><span>// This function will assert calling &lt;asyncFunc&gt; throws an error.</span></pre>
-<pre><span class="lineno"><a href="#line_88" id="line_88">   88.</a></span><span class="count    ">     98</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_89" id="line_89">   89.</a></span><span class="count    ">     98</span><span>    let err;</span></pre>
-<pre><span class="lineno"><a href="#line_90" id="line_90">   90.</a></span><span class="count    ">     98</span><span>    try {</span></pre>
+<pre><span class="lineno"><a href="#line_85" id="line_85">   85.</a></span><span class="count    ">     99</span><span>async function assertErrorThrownAsync(asyncFunc, regexp) {</span></pre>
+<pre><span class="lineno"><a href="#line_86" id="line_86">   86.</a></span><span class="count    ">     99</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_87" id="line_87">   87.</a></span><span class="count    ">     99</span><span>// This function will assert calling &lt;asyncFunc&gt; throws an error.</span></pre>
+<pre><span class="lineno"><a href="#line_88" id="line_88">   88.</a></span><span class="count    ">     99</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_89" id="line_89">   89.</a></span><span class="count    ">     99</span><span>    let err;</span></pre>
+<pre><span class="lineno"><a href="#line_90" id="line_90">   90.</a></span><span class="count    ">     99</span><span>    try {</span></pre>
 <pre><span class="lineno"><a href="#line_91" id="line_91">   91.</a></span><span class="count    ">      1</span><span>        await asyncFunc();</span></pre>
-<pre><span class="lineno"><a href="#line_92" id="line_92">   92.</a></span><span class="count    ">     97</span><span>    } catch (errCaught) {</span></pre>
-<pre><span class="lineno"><a href="#line_93" id="line_93">   93.</a></span><span class="count    ">     97</span><span>        err = errCaught;</span></pre>
-<pre><span class="lineno"><a href="#line_94" id="line_94">   94.</a></span><span class="count    ">     97</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_95" id="line_95">   95.</a></span><span class="count    ">     98</span><span>    assertOrThrow(err, "No error thrown.");</span></pre>
-<pre><span class="lineno"><a href="#line_96" id="line_96">   96.</a></span><span class="count    ">     98</span><span>    assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_97" id="line_97">   97.</a></span><span class="count    ">     95</span><span>        !regexp || new RegExp(regexp).test(err.message),</span></pre>
-<pre><span class="lineno"><a href="#line_98" id="line_98">   98.</a></span><span class="count    ">     98</span><span>        err</span></pre>
-<pre><span class="lineno"><a href="#line_99" id="line_99">   99.</a></span><span class="count    ">     98</span><span>    );</span></pre>
-<pre><span class="lineno"><a href="#line_100" id="line_100">  100.</a></span><span class="count    ">     98</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_92" id="line_92">   92.</a></span><span class="count    ">     98</span><span>    } catch (errCaught) {</span></pre>
+<pre><span class="lineno"><a href="#line_93" id="line_93">   93.</a></span><span class="count    ">     98</span><span>        err = errCaught;</span></pre>
+<pre><span class="lineno"><a href="#line_94" id="line_94">   94.</a></span><span class="count    ">     98</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_95" id="line_95">   95.</a></span><span class="count    ">     99</span><span>    assertOrThrow(err, "No error thrown.");</span></pre>
+<pre><span class="lineno"><a href="#line_96" id="line_96">   96.</a></span><span class="count    ">     99</span><span>    assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_97" id="line_97">   97.</a></span><span class="count    ">     96</span><span>        !regexp || new RegExp(regexp).test(err.message),</span></pre>
+<pre><span class="lineno"><a href="#line_98" id="line_98">   98.</a></span><span class="count    ">     99</span><span>        err</span></pre>
+<pre><span class="lineno"><a href="#line_99" id="line_99">   99.</a></span><span class="count    ">     99</span><span>    );</span></pre>
+<pre><span class="lineno"><a href="#line_100" id="line_100">  100.</a></span><span class="count    ">     99</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_101" id="line_101">  101.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_102" id="line_102">  102.</a></span><span class="count    ">  11357</span><span>function assertInt64(val) {</span></pre>
-<pre><span class="lineno"><a href="#line_103" id="line_103">  103.</a></span><span class="count    ">  11357</span><span>    // This function will assert &lt;val&gt; is within range of c99-signed-long-long.</span></pre>
-<pre><span class="lineno"><a href="#line_104" id="line_104">  104.</a></span><span class="count    ">  11357</span><span>    val = BigInt(val);</span></pre>
-<pre><span class="lineno"><a href="#line_105" id="line_105">  105.</a></span><span class="count    ">  11357</span><span>    if (!(</span></pre>
-<pre><span class="lineno"><a href="#line_106" id="line_106">  106.</a></span><span class="count    ">  11353</span><span>        -9_223_372_036_854_775_808n &lt;= val &amp;&amp; val &lt;= 9_223_372_036_854_775_807n</span></pre>
+<pre><span class="lineno"><a href="#line_102" id="line_102">  102.</a></span><span class="count    ">  11364</span><span>function assertInt64(val) {</span></pre>
+<pre><span class="lineno"><a href="#line_103" id="line_103">  103.</a></span><span class="count    ">  11364</span><span>    // This function will assert &lt;val&gt; is within range of c99-signed-long-long.</span></pre>
+<pre><span class="lineno"><a href="#line_104" id="line_104">  104.</a></span><span class="count    ">  11364</span><span>    val = BigInt(val);</span></pre>
+<pre><span class="lineno"><a href="#line_105" id="line_105">  105.</a></span><span class="count    ">  11364</span><span>    if (!(</span></pre>
+<pre><span class="lineno"><a href="#line_106" id="line_106">  106.</a></span><span class="count    ">  11360</span><span>        -9_223_372_036_854_775_808n &lt;= val &amp;&amp; val &lt;= 9_223_372_036_854_775_807n</span></pre>
 <pre><span class="lineno"><a href="#line_107" id="line_107">  107.</a></span><span class="count    ">      8</span><span>    )) {</span></pre>
 <pre><span class="lineno"><a href="#line_108" id="line_108">  108.</a></span><span class="count    ">      8</span><span>        throw new Error(</span></pre>
 <pre><span class="lineno"><a href="#line_109" id="line_109">  109.</a></span><span class="count    ">      8</span><span>            `integer ${val} outside signed-64-bit inclusive-range` +</span></pre>
 <pre><span class="lineno"><a href="#line_110" id="line_110">  110.</a></span><span class="count    ">      8</span><span>            " -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807"</span></pre>
 <pre><span class="lineno"><a href="#line_111" id="line_111">  111.</a></span><span class="count    ">      8</span><span>        );</span></pre>
 <pre><span class="lineno"><a href="#line_112" id="line_112">  112.</a></span><span class="count    ">      8</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_113" id="line_113">  113.</a></span><span class="count    ">  11357</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_113" id="line_113">  113.</a></span><span class="count    ">  11364</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_114" id="line_114">  114.</a></span><span class="count    ">      1</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_115" id="line_115">  115.</a></span><span class="count    ">   3186</span><span>function assertJsonEqual(aa, bb, message) {</span></pre>
 <pre><span class="lineno"><a href="#line_116" id="line_116">  116.</a></span><span class="count    ">   3186</span><span></span></pre>
@@ -297,18 +297,18 @@ body {
 <pre><span class="lineno"><a href="#line_132" id="line_132">  132.</a></span><span class="count    ">      3</span><span>    }</span></pre>
 <pre><span class="lineno"><a href="#line_133" id="line_133">  133.</a></span><span class="count    ">   3186</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_134" id="line_134">  134.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_135" id="line_135">  135.</a></span><span class="count    ">  24353</span><span>function assertOrThrow(condition, message) {</span></pre>
-<pre><span class="lineno"><a href="#line_136" id="line_136">  136.</a></span><span class="count    ">  24353</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_137" id="line_137">  137.</a></span><span class="count    ">  24353</span><span>// This function will throw &lt;message&gt; if &lt;condition&gt; is falsy.</span></pre>
-<pre><span class="lineno"><a href="#line_138" id="line_138">  138.</a></span><span class="count    ">  24353</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_139" id="line_139">  139.</a></span><span class="count    ">     91</span><span>    if (!condition) {</span></pre>
-<pre><span class="lineno"><a href="#line_140" id="line_140">  140.</a></span><span class="count    ">     91</span><span>        throw (</span></pre>
-<pre><span class="lineno"><a href="#line_141" id="line_141">  141.</a></span><span class="count    ">     91</span><span>            (!message || typeof message === "string")</span></pre>
-<pre><span class="lineno"><a href="#line_142" id="line_142">  142.</a></span><span class="count    ">     91</span><span>            ? new Error(String(message).slice(0, 2048))</span></pre>
-<pre><span class="lineno"><a href="#line_143" id="line_143">  143.</a></span><span class="count    ">     91</span><span>            : message</span></pre>
-<pre><span class="lineno"><a href="#line_144" id="line_144">  144.</a></span><span class="count    ">     91</span><span>        );</span></pre>
-<pre><span class="lineno"><a href="#line_145" id="line_145">  145.</a></span><span class="count    ">     91</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_146" id="line_146">  146.</a></span><span class="count    ">  24353</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_135" id="line_135">  135.</a></span><span class="count    ">  24368</span><span>function assertOrThrow(condition, message) {</span></pre>
+<pre><span class="lineno"><a href="#line_136" id="line_136">  136.</a></span><span class="count    ">  24368</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_137" id="line_137">  137.</a></span><span class="count    ">  24368</span><span>// This function will throw &lt;message&gt; if &lt;condition&gt; is falsy.</span></pre>
+<pre><span class="lineno"><a href="#line_138" id="line_138">  138.</a></span><span class="count    ">  24368</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_139" id="line_139">  139.</a></span><span class="count    ">     92</span><span>    if (!condition) {</span></pre>
+<pre><span class="lineno"><a href="#line_140" id="line_140">  140.</a></span><span class="count    ">     92</span><span>        throw (</span></pre>
+<pre><span class="lineno"><a href="#line_141" id="line_141">  141.</a></span><span class="count    ">     92</span><span>            (!message || typeof message === "string")</span></pre>
+<pre><span class="lineno"><a href="#line_142" id="line_142">  142.</a></span><span class="count    ">     92</span><span>            ? new Error(String(message).slice(0, 2048))</span></pre>
+<pre><span class="lineno"><a href="#line_143" id="line_143">  143.</a></span><span class="count    ">     92</span><span>            : message</span></pre>
+<pre><span class="lineno"><a href="#line_144" id="line_144">  144.</a></span><span class="count    ">     92</span><span>        );</span></pre>
+<pre><span class="lineno"><a href="#line_145" id="line_145">  145.</a></span><span class="count    ">     92</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_146" id="line_146">  146.</a></span><span class="count    ">  24368</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_147" id="line_147">  147.</a></span><span class="count    ">      1</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_148" id="line_148">  148.</a></span><span class="count    ">      3</span><span>async function childProcessSpawn2(command, args, {</span></pre>
 <pre><span class="lineno"><a href="#line_149" id="line_149">  149.</a></span><span class="count    ">      3</span><span>    modeDebug</span></pre>
@@ -643,146 +643,146 @@ body {
 <pre><span class="lineno"><a href="#line_478" id="line_478">  478.</a></span><span class="count    ">      8</span><span>    return rowList;</span></pre>
 <pre><span class="lineno"><a href="#line_479" id="line_479">  479.</a></span><span class="count    ">      8</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_480" id="line_480">  480.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_481" id="line_481">  481.</a></span><span class="count    ">   3171</span><span>async function dbCallAsync(baton, argList, mode, db) {</span></pre>
-<pre><span class="lineno"><a href="#line_482" id="line_482">  482.</a></span><span class="count    ">   3171</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_483" id="line_483">  483.</a></span><span class="count    ">   3171</span><span>// This function will call c-function dbXxx() with given &lt;funcname&gt;</span></pre>
-<pre><span class="lineno"><a href="#line_484" id="line_484">  484.</a></span><span class="count    ">   3171</span><span>// and return [&lt;baton&gt;, ...argList].</span></pre>
-<pre><span class="lineno"><a href="#line_485" id="line_485">  485.</a></span><span class="count    ">   3171</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_486" id="line_486">  486.</a></span><span class="count    ">   3171</span><span>    let errStack;</span></pre>
-<pre><span class="lineno"><a href="#line_487" id="line_487">  487.</a></span><span class="count    ">   3171</span><span>    let funcname;</span></pre>
-<pre><span class="lineno"><a href="#line_488" id="line_488">  488.</a></span><span class="count    ">   3171</span><span>    let id;</span></pre>
-<pre><span class="lineno"><a href="#line_489" id="line_489">  489.</a></span><span class="count    ">   3171</span><span>    let profileObj;</span></pre>
-<pre><span class="lineno"><a href="#line_490" id="line_490">  490.</a></span><span class="count    ">   3171</span><span>    let profileStart;</span></pre>
-<pre><span class="lineno"><a href="#line_491" id="line_491">  491.</a></span><span class="count    ">   3171</span><span>    let result;</span></pre>
-<pre><span class="lineno"><a href="#line_492" id="line_492">  492.</a></span><span class="count    ">   3171</span><span>    let sql;</span></pre>
-<pre><span class="lineno"><a href="#line_493" id="line_493">  493.</a></span><span class="count    ">   3171</span><span>    let timeElapsed;</span></pre>
-<pre><span class="lineno"><a href="#line_494" id="line_494">  494.</a></span><span class="count    ">   3171</span><span>    // If argList contains &lt;db&gt;, then mark it as busy.</span></pre>
-<pre><span class="lineno"><a href="#line_495" id="line_495">  495.</a></span><span class="count    ">   1636</span><span>    if (mode === "modeDbExec" || mode === "modeDbFile") {</span></pre>
-<pre><span class="lineno"><a href="#line_496" id="line_496">  496.</a></span><span class="count    ">   1538</span><span>        // init db</span></pre>
-<pre><span class="lineno"><a href="#line_497" id="line_497">  497.</a></span><span class="count    ">   1538</span><span>        db = argList[0];</span></pre>
-<pre><span class="lineno"><a href="#line_498" id="line_498">  498.</a></span><span class="count    ">   1538</span><span>        assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_499" id="line_499">  499.</a></span><span class="count    ">   1538</span><span>            db.busy &gt;= 0,</span></pre>
-<pre><span class="lineno"><a href="#line_500" id="line_500">  500.</a></span><span class="count    ">   1538</span><span>            `dbCallAsync - invalid db.busy = ${db.busy}`</span></pre>
-<pre><span class="lineno"><a href="#line_501" id="line_501">  501.</a></span><span class="count    ">   1538</span><span>        );</span></pre>
-<pre><span class="lineno"><a href="#line_502" id="line_502">  502.</a></span><span class="count    ">   1538</span><span>        assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_503" id="line_503">  503.</a></span><span class="count    ">   1538</span><span>            db.ptrBox[0],</span></pre>
-<pre><span class="lineno"><a href="#line_504" id="line_504">  504.</a></span><span class="count    ">   1538</span><span>            `dbCallAsync - db is closed - ${db.filename}`</span></pre>
-<pre><span class="lineno"><a href="#line_505" id="line_505">  505.</a></span><span class="count    ">   1538</span><span>        );</span></pre>
-<pre><span class="lineno"><a href="#line_506" id="line_506">  506.</a></span><span class="count    ">   1538</span><span>        // increment db.busy</span></pre>
-<pre><span class="lineno"><a href="#line_507" id="line_507">  507.</a></span><span class="count    ">   1538</span><span>        db.busy += 1;</span></pre>
-<pre><span class="lineno"><a href="#line_508" id="line_508">  508.</a></span><span class="count    ">   1538</span><span>        // init profileObj</span></pre>
-<pre><span class="lineno"><a href="#line_509" id="line_509">  509.</a></span><span class="count    ">   1538</span><span>        if (DB_EXEC_PROFILE_MODE &amp;&amp; mode === "modeDbExec") {</span></pre>
-<pre><span class="lineno"><a href="#line_510" id="line_510">  510.</a></span><span class="count    ">   1538</span><span>            profileStart = Date.now();</span></pre>
-<pre><span class="lineno"><a href="#line_511" id="line_511">  511.</a></span><span class="count    ">   1538</span><span>            sql = String(argList[1]);</span></pre>
-<pre><span class="lineno"><a href="#line_512" id="line_512">  512.</a></span><span class="count    ">   1538</span><span>            // sql-hash - remove comment</span></pre>
-<pre><span class="lineno"><a href="#line_513" id="line_513">  513.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/\s*?--.*?$/gm), "");</span></pre>
-<pre><span class="lineno"><a href="#line_514" id="line_514">  514.</a></span><span class="count    ">   1538</span><span>            // sql-hash - remove vowel</span></pre>
-<pre><span class="lineno"><a href="#line_515" id="line_515">  515.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/[aeiou]\b/gi), "\u0000$&amp;");</span></pre>
-<pre><span class="lineno"><a href="#line_516" id="line_516">  516.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/([bcdfghjklmnpqrstvwxyz])[aeiou]+/gi), "$1");</span></pre>
-<pre><span class="lineno"><a href="#line_517" id="line_517">  517.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/\u0000([aeiou])\b/gi), "$1");</span></pre>
-<pre><span class="lineno"><a href="#line_518" id="line_518">  518.</a></span><span class="count    ">   1538</span><span>            // sql-hash - remove underscore</span></pre>
-<pre><span class="lineno"><a href="#line_519" id="line_519">  519.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/_+/g), "");</span></pre>
-<pre><span class="lineno"><a href="#line_520" id="line_520">  520.</a></span><span class="count    ">   1538</span><span>            // sql-hash - truncate long text</span></pre>
-<pre><span class="lineno"><a href="#line_521" id="line_521">  521.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/(\S{16})\S+/g), "$1");</span></pre>
-<pre><span class="lineno"><a href="#line_522" id="line_522">  522.</a></span><span class="count    ">   1538</span><span>            // sql-hash - remove whitespace</span></pre>
-<pre><span class="lineno"><a href="#line_523" id="line_523">  523.</a></span><span class="count    ">   1538</span><span>            sql = sql.replace((/\s+/g), " ");</span></pre>
-<pre><span class="lineno"><a href="#line_524" id="line_524">  524.</a></span><span class="count    ">   1538</span><span>            sql = sql.trim().slice(0, 256);</span></pre>
-<pre><span class="lineno"><a href="#line_525" id="line_525">  525.</a></span><span class="count    ">   1538</span><span>            DB_EXEC_PROFILE_DICT[sql] = DB_EXEC_PROFILE_DICT[sql] || {</span></pre>
-<pre><span class="lineno"><a href="#line_526" id="line_526">  526.</a></span><span class="count    ">   1538</span><span>                busy: 0,</span></pre>
-<pre><span class="lineno"><a href="#line_527" id="line_527">  527.</a></span><span class="count    ">   1538</span><span>                count: 0,</span></pre>
-<pre><span class="lineno"><a href="#line_528" id="line_528">  528.</a></span><span class="count    ">   1538</span><span>                sql,</span></pre>
-<pre><span class="lineno"><a href="#line_529" id="line_529">  529.</a></span><span class="count    ">   1538</span><span>                timeElapsed: 0</span></pre>
-<pre><span class="lineno"><a href="#line_530" id="line_530">  530.</a></span><span class="count    ">   1538</span><span>            };</span></pre>
-<pre><span class="lineno"><a href="#line_531" id="line_531">  531.</a></span><span class="count    ">   1538</span><span>            profileObj = DB_EXEC_PROFILE_DICT[sql];</span></pre>
-<pre><span class="lineno"><a href="#line_532" id="line_532">  532.</a></span><span class="count    ">   1538</span><span>            // increment profileObj.busy</span></pre>
-<pre><span class="lineno"><a href="#line_533" id="line_533">  533.</a></span><span class="count    ">   1538</span><span>            profileObj.busy += 1;</span></pre>
-<pre><span class="lineno"><a href="#line_534" id="line_534">  534.</a></span><span class="count    ">   1538</span><span>            profileObj.count += 1;</span></pre>
-<pre><span class="lineno"><a href="#line_535" id="line_535">  535.</a></span><span class="count    ">   1538</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_536" id="line_536">  536.</a></span><span class="count    ">   1538</span><span>        try {</span></pre>
-<pre><span class="lineno"><a href="#line_537" id="line_537">  537.</a></span><span class="count    ">   1538</span><span>            return await dbCallAsync(</span></pre>
-<pre><span class="lineno"><a href="#line_538" id="line_538">  538.</a></span><span class="count    ">   1538</span><span>                baton,</span></pre>
-<pre><span class="lineno"><a href="#line_539" id="line_539">  539.</a></span><span class="count    ">   1538</span><span>                [</span></pre>
-<pre><span class="lineno"><a href="#line_540" id="line_540">  540.</a></span><span class="count    ">   1538</span><span>                    db.ptrBox[0],</span></pre>
-<pre><span class="lineno"><a href="#line_541" id="line_541">  541.</a></span><span class="count    ">   1538</span><span>                    ...argList.slice(1)</span></pre>
-<pre><span class="lineno"><a href="#line_542" id="line_542">  542.</a></span><span class="count    ">   1538</span><span>                ],</span></pre>
-<pre><span class="lineno"><a href="#line_543" id="line_543">  543.</a></span><span class="count    ">   1538</span><span>                undefined,</span></pre>
-<pre><span class="lineno"><a href="#line_544" id="line_544">  544.</a></span><span class="count    ">   1538</span><span>                db</span></pre>
-<pre><span class="lineno"><a href="#line_545" id="line_545">  545.</a></span><span class="count    ">   1538</span><span>            );</span></pre>
-<pre><span class="lineno"><a href="#line_546" id="line_546">  546.</a></span><span class="count    ">   1538</span><span>        } finally {</span></pre>
-<pre><span class="lineno"><a href="#line_547" id="line_547">  547.</a></span><span class="count    ">   1538</span><span>            // decrement db.busy</span></pre>
-<pre><span class="lineno"><a href="#line_548" id="line_548">  548.</a></span><span class="count    ">   1538</span><span>            db.busy -= 1;</span></pre>
-<pre><span class="lineno"><a href="#line_549" id="line_549">  549.</a></span><span class="count    ">   1538</span><span>            // update profileObj</span></pre>
-<pre><span class="lineno"><a href="#line_550" id="line_550">  550.</a></span><span class="count    ">   1538</span><span>            if (profileObj) {</span></pre>
-<pre><span class="lineno"><a href="#line_551" id="line_551">  551.</a></span><span class="count    ">   1538</span><span>                // decrement profileObj.busy</span></pre>
-<pre><span class="lineno"><a href="#line_552" id="line_552">  552.</a></span><span class="count    ">   1538</span><span>                profileObj.busy -= 1;</span></pre>
-<pre><span class="lineno"><a href="#line_553" id="line_553">  553.</a></span><span class="count    ">   1538</span><span>                if (profileObj.busy === 0) {</span></pre>
-<pre><span class="lineno"><a href="#line_554" id="line_554">  554.</a></span><span class="count    ">   1538</span><span>                    profileObj.timeElapsed += Date.now() - profileStart;</span></pre>
-<pre><span class="lineno"><a href="#line_555" id="line_555">  555.</a></span><span class="count    ">   1538</span><span>                }</span></pre>
-<pre><span class="lineno"><a href="#line_556" id="line_556">  556.</a></span><span class="count    ">   1538</span><span>            }</span></pre>
-<pre><span class="lineno"><a href="#line_557" id="line_557">  557.</a></span><span class="count    ">   1538</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_558" id="line_558">  558.</a></span><span class="count    ">   1633</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_559" id="line_559">  559.</a></span><span class="count    ">   1633</span><span>    // copy argList to avoid side-effect</span></pre>
-<pre><span class="lineno"><a href="#line_560" id="line_560">  560.</a></span><span class="count    ">   1633</span><span>    argList = [...argList];</span></pre>
-<pre><span class="lineno"><a href="#line_561" id="line_561">  561.</a></span><span class="count    ">   1633</span><span>    assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_562" id="line_562">  562.</a></span><span class="count    ">   1633</span><span>        argList.length &lt;= JSBATON_ARGC,</span></pre>
-<pre><span class="lineno"><a href="#line_563" id="line_563">  563.</a></span><span class="count    ">   1633</span><span>        `dbCallAsync - argList.length must be at most ${JSBATON_ARGC}`</span></pre>
-<pre><span class="lineno"><a href="#line_564" id="line_564">  564.</a></span><span class="count    ">   1633</span><span>    );</span></pre>
-<pre><span class="lineno"><a href="#line_565" id="line_565">  565.</a></span><span class="count    ">   1633</span><span>    // pad argList to length JSBATON_ARGC</span></pre>
-<pre><span class="lineno"><a href="#line_566" id="line_566">  566.</a></span><span class="count    ">   5112</span><span>    while (argList.length &lt; JSBATON_ARGC) {</span></pre>
-<pre><span class="lineno"><a href="#line_567" id="line_567">  567.</a></span><span class="count    ">   5112</span><span>        argList.push(0n);</span></pre>
-<pre><span class="lineno"><a href="#line_568" id="line_568">  568.</a></span><span class="count    ">   5112</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_569" id="line_569">  569.</a></span><span class="count    ">   1633</span><span>    // serialize js-value to c-value</span></pre>
-<pre><span class="lineno"><a href="#line_570" id="line_570">  570.</a></span><span class="count    ">  12926</span><span>    argList = argList.map(function (val, argi) {</span></pre>
-<pre><span class="lineno"><a href="#line_571" id="line_571">  571.</a></span><span class="count    ">   1633</span><span>        val = val ?? 0;</span></pre>
-<pre><span class="lineno"><a href="#line_572" id="line_572">  572.</a></span><span class="count    ">  12926</span><span>        switch (typeof val) {</span></pre>
-<pre><span class="lineno"><a href="#line_573" id="line_573">  573.</a></span><span class="count    ">   6566</span><span>        case "bigint":</span></pre>
-<pre><span class="lineno"><a href="#line_574" id="line_574">  574.</a></span><span class="count    ">   8104</span><span>        case "boolean":</span></pre>
-<pre><span class="lineno"><a href="#line_575" id="line_575">  575.</a></span><span class="count    ">  11346</span><span>        case "number":</span></pre>
-<pre><span class="lineno"><a href="#line_576" id="line_576">  576.</a></span><span class="count    ">  11346</span><span>            // check for min/max safe-integer</span></pre>
-<pre><span class="lineno"><a href="#line_577" id="line_577">  577.</a></span><span class="count    ">  11346</span><span>            assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_578" id="line_578">  578.</a></span><span class="count    ">  11346</span><span>                (</span></pre>
-<pre><span class="lineno"><a href="#line_579" id="line_579">  579.</a></span><span class="count    ">  11346</span><span>                    (</span></pre>
-<pre><span class="lineno"><a href="#line_580" id="line_580">  580.</a></span><span class="count    ">  11346</span><span>                        JS_MIN_SAFE_INTEGER &lt;= val &amp;&amp;</span></pre>
-<pre><span class="lineno"><a href="#line_581" id="line_581">  581.</a></span><span class="count    ">  11346</span><span>                        val &lt;= JS_MAX_SAFE_INTEGER</span></pre>
-<pre><span class="lineno"><a href="#line_582" id="line_582">  582.</a></span><span class="count    ">  11346</span><span>                    ) ||</span></pre>
-<pre><span class="lineno"><a href="#line_583" id="line_583">  583.</a></span><span class="count    ">  11346</span><span>                    typeof val === "bigint"</span></pre>
-<pre><span class="lineno"><a href="#line_584" id="line_584">  584.</a></span><span class="count    ">  11346</span><span>                ),</span></pre>
-<pre><span class="lineno"><a href="#line_585" id="line_585">  585.</a></span><span class="count    ">  11346</span><span>                (</span></pre>
-<pre><span class="lineno"><a href="#line_586" id="line_586">  586.</a></span><span class="count    ">  11346</span><span>                    "dbCallAsync - " +</span></pre>
-<pre><span class="lineno"><a href="#line_587" id="line_587">  587.</a></span><span class="count    ">  11346</span><span>                    "non-bigint-integer must be within inclusive-range" +</span></pre>
-<pre><span class="lineno"><a href="#line_588" id="line_588">  588.</a></span><span class="count    ">  11346</span><span>                    ` ${JS_MIN_SAFE_INTEGER} to ${JS_MAX_SAFE_INTEGER}`</span></pre>
-<pre><span class="lineno"><a href="#line_589" id="line_589">  589.</a></span><span class="count    ">  11346</span><span>                )</span></pre>
-<pre><span class="lineno"><a href="#line_590" id="line_590">  590.</a></span><span class="count    ">  11346</span><span>            );</span></pre>
-<pre><span class="lineno"><a href="#line_591" id="line_591">  591.</a></span><span class="count    ">  11346</span><span>            val = BigInt(val);</span></pre>
-<pre><span class="lineno"><a href="#line_592" id="line_592">  592.</a></span><span class="count    ">  11346</span><span>            assertInt64(val);</span></pre>
-<pre><span class="lineno"><a href="#line_593" id="line_593">  593.</a></span><span class="count    ">  11346</span><span>            baton.setBigInt64(JSBATON_OFFSET_ARGV + argi * 8, val, true);</span></pre>
-<pre><span class="lineno"><a href="#line_594" id="line_594">  594.</a></span><span class="count    ">  11346</span><span>            return val;</span></pre>
-<pre><span class="lineno"><a href="#line_595" id="line_595">  595.</a></span><span class="count    ">   1633</span><span>        case "string":</span></pre>
-<pre><span class="lineno"><a href="#line_596" id="line_596">  596.</a></span><span class="count    ">   1633</span><span>            // append null-terminator; c stops at the first</span></pre>
-<pre><span class="lineno"><a href="#line_597" id="line_597">  597.</a></span><span class="count    ">   1633</span><span>            baton = jsbatonSetValue(baton, argi, val + "\u0000");</span></pre>
-<pre><span class="lineno"><a href="#line_598" id="line_598">  598.</a></span><span class="count    ">   1633</span><span>            return;</span></pre>
-<pre><span class="lineno"><a href="#line_599" id="line_599">  599.</a></span><span class="count    ">   1633</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_600" id="line_600">  600.</a></span><span class="count    ">   1633</span><span>        // a view is not an external buffer, so it throws below</span></pre>
-<pre><span class="lineno"><a href="#line_601" id="line_601">  601.</a></span><span class="count    ">   1633</span><span>        if (isExternalBuffer(val)) {</span></pre>
-<pre><span class="lineno"><a href="#line_602" id="line_602">  602.</a></span><span class="count    ">   1633</span><span>            return val;</span></pre>
-<pre><span class="lineno"><a href="#line_603" id="line_603">  603.</a></span><span class="count    ">   1633</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_604" id="line_604">  604.</a></span><span class="count    ">   1633</span><span>        throw new Error(`dbCallAsync - invalid arg-type "${typeof val}"`);</span></pre>
-<pre><span class="lineno"><a href="#line_605" id="line_605">  605.</a></span><span class="count    ">   1633</span><span>    });</span></pre>
-<pre><span class="lineno"><a href="#line_606" id="line_606">  606.</a></span><span class="count    ">   1633</span><span>    // extract funcname</span></pre>
-<pre><span class="lineno"><a href="#line_607" id="line_607">  607.</a></span><span class="count    ">   1633</span><span>    funcname = new TextDecoder().decode(</span></pre>
-<pre><span class="lineno"><a href="#line_608" id="line_608">  608.</a></span><span class="count    ">   1633</span><span>        new DataView(baton.buffer, JSBATON_OFFSET_FUNCNAME, SIZEOF_FUNCNAME)</span></pre>
-<pre><span class="lineno"><a href="#line_609" id="line_609">  609.</a></span><span class="count    ">   1633</span><span>    ).replace((/\u0000/g), "");</span></pre>
-<pre><span class="lineno"><a href="#line_610" id="line_610">  610.</a></span><span class="count    ">   1633</span><span>    // preserve stack-trace</span></pre>
-<pre><span class="lineno"><a href="#line_611" id="line_611">  611.</a></span><span class="count    ">   1633</span><span>    errStack = new Error().stack.replace((/.*$/m), "");</span></pre>
-<pre><span class="lineno"><a href="#line_612" id="line_612">  612.</a></span><span class="count    ">   1633</span><span>    try {</span></pre>
-<pre><span class="lineno"><a href="#line_613" id="line_613">  613.</a></span><span class="count    ">   1633</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_614" id="line_614">  614.</a></span><span class="count    ">   1633</span><span>// Dispatch to nodejs-napi.</span></pre>
-<pre><span class="lineno"><a href="#line_615" id="line_615">  615.</a></span><span class="count    ">   1633</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_616" id="line_616">  616.</a></span><span class="count    ">   1633</span><span>        if (!IS_BROWSER) {</span></pre>
-<pre><span class="lineno"><a href="#line_617" id="line_617">  617.</a></span><span class="count    ">   1608</span><span>            await cModule._jspromiseCreate(baton.buffer, argList, funcname);</span></pre>
-<pre><span class="lineno"><a href="#line_618" id="line_618">  618.</a></span><span class="count    ">   1608</span><span>            // prepend baton to argList</span></pre>
-<pre><span class="lineno"><a href="#line_619" id="line_619">  619.</a></span><span class="count    ">   1608</span><span>            return [baton, ...argList];</span></pre>
-<pre><span class="lineno"><a href="#line_620" id="line_620">  620.</a></span><span class="count    ">   1608</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_481" id="line_481">  481.</a></span><span class="count    ">   3173</span><span>async function dbCallAsync(baton, argList, mode, db) {</span></pre>
+<pre><span class="lineno"><a href="#line_482" id="line_482">  482.</a></span><span class="count    ">   3173</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_483" id="line_483">  483.</a></span><span class="count    ">   3173</span><span>// This function will call c-function dbXxx() with given &lt;funcname&gt;</span></pre>
+<pre><span class="lineno"><a href="#line_484" id="line_484">  484.</a></span><span class="count    ">   3173</span><span>// and return [&lt;baton&gt;, ...argList].</span></pre>
+<pre><span class="lineno"><a href="#line_485" id="line_485">  485.</a></span><span class="count    ">   3173</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_486" id="line_486">  486.</a></span><span class="count    ">   3173</span><span>    let errStack;</span></pre>
+<pre><span class="lineno"><a href="#line_487" id="line_487">  487.</a></span><span class="count    ">   3173</span><span>    let funcname;</span></pre>
+<pre><span class="lineno"><a href="#line_488" id="line_488">  488.</a></span><span class="count    ">   3173</span><span>    let id;</span></pre>
+<pre><span class="lineno"><a href="#line_489" id="line_489">  489.</a></span><span class="count    ">   3173</span><span>    let profileObj;</span></pre>
+<pre><span class="lineno"><a href="#line_490" id="line_490">  490.</a></span><span class="count    ">   3173</span><span>    let profileStart;</span></pre>
+<pre><span class="lineno"><a href="#line_491" id="line_491">  491.</a></span><span class="count    ">   3173</span><span>    let result;</span></pre>
+<pre><span class="lineno"><a href="#line_492" id="line_492">  492.</a></span><span class="count    ">   3173</span><span>    let sql;</span></pre>
+<pre><span class="lineno"><a href="#line_493" id="line_493">  493.</a></span><span class="count    ">   3173</span><span>    let timeElapsed;</span></pre>
+<pre><span class="lineno"><a href="#line_494" id="line_494">  494.</a></span><span class="count    ">   3173</span><span>    // If argList contains &lt;db&gt;, then mark it as busy.</span></pre>
+<pre><span class="lineno"><a href="#line_495" id="line_495">  495.</a></span><span class="count    ">   1637</span><span>    if (mode === "modeDbExec" || mode === "modeDbFile") {</span></pre>
+<pre><span class="lineno"><a href="#line_496" id="line_496">  496.</a></span><span class="count    ">   1539</span><span>        // init db</span></pre>
+<pre><span class="lineno"><a href="#line_497" id="line_497">  497.</a></span><span class="count    ">   1539</span><span>        db = argList[0];</span></pre>
+<pre><span class="lineno"><a href="#line_498" id="line_498">  498.</a></span><span class="count    ">   1539</span><span>        assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_499" id="line_499">  499.</a></span><span class="count    ">   1539</span><span>            db.busy &gt;= 0,</span></pre>
+<pre><span class="lineno"><a href="#line_500" id="line_500">  500.</a></span><span class="count    ">   1539</span><span>            `dbCallAsync - invalid db.busy = ${db.busy}`</span></pre>
+<pre><span class="lineno"><a href="#line_501" id="line_501">  501.</a></span><span class="count    ">   1539</span><span>        );</span></pre>
+<pre><span class="lineno"><a href="#line_502" id="line_502">  502.</a></span><span class="count    ">   1539</span><span>        assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_503" id="line_503">  503.</a></span><span class="count    ">   1539</span><span>            db.ptrBox[0],</span></pre>
+<pre><span class="lineno"><a href="#line_504" id="line_504">  504.</a></span><span class="count    ">   1539</span><span>            `dbCallAsync - db is closed - ${db.filename}`</span></pre>
+<pre><span class="lineno"><a href="#line_505" id="line_505">  505.</a></span><span class="count    ">   1539</span><span>        );</span></pre>
+<pre><span class="lineno"><a href="#line_506" id="line_506">  506.</a></span><span class="count    ">   1539</span><span>        // increment db.busy</span></pre>
+<pre><span class="lineno"><a href="#line_507" id="line_507">  507.</a></span><span class="count    ">   1539</span><span>        db.busy += 1;</span></pre>
+<pre><span class="lineno"><a href="#line_508" id="line_508">  508.</a></span><span class="count    ">   1539</span><span>        // init profileObj</span></pre>
+<pre><span class="lineno"><a href="#line_509" id="line_509">  509.</a></span><span class="count    ">   1539</span><span>        if (DB_EXEC_PROFILE_MODE &amp;&amp; mode === "modeDbExec") {</span></pre>
+<pre><span class="lineno"><a href="#line_510" id="line_510">  510.</a></span><span class="count    ">   1539</span><span>            profileStart = Date.now();</span></pre>
+<pre><span class="lineno"><a href="#line_511" id="line_511">  511.</a></span><span class="count    ">   1539</span><span>            sql = String(argList[1]);</span></pre>
+<pre><span class="lineno"><a href="#line_512" id="line_512">  512.</a></span><span class="count    ">   1539</span><span>            // sql-hash - remove comment</span></pre>
+<pre><span class="lineno"><a href="#line_513" id="line_513">  513.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/\s*?--.*?$/gm), "");</span></pre>
+<pre><span class="lineno"><a href="#line_514" id="line_514">  514.</a></span><span class="count    ">   1539</span><span>            // sql-hash - remove vowel</span></pre>
+<pre><span class="lineno"><a href="#line_515" id="line_515">  515.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/[aeiou]\b/gi), "\u0000$&amp;");</span></pre>
+<pre><span class="lineno"><a href="#line_516" id="line_516">  516.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/([bcdfghjklmnpqrstvwxyz])[aeiou]+/gi), "$1");</span></pre>
+<pre><span class="lineno"><a href="#line_517" id="line_517">  517.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/\u0000([aeiou])\b/gi), "$1");</span></pre>
+<pre><span class="lineno"><a href="#line_518" id="line_518">  518.</a></span><span class="count    ">   1539</span><span>            // sql-hash - remove underscore</span></pre>
+<pre><span class="lineno"><a href="#line_519" id="line_519">  519.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/_+/g), "");</span></pre>
+<pre><span class="lineno"><a href="#line_520" id="line_520">  520.</a></span><span class="count    ">   1539</span><span>            // sql-hash - truncate long text</span></pre>
+<pre><span class="lineno"><a href="#line_521" id="line_521">  521.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/(\S{16})\S+/g), "$1");</span></pre>
+<pre><span class="lineno"><a href="#line_522" id="line_522">  522.</a></span><span class="count    ">   1539</span><span>            // sql-hash - remove whitespace</span></pre>
+<pre><span class="lineno"><a href="#line_523" id="line_523">  523.</a></span><span class="count    ">   1539</span><span>            sql = sql.replace((/\s+/g), " ");</span></pre>
+<pre><span class="lineno"><a href="#line_524" id="line_524">  524.</a></span><span class="count    ">   1539</span><span>            sql = sql.trim().slice(0, 256);</span></pre>
+<pre><span class="lineno"><a href="#line_525" id="line_525">  525.</a></span><span class="count    ">   1539</span><span>            DB_EXEC_PROFILE_DICT[sql] = DB_EXEC_PROFILE_DICT[sql] || {</span></pre>
+<pre><span class="lineno"><a href="#line_526" id="line_526">  526.</a></span><span class="count    ">   1539</span><span>                busy: 0,</span></pre>
+<pre><span class="lineno"><a href="#line_527" id="line_527">  527.</a></span><span class="count    ">   1539</span><span>                count: 0,</span></pre>
+<pre><span class="lineno"><a href="#line_528" id="line_528">  528.</a></span><span class="count    ">   1539</span><span>                sql,</span></pre>
+<pre><span class="lineno"><a href="#line_529" id="line_529">  529.</a></span><span class="count    ">   1539</span><span>                timeElapsed: 0</span></pre>
+<pre><span class="lineno"><a href="#line_530" id="line_530">  530.</a></span><span class="count    ">   1539</span><span>            };</span></pre>
+<pre><span class="lineno"><a href="#line_531" id="line_531">  531.</a></span><span class="count    ">   1539</span><span>            profileObj = DB_EXEC_PROFILE_DICT[sql];</span></pre>
+<pre><span class="lineno"><a href="#line_532" id="line_532">  532.</a></span><span class="count    ">   1539</span><span>            // increment profileObj.busy</span></pre>
+<pre><span class="lineno"><a href="#line_533" id="line_533">  533.</a></span><span class="count    ">   1539</span><span>            profileObj.busy += 1;</span></pre>
+<pre><span class="lineno"><a href="#line_534" id="line_534">  534.</a></span><span class="count    ">   1539</span><span>            profileObj.count += 1;</span></pre>
+<pre><span class="lineno"><a href="#line_535" id="line_535">  535.</a></span><span class="count    ">   1539</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_536" id="line_536">  536.</a></span><span class="count    ">   1539</span><span>        try {</span></pre>
+<pre><span class="lineno"><a href="#line_537" id="line_537">  537.</a></span><span class="count    ">   1539</span><span>            return await dbCallAsync(</span></pre>
+<pre><span class="lineno"><a href="#line_538" id="line_538">  538.</a></span><span class="count    ">   1539</span><span>                baton,</span></pre>
+<pre><span class="lineno"><a href="#line_539" id="line_539">  539.</a></span><span class="count    ">   1539</span><span>                [</span></pre>
+<pre><span class="lineno"><a href="#line_540" id="line_540">  540.</a></span><span class="count    ">   1539</span><span>                    db.ptrBox[0],</span></pre>
+<pre><span class="lineno"><a href="#line_541" id="line_541">  541.</a></span><span class="count    ">   1539</span><span>                    ...argList.slice(1)</span></pre>
+<pre><span class="lineno"><a href="#line_542" id="line_542">  542.</a></span><span class="count    ">   1539</span><span>                ],</span></pre>
+<pre><span class="lineno"><a href="#line_543" id="line_543">  543.</a></span><span class="count    ">   1539</span><span>                undefined,</span></pre>
+<pre><span class="lineno"><a href="#line_544" id="line_544">  544.</a></span><span class="count    ">   1539</span><span>                db</span></pre>
+<pre><span class="lineno"><a href="#line_545" id="line_545">  545.</a></span><span class="count    ">   1539</span><span>            );</span></pre>
+<pre><span class="lineno"><a href="#line_546" id="line_546">  546.</a></span><span class="count    ">   1539</span><span>        } finally {</span></pre>
+<pre><span class="lineno"><a href="#line_547" id="line_547">  547.</a></span><span class="count    ">   1539</span><span>            // decrement db.busy</span></pre>
+<pre><span class="lineno"><a href="#line_548" id="line_548">  548.</a></span><span class="count    ">   1539</span><span>            db.busy -= 1;</span></pre>
+<pre><span class="lineno"><a href="#line_549" id="line_549">  549.</a></span><span class="count    ">   1539</span><span>            // update profileObj</span></pre>
+<pre><span class="lineno"><a href="#line_550" id="line_550">  550.</a></span><span class="count    ">   1539</span><span>            if (profileObj) {</span></pre>
+<pre><span class="lineno"><a href="#line_551" id="line_551">  551.</a></span><span class="count    ">   1539</span><span>                // decrement profileObj.busy</span></pre>
+<pre><span class="lineno"><a href="#line_552" id="line_552">  552.</a></span><span class="count    ">   1539</span><span>                profileObj.busy -= 1;</span></pre>
+<pre><span class="lineno"><a href="#line_553" id="line_553">  553.</a></span><span class="count    ">   1539</span><span>                if (profileObj.busy === 0) {</span></pre>
+<pre><span class="lineno"><a href="#line_554" id="line_554">  554.</a></span><span class="count    ">   1539</span><span>                    profileObj.timeElapsed += Date.now() - profileStart;</span></pre>
+<pre><span class="lineno"><a href="#line_555" id="line_555">  555.</a></span><span class="count    ">   1539</span><span>                }</span></pre>
+<pre><span class="lineno"><a href="#line_556" id="line_556">  556.</a></span><span class="count    ">   1539</span><span>            }</span></pre>
+<pre><span class="lineno"><a href="#line_557" id="line_557">  557.</a></span><span class="count    ">   1539</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_558" id="line_558">  558.</a></span><span class="count    ">   1634</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_559" id="line_559">  559.</a></span><span class="count    ">   1634</span><span>    // copy argList to avoid side-effect</span></pre>
+<pre><span class="lineno"><a href="#line_560" id="line_560">  560.</a></span><span class="count    ">   1634</span><span>    argList = [...argList];</span></pre>
+<pre><span class="lineno"><a href="#line_561" id="line_561">  561.</a></span><span class="count    ">   1634</span><span>    assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_562" id="line_562">  562.</a></span><span class="count    ">   1634</span><span>        argList.length &lt;= JSBATON_ARGC,</span></pre>
+<pre><span class="lineno"><a href="#line_563" id="line_563">  563.</a></span><span class="count    ">   1634</span><span>        `dbCallAsync - argList.length must be at most ${JSBATON_ARGC}`</span></pre>
+<pre><span class="lineno"><a href="#line_564" id="line_564">  564.</a></span><span class="count    ">   1634</span><span>    );</span></pre>
+<pre><span class="lineno"><a href="#line_565" id="line_565">  565.</a></span><span class="count    ">   1634</span><span>    // pad argList to length JSBATON_ARGC</span></pre>
+<pre><span class="lineno"><a href="#line_566" id="line_566">  566.</a></span><span class="count    ">   5115</span><span>    while (argList.length &lt; JSBATON_ARGC) {</span></pre>
+<pre><span class="lineno"><a href="#line_567" id="line_567">  567.</a></span><span class="count    ">   5115</span><span>        argList.push(0n);</span></pre>
+<pre><span class="lineno"><a href="#line_568" id="line_568">  568.</a></span><span class="count    ">   5115</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_569" id="line_569">  569.</a></span><span class="count    ">   1634</span><span>    // serialize js-value to c-value</span></pre>
+<pre><span class="lineno"><a href="#line_570" id="line_570">  570.</a></span><span class="count    ">  12934</span><span>    argList = argList.map(function (val, argi) {</span></pre>
+<pre><span class="lineno"><a href="#line_571" id="line_571">  571.</a></span><span class="count    ">   1634</span><span>        val = val ?? 0;</span></pre>
+<pre><span class="lineno"><a href="#line_572" id="line_572">  572.</a></span><span class="count    ">  12934</span><span>        switch (typeof val) {</span></pre>
+<pre><span class="lineno"><a href="#line_573" id="line_573">  573.</a></span><span class="count    ">   6570</span><span>        case "bigint":</span></pre>
+<pre><span class="lineno"><a href="#line_574" id="line_574">  574.</a></span><span class="count    ">   8109</span><span>        case "boolean":</span></pre>
+<pre><span class="lineno"><a href="#line_575" id="line_575">  575.</a></span><span class="count    ">  11353</span><span>        case "number":</span></pre>
+<pre><span class="lineno"><a href="#line_576" id="line_576">  576.</a></span><span class="count    ">  11353</span><span>            // check for min/max safe-integer</span></pre>
+<pre><span class="lineno"><a href="#line_577" id="line_577">  577.</a></span><span class="count    ">  11353</span><span>            assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_578" id="line_578">  578.</a></span><span class="count    ">  11353</span><span>                (</span></pre>
+<pre><span class="lineno"><a href="#line_579" id="line_579">  579.</a></span><span class="count    ">  11353</span><span>                    (</span></pre>
+<pre><span class="lineno"><a href="#line_580" id="line_580">  580.</a></span><span class="count    ">  11353</span><span>                        JS_MIN_SAFE_INTEGER &lt;= val &amp;&amp;</span></pre>
+<pre><span class="lineno"><a href="#line_581" id="line_581">  581.</a></span><span class="count    ">  11353</span><span>                        val &lt;= JS_MAX_SAFE_INTEGER</span></pre>
+<pre><span class="lineno"><a href="#line_582" id="line_582">  582.</a></span><span class="count    ">  11353</span><span>                    ) ||</span></pre>
+<pre><span class="lineno"><a href="#line_583" id="line_583">  583.</a></span><span class="count    ">  11353</span><span>                    typeof val === "bigint"</span></pre>
+<pre><span class="lineno"><a href="#line_584" id="line_584">  584.</a></span><span class="count    ">  11353</span><span>                ),</span></pre>
+<pre><span class="lineno"><a href="#line_585" id="line_585">  585.</a></span><span class="count    ">  11353</span><span>                (</span></pre>
+<pre><span class="lineno"><a href="#line_586" id="line_586">  586.</a></span><span class="count    ">  11353</span><span>                    "dbCallAsync - " +</span></pre>
+<pre><span class="lineno"><a href="#line_587" id="line_587">  587.</a></span><span class="count    ">  11353</span><span>                    "non-bigint-integer must be within inclusive-range" +</span></pre>
+<pre><span class="lineno"><a href="#line_588" id="line_588">  588.</a></span><span class="count    ">  11353</span><span>                    ` ${JS_MIN_SAFE_INTEGER} to ${JS_MAX_SAFE_INTEGER}`</span></pre>
+<pre><span class="lineno"><a href="#line_589" id="line_589">  589.</a></span><span class="count    ">  11353</span><span>                )</span></pre>
+<pre><span class="lineno"><a href="#line_590" id="line_590">  590.</a></span><span class="count    ">  11353</span><span>            );</span></pre>
+<pre><span class="lineno"><a href="#line_591" id="line_591">  591.</a></span><span class="count    ">  11353</span><span>            val = BigInt(val);</span></pre>
+<pre><span class="lineno"><a href="#line_592" id="line_592">  592.</a></span><span class="count    ">  11353</span><span>            assertInt64(val);</span></pre>
+<pre><span class="lineno"><a href="#line_593" id="line_593">  593.</a></span><span class="count    ">  11353</span><span>            baton.setBigInt64(JSBATON_OFFSET_ARGV + argi * 8, val, true);</span></pre>
+<pre><span class="lineno"><a href="#line_594" id="line_594">  594.</a></span><span class="count    ">  11353</span><span>            return val;</span></pre>
+<pre><span class="lineno"><a href="#line_595" id="line_595">  595.</a></span><span class="count    ">   1634</span><span>        case "string":</span></pre>
+<pre><span class="lineno"><a href="#line_596" id="line_596">  596.</a></span><span class="count    ">   1634</span><span>            // append null-terminator; c stops at the first</span></pre>
+<pre><span class="lineno"><a href="#line_597" id="line_597">  597.</a></span><span class="count    ">   1634</span><span>            baton = jsbatonSetValue(baton, argi, val + "\u0000");</span></pre>
+<pre><span class="lineno"><a href="#line_598" id="line_598">  598.</a></span><span class="count    ">   1634</span><span>            return;</span></pre>
+<pre><span class="lineno"><a href="#line_599" id="line_599">  599.</a></span><span class="count    ">   1634</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_600" id="line_600">  600.</a></span><span class="count    ">   1634</span><span>        // a view is not an external buffer, so it throws below</span></pre>
+<pre><span class="lineno"><a href="#line_601" id="line_601">  601.</a></span><span class="count    ">   1634</span><span>        if (isExternalBuffer(val)) {</span></pre>
+<pre><span class="lineno"><a href="#line_602" id="line_602">  602.</a></span><span class="count    ">   1634</span><span>            return val;</span></pre>
+<pre><span class="lineno"><a href="#line_603" id="line_603">  603.</a></span><span class="count    ">   1634</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_604" id="line_604">  604.</a></span><span class="count    ">   1634</span><span>        throw new Error(`dbCallAsync - invalid arg-type "${typeof val}"`);</span></pre>
+<pre><span class="lineno"><a href="#line_605" id="line_605">  605.</a></span><span class="count    ">   1634</span><span>    });</span></pre>
+<pre><span class="lineno"><a href="#line_606" id="line_606">  606.</a></span><span class="count    ">   1634</span><span>    // extract funcname</span></pre>
+<pre><span class="lineno"><a href="#line_607" id="line_607">  607.</a></span><span class="count    ">   1634</span><span>    funcname = new TextDecoder().decode(</span></pre>
+<pre><span class="lineno"><a href="#line_608" id="line_608">  608.</a></span><span class="count    ">   1634</span><span>        new DataView(baton.buffer, JSBATON_OFFSET_FUNCNAME, SIZEOF_FUNCNAME)</span></pre>
+<pre><span class="lineno"><a href="#line_609" id="line_609">  609.</a></span><span class="count    ">   1634</span><span>    ).replace((/\u0000/g), "");</span></pre>
+<pre><span class="lineno"><a href="#line_610" id="line_610">  610.</a></span><span class="count    ">   1634</span><span>    // preserve stack-trace</span></pre>
+<pre><span class="lineno"><a href="#line_611" id="line_611">  611.</a></span><span class="count    ">   1634</span><span>    errStack = new Error().stack.replace((/.*$/m), "");</span></pre>
+<pre><span class="lineno"><a href="#line_612" id="line_612">  612.</a></span><span class="count    ">   1634</span><span>    try {</span></pre>
+<pre><span class="lineno"><a href="#line_613" id="line_613">  613.</a></span><span class="count    ">   1634</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_614" id="line_614">  614.</a></span><span class="count    ">   1634</span><span>// Dispatch to nodejs-napi.</span></pre>
+<pre><span class="lineno"><a href="#line_615" id="line_615">  615.</a></span><span class="count    ">   1634</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_616" id="line_616">  616.</a></span><span class="count    ">   1634</span><span>        if (!IS_BROWSER) {</span></pre>
+<pre><span class="lineno"><a href="#line_617" id="line_617">  617.</a></span><span class="count    ">   1609</span><span>            await cModule._jspromiseCreate(baton.buffer, argList, funcname);</span></pre>
+<pre><span class="lineno"><a href="#line_618" id="line_618">  618.</a></span><span class="count    ">   1609</span><span>            // prepend baton to argList</span></pre>
+<pre><span class="lineno"><a href="#line_619" id="line_619">  619.</a></span><span class="count    ">   1609</span><span>            return [baton, ...argList];</span></pre>
+<pre><span class="lineno"><a href="#line_620" id="line_620">  620.</a></span><span class="count    ">   1609</span><span>        }</span></pre>
 <pre><span class="lineno"><a href="#line_621" id="line_621">  621.</a></span><span class="count    ">      2</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_622" id="line_622">  622.</a></span><span class="count    ">      2</span><span>// Dispatch to web-worker.</span></pre>
 <pre><span class="lineno"><a href="#line_623" id="line_623">  623.</a></span><span class="count    ">      2</span><span></span></pre>
@@ -823,15 +823,15 @@ body {
 <pre><span class="lineno"><a href="#line_658" id="line_658">  658.</a></span><span class="count    ">      2</span><span>        assertOrThrow(!result.errmsg, result.errmsg);</span></pre>
 <pre><span class="lineno"><a href="#line_659" id="line_659">  659.</a></span><span class="count    ">      2</span><span>        // prepend baton to argList</span></pre>
 <pre><span class="lineno"><a href="#line_660" id="line_660">  660.</a></span><span class="count    ">      2</span><span>        return [result.baton, ...result.argList];</span></pre>
-<pre><span class="lineno"><a href="#line_661" id="line_661">  661.</a></span><span class="count    ">     75</span><span>    } catch (err) {</span></pre>
-<pre><span class="lineno"><a href="#line_662" id="line_662">  662.</a></span><span class="count    ">     75</span><span>        // debug db.filename</span></pre>
-<pre><span class="lineno"><a href="#line_663" id="line_663">  663.</a></span><span class="count    ">     75</span><span>        if (db?.filename2 || db?.filename) {</span></pre>
-<pre><span class="lineno"><a href="#line_664" id="line_664">  664.</a></span><span class="count    ">     75</span><span>            err.message += ` (from ${db?.filename2 || db?.filename})`;</span></pre>
-<pre><span class="lineno"><a href="#line_665" id="line_665">  665.</a></span><span class="count    ">     75</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_666" id="line_666">  666.</a></span><span class="count    ">     75</span><span>        err.stack += errStack;</span></pre>
-<pre><span class="lineno"><a href="#line_667" id="line_667">  667.</a></span><span class="count    ">     75</span><span>        assertOrThrow(undefined, err);</span></pre>
-<pre><span class="lineno"><a href="#line_668" id="line_668">  668.</a></span><span class="count    ">     75</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_669" id="line_669">  669.</a></span><span class="count    ">   3171</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_661" id="line_661">  661.</a></span><span class="count    ">     76</span><span>    } catch (err) {</span></pre>
+<pre><span class="lineno"><a href="#line_662" id="line_662">  662.</a></span><span class="count    ">     76</span><span>        // debug db.filename</span></pre>
+<pre><span class="lineno"><a href="#line_663" id="line_663">  663.</a></span><span class="count    ">     76</span><span>        if (db?.filename2 || db?.filename) {</span></pre>
+<pre><span class="lineno"><a href="#line_664" id="line_664">  664.</a></span><span class="count    ">     76</span><span>            err.message += ` (from ${db?.filename2 || db?.filename})`;</span></pre>
+<pre><span class="lineno"><a href="#line_665" id="line_665">  665.</a></span><span class="count    ">     76</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_666" id="line_666">  666.</a></span><span class="count    ">     76</span><span>        err.stack += errStack;</span></pre>
+<pre><span class="lineno"><a href="#line_667" id="line_667">  667.</a></span><span class="count    ">     76</span><span>        assertOrThrow(undefined, err);</span></pre>
+<pre><span class="lineno"><a href="#line_668" id="line_668">  668.</a></span><span class="count    ">     76</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_669" id="line_669">  669.</a></span><span class="count    ">   3173</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_670" id="line_670">  670.</a></span><span class="count    ">      1</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_671" id="line_671">  671.</a></span><span class="count    ">      3</span><span>async function dbCloseAsync(db) {</span></pre>
 <pre><span class="lineno"><a href="#line_672" id="line_672">  672.</a></span><span class="count    ">      3</span><span></span></pre>
@@ -885,53 +885,53 @@ body {
 <pre><span class="lineno"><a href="#line_720" id="line_720">  720.</a></span><span class="count    ">   1068</span><span>    }, option));</span></pre>
 <pre><span class="lineno"><a href="#line_721" id="line_721">  721.</a></span><span class="count    ">   1068</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_722" id="line_722">  722.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_723" id="line_723">  723.</a></span><span class="count    ">   1542</span><span>async function dbExecAsync({</span></pre>
-<pre><span class="lineno"><a href="#line_724" id="line_724">  724.</a></span><span class="count    ">   1542</span><span>    bindList = [],</span></pre>
-<pre><span class="lineno"><a href="#line_725" id="line_725">  725.</a></span><span class="count    ">   1542</span><span>    db,</span></pre>
-<pre><span class="lineno"><a href="#line_726" id="line_726">  726.</a></span><span class="count    ">   1542</span><span>    modeNoop,</span></pre>
-<pre><span class="lineno"><a href="#line_727" id="line_727">  727.</a></span><span class="count    ">   1542</span><span>    responseType,</span></pre>
-<pre><span class="lineno"><a href="#line_728" id="line_728">  728.</a></span><span class="count    ">   1542</span><span>    sql</span></pre>
-<pre><span class="lineno"><a href="#line_729" id="line_729">  729.</a></span><span class="count    ">   1542</span><span>}) {</span></pre>
-<pre><span class="lineno"><a href="#line_730" id="line_730">  730.</a></span><span class="count    ">   1542</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_731" id="line_731">  731.</a></span><span class="count    ">   1542</span><span>// This function will exec &lt;sql&gt; in &lt;db&gt; and return &lt;result&gt;.</span></pre>
-<pre><span class="lineno"><a href="#line_732" id="line_732">  732.</a></span><span class="count    ">   1542</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_733" id="line_733">  733.</a></span><span class="count    ">   1542</span><span>    let baton = jsbatonCreate("_dbExec");</span></pre>
-<pre><span class="lineno"><a href="#line_734" id="line_734">  734.</a></span><span class="count    ">   1542</span><span>    let bindByKey = !Array.isArray(bindList);</span></pre>
-<pre><span class="lineno"><a href="#line_735" id="line_735">  735.</a></span><span class="count    ">   1542</span><span>    let bufi = [0];</span></pre>
-<pre><span class="lineno"><a href="#line_736" id="line_736">  736.</a></span><span class="count    ">   1542</span><span>    let referenceList = [];</span></pre>
-<pre><span class="lineno"><a href="#line_737" id="line_737">  737.</a></span><span class="count    ">   1542</span><span>    let result;</span></pre>
+<pre><span class="lineno"><a href="#line_723" id="line_723">  723.</a></span><span class="count    ">   1543</span><span>async function dbExecAsync({</span></pre>
+<pre><span class="lineno"><a href="#line_724" id="line_724">  724.</a></span><span class="count    ">   1543</span><span>    bindList = [],</span></pre>
+<pre><span class="lineno"><a href="#line_725" id="line_725">  725.</a></span><span class="count    ">   1543</span><span>    db,</span></pre>
+<pre><span class="lineno"><a href="#line_726" id="line_726">  726.</a></span><span class="count    ">   1543</span><span>    modeNoop,</span></pre>
+<pre><span class="lineno"><a href="#line_727" id="line_727">  727.</a></span><span class="count    ">   1543</span><span>    responseType,</span></pre>
+<pre><span class="lineno"><a href="#line_728" id="line_728">  728.</a></span><span class="count    ">   1543</span><span>    sql</span></pre>
+<pre><span class="lineno"><a href="#line_729" id="line_729">  729.</a></span><span class="count    ">   1543</span><span>}) {</span></pre>
+<pre><span class="lineno"><a href="#line_730" id="line_730">  730.</a></span><span class="count    ">   1543</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_731" id="line_731">  731.</a></span><span class="count    ">   1543</span><span>// This function will exec &lt;sql&gt; in &lt;db&gt; and return &lt;result&gt;.</span></pre>
+<pre><span class="lineno"><a href="#line_732" id="line_732">  732.</a></span><span class="count    ">   1543</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_733" id="line_733">  733.</a></span><span class="count    ">   1543</span><span>    let baton = jsbatonCreate("_dbExec");</span></pre>
+<pre><span class="lineno"><a href="#line_734" id="line_734">  734.</a></span><span class="count    ">   1543</span><span>    let bindByKey = !Array.isArray(bindList);</span></pre>
+<pre><span class="lineno"><a href="#line_735" id="line_735">  735.</a></span><span class="count    ">   1543</span><span>    let bufi = [0];</span></pre>
+<pre><span class="lineno"><a href="#line_736" id="line_736">  736.</a></span><span class="count    ">   1543</span><span>    let referenceList = [];</span></pre>
+<pre><span class="lineno"><a href="#line_737" id="line_737">  737.</a></span><span class="count    ">   1543</span><span>    let result;</span></pre>
 <pre><span class="lineno"><a href="#line_738" id="line_738">  738.</a></span><span class="count    ">      1</span><span>    if (modeNoop) {</span></pre>
 <pre><span class="lineno"><a href="#line_739" id="line_739">  739.</a></span><span class="count    ">      1</span><span>        return;</span></pre>
-<pre><span class="lineno"><a href="#line_740" id="line_740">  740.</a></span><span class="count    ">   1541</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_741" id="line_741">  741.</a></span><span class="count    ">   1541</span><span>    // one loop - entries of an array are index-ordered and skip holes, as</span></pre>
-<pre><span class="lineno"><a href="#line_742" id="line_742">  742.</a></span><span class="count    ">   1541</span><span>    // forEach does [r9 2026-12-18]</span></pre>
+<pre><span class="lineno"><a href="#line_740" id="line_740">  740.</a></span><span class="count    ">   1542</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_741" id="line_741">  741.</a></span><span class="count    ">   1542</span><span>    // one loop - entries of an array are index-ordered and skip holes, as</span></pre>
+<pre><span class="lineno"><a href="#line_742" id="line_742">  742.</a></span><span class="count    ">   1542</span><span>    // forEach does [r9 2026-12-18]</span></pre>
 <pre><span class="lineno"><a href="#line_743" id="line_743">  743.</a></span><span class="count    ">   1623</span><span>    Object.entries(bindList).forEach(function ([key, val]) {</span></pre>
-<pre><span class="lineno"><a href="#line_744" id="line_744">  744.</a></span><span class="count    ">   1541</span><span>        if (bindByKey) {</span></pre>
-<pre><span class="lineno"><a href="#line_745" id="line_745">  745.</a></span><span class="count    ">   1541</span><span>            baton = jsbatonSetValue(baton, undefined, `:${key}\u0000`);</span></pre>
-<pre><span class="lineno"><a href="#line_746" id="line_746">  746.</a></span><span class="count    ">   1541</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_744" id="line_744">  744.</a></span><span class="count    ">   1542</span><span>        if (bindByKey) {</span></pre>
+<pre><span class="lineno"><a href="#line_745" id="line_745">  745.</a></span><span class="count    ">   1542</span><span>            baton = jsbatonSetValue(baton, undefined, `:${key}\u0000`);</span></pre>
+<pre><span class="lineno"><a href="#line_746" id="line_746">  746.</a></span><span class="count    ">   1542</span><span>        }</span></pre>
 <pre><span class="lineno"><a href="#line_747" id="line_747">  747.</a></span><span class="count    ">   1623</span><span>        baton = jsbatonSetValue(baton, undefined, val, bufi, referenceList);</span></pre>
 <pre><span class="lineno"><a href="#line_748" id="line_748">  748.</a></span><span class="count    ">   1623</span><span>    });</span></pre>
-<pre><span class="lineno"><a href="#line_749" id="line_749">  749.</a></span><span class="count    ">   1541</span><span>    [</span></pre>
-<pre><span class="lineno"><a href="#line_750" id="line_750">  750.</a></span><span class="count    ">   1541</span><span>        baton, ...result</span></pre>
-<pre><span class="lineno"><a href="#line_751" id="line_751">  751.</a></span><span class="count    ">   1541</span><span>    ] = await dbCallAsync(</span></pre>
-<pre><span class="lineno"><a href="#line_752" id="line_752">  752.</a></span><span class="count    ">   1541</span><span>        baton,</span></pre>
-<pre><span class="lineno"><a href="#line_753" id="line_753">  753.</a></span><span class="count    ">   1541</span><span>        [</span></pre>
-<pre><span class="lineno"><a href="#line_754" id="line_754">  754.</a></span><span class="count    ">   1541</span><span>            // 0. db</span></pre>
-<pre><span class="lineno"><a href="#line_755" id="line_755">  755.</a></span><span class="count    ">   1541</span><span>            db,</span></pre>
-<pre><span class="lineno"><a href="#line_756" id="line_756">  756.</a></span><span class="count    ">   1541</span><span>            // 1. sql</span></pre>
-<pre><span class="lineno"><a href="#line_757" id="line_757">  757.</a></span><span class="count    ">   1541</span><span>            String(sql) + "\n;\nPRAGMA noop",</span></pre>
-<pre><span class="lineno"><a href="#line_758" id="line_758">  758.</a></span><span class="count    ">   1541</span><span>            // 2. bindList.length</span></pre>
-<pre><span class="lineno"><a href="#line_759" id="line_759">  759.</a></span><span class="count    ">   1541</span><span>            Object.keys(bindList).length,</span></pre>
-<pre><span class="lineno"><a href="#line_760" id="line_760">  760.</a></span><span class="count    ">   1541</span><span>            // 3. bindByKey</span></pre>
-<pre><span class="lineno"><a href="#line_761" id="line_761">  761.</a></span><span class="count    ">   1541</span><span>            bindByKey,</span></pre>
-<pre><span class="lineno"><a href="#line_762" id="line_762">  762.</a></span><span class="count    ">   1541</span><span>            // 4. responseType</span></pre>
-<pre><span class="lineno"><a href="#line_763" id="line_763">  763.</a></span><span class="count    ">   1541</span><span>            (</span></pre>
-<pre><span class="lineno"><a href="#line_764" id="line_764">  764.</a></span><span class="count    ">   1541</span><span>                responseType === "lastvalue"</span></pre>
-<pre><span class="lineno"><a href="#line_765" id="line_765">  765.</a></span><span class="count    ">   1541</span><span>                ? SQLITE_RESPONSETYPE_LASTVALUE</span></pre>
-<pre><span class="lineno"><a href="#line_766" id="line_766">  766.</a></span><span class="count    ">    413</span><span>                : 0</span></pre>
-<pre><span class="lineno"><a href="#line_767" id="line_767">  767.</a></span><span class="count    ">   1542</span><span>            )</span></pre>
-<pre><span class="lineno"><a href="#line_768" id="line_768">  768.</a></span><span class="count    ">   1542</span><span>        ],</span></pre>
-<pre><span class="lineno"><a href="#line_769" id="line_769">  769.</a></span><span class="count    ">   1542</span><span>        "modeDbExec"</span></pre>
+<pre><span class="lineno"><a href="#line_749" id="line_749">  749.</a></span><span class="count    ">   1542</span><span>    [</span></pre>
+<pre><span class="lineno"><a href="#line_750" id="line_750">  750.</a></span><span class="count    ">   1542</span><span>        baton, ...result</span></pre>
+<pre><span class="lineno"><a href="#line_751" id="line_751">  751.</a></span><span class="count    ">   1542</span><span>    ] = await dbCallAsync(</span></pre>
+<pre><span class="lineno"><a href="#line_752" id="line_752">  752.</a></span><span class="count    ">   1542</span><span>        baton,</span></pre>
+<pre><span class="lineno"><a href="#line_753" id="line_753">  753.</a></span><span class="count    ">   1542</span><span>        [</span></pre>
+<pre><span class="lineno"><a href="#line_754" id="line_754">  754.</a></span><span class="count    ">   1542</span><span>            // 0. db</span></pre>
+<pre><span class="lineno"><a href="#line_755" id="line_755">  755.</a></span><span class="count    ">   1542</span><span>            db,</span></pre>
+<pre><span class="lineno"><a href="#line_756" id="line_756">  756.</a></span><span class="count    ">   1542</span><span>            // 1. sql</span></pre>
+<pre><span class="lineno"><a href="#line_757" id="line_757">  757.</a></span><span class="count    ">   1542</span><span>            String(sql) + "\n;\nPRAGMA noop",</span></pre>
+<pre><span class="lineno"><a href="#line_758" id="line_758">  758.</a></span><span class="count    ">   1542</span><span>            // 2. bindList.length</span></pre>
+<pre><span class="lineno"><a href="#line_759" id="line_759">  759.</a></span><span class="count    ">   1542</span><span>            Object.keys(bindList).length,</span></pre>
+<pre><span class="lineno"><a href="#line_760" id="line_760">  760.</a></span><span class="count    ">   1542</span><span>            // 3. bindByKey</span></pre>
+<pre><span class="lineno"><a href="#line_761" id="line_761">  761.</a></span><span class="count    ">   1542</span><span>            bindByKey,</span></pre>
+<pre><span class="lineno"><a href="#line_762" id="line_762">  762.</a></span><span class="count    ">   1542</span><span>            // 4. responseType</span></pre>
+<pre><span class="lineno"><a href="#line_763" id="line_763">  763.</a></span><span class="count    ">   1542</span><span>            (</span></pre>
+<pre><span class="lineno"><a href="#line_764" id="line_764">  764.</a></span><span class="count    ">   1542</span><span>                responseType === "lastvalue"</span></pre>
+<pre><span class="lineno"><a href="#line_765" id="line_765">  765.</a></span><span class="count    ">   1542</span><span>                ? SQLITE_RESPONSETYPE_LASTVALUE</span></pre>
+<pre><span class="lineno"><a href="#line_766" id="line_766">  766.</a></span><span class="count    ">    414</span><span>                : 0</span></pre>
+<pre><span class="lineno"><a href="#line_767" id="line_767">  767.</a></span><span class="count    ">   1543</span><span>            )</span></pre>
+<pre><span class="lineno"><a href="#line_768" id="line_768">  768.</a></span><span class="count    ">   1543</span><span>        ],</span></pre>
+<pre><span class="lineno"><a href="#line_769" id="line_769">  769.</a></span><span class="count    ">   1543</span><span>        "modeDbExec"</span></pre>
 <pre><span class="lineno"><a href="#line_770" id="line_770">  770.</a></span><span class="count    ">   1460</span><span>    );</span></pre>
 <pre><span class="lineno"><a href="#line_771" id="line_771">  771.</a></span><span class="count    ">   1460</span><span>    // 1 is ignored; kept so a prebuilt addon of either age works.</span></pre>
 <pre><span class="lineno"><a href="#line_772" id="line_772">  772.</a></span><span class="count    ">   1460</span><span>    // if-shape, not a ternary: node runs every line [owner 2026-12-18]</span></pre>
@@ -977,9 +977,9 @@ body {
 <pre><span class="lineno"><a href="#line_812" id="line_812">  812.</a></span><span class="count    ">      1</span><span>        return;</span></pre>
 <pre><span class="lineno"><a href="#line_813" id="line_813">  813.</a></span><span class="count    ">      1</span><span>    }</span></pre>
 <pre><span class="lineno"><a href="#line_814" id="line_814">  814.</a></span><span class="count    ">      1</span><span>    result = Object.values(DB_EXEC_PROFILE_DICT);</span></pre>
-<pre><span class="lineno"><a href="#line_815" id="line_815">  815.</a></span><span class="count    ">    964</span><span>    result.sort(function (aa, bb) {</span></pre>
-<pre><span class="lineno"><a href="#line_816" id="line_816">  816.</a></span><span class="count    ">    251</span><span>        return ((bb.timeElapsed - aa.timeElapsed) || (bb.count - aa.count));</span></pre>
-<pre><span class="lineno"><a href="#line_817" id="line_817">  817.</a></span><span class="count    ">    964</span><span>    });</span></pre>
+<pre><span class="lineno"><a href="#line_815" id="line_815">  815.</a></span><span class="count    ">    864</span><span>    result.sort(function (aa, bb) {</span></pre>
+<pre><span class="lineno"><a href="#line_816" id="line_816">  816.</a></span><span class="count    ">    293</span><span>        return ((bb.timeElapsed - aa.timeElapsed) || (bb.count - aa.count));</span></pre>
+<pre><span class="lineno"><a href="#line_817" id="line_817">  817.</a></span><span class="count    ">    864</span><span>    });</span></pre>
 <pre><span class="lineno"><a href="#line_818" id="line_818">  818.</a></span><span class="count    ">     20</span><span>    result = result.slice(0, 20).map(function ({</span></pre>
 <pre><span class="lineno"><a href="#line_819" id="line_819">  819.</a></span><span class="count    ">     20</span><span>        count,</span></pre>
 <pre><span class="lineno"><a href="#line_820" id="line_820">  820.</a></span><span class="count    ">     20</span><span>        sql,</span></pre>
@@ -1191,7 +1191,7 @@ body {
 <pre><span class="lineno"><a href="#line_1026" id="line_1026"> 1026.</a></span><span class="count    ">      2</span><span>        });</span></pre>
 <pre><span class="lineno"><a href="#line_1027" id="line_1027"> 1027.</a></span><span class="count    ">      1</span><span>    }</span></pre>
 <pre><span class="lineno"><a href="#line_1028" id="line_1028"> 1028.</a></span><span class="count    ">     14</span><span>    // headerMissing</span></pre>
-<pre><span class="lineno"><a href="#line_1029" id="line_1029"> 1029.</a></span><span class="count    ">      3</span><span>    if (headerMissing &amp;&amp; rowList.length &gt; 0) {</span></pre>
+<pre><span class="lineno"><a href="#line_1029" id="line_1029"> 1029.</a></span><span class="count    ">      3</span><span>    if (headerMissing &amp;&amp; rowList.length &gt; 0 &amp;&amp; Array.isArray(rowList[0])) {</span></pre>
 <pre><span class="lineno"><a href="#line_1030" id="line_1030"> 1030.</a></span><span class="count    ">     59</span><span>        rowList.unshift(Array.from(rowList[0]).map(function (ignore, ii) {</span></pre>
 <pre><span class="lineno"><a href="#line_1031" id="line_1031"> 1031.</a></span><span class="count    ">     59</span><span>            return String(ii + 1);</span></pre>
 <pre><span class="lineno"><a href="#line_1032" id="line_1032"> 1032.</a></span><span class="count    ">     59</span><span>        }));</span></pre>
@@ -1332,21 +1332,21 @@ body {
 <pre><span class="lineno"><a href="#line_1167" id="line_1167"> 1167.</a></span><span class="count    ">     82</span><span>    return buf &amp;&amp; buf.constructor === ArrayBuffer;</span></pre>
 <pre><span class="lineno"><a href="#line_1168" id="line_1168"> 1168.</a></span><span class="count    ">     96</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_1169" id="line_1169"> 1169.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1170" id="line_1170"> 1170.</a></span><span class="count    ">   1640</span><span>function jsbatonCreate(funcname) {</span></pre>
-<pre><span class="lineno"><a href="#line_1171" id="line_1171"> 1171.</a></span><span class="count    ">   1640</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1172" id="line_1172"> 1172.</a></span><span class="count    ">   1640</span><span>// This function will create buffer &lt;baton&gt;.</span></pre>
-<pre><span class="lineno"><a href="#line_1173" id="line_1173"> 1173.</a></span><span class="count    ">   1640</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1174" id="line_1174"> 1174.</a></span><span class="count    ">   1640</span><span>    let baton = new DataView(new ArrayBuffer(JSBATON_OFFSET_ALL));</span></pre>
-<pre><span class="lineno"><a href="#line_1175" id="line_1175"> 1175.</a></span><span class="count    ">   1640</span><span>    // init nused; c never reads nallc</span></pre>
-<pre><span class="lineno"><a href="#line_1176" id="line_1176"> 1176.</a></span><span class="count    ">   1640</span><span>    baton.setInt32(4, JSBATON_OFFSET_ALL, true);</span></pre>
-<pre><span class="lineno"><a href="#line_1177" id="line_1177"> 1177.</a></span><span class="count    ">   1640</span><span>    // copy funcname into baton</span></pre>
-<pre><span class="lineno"><a href="#line_1178" id="line_1178"> 1178.</a></span><span class="count    ">   1640</span><span>    new Uint8Array(</span></pre>
-<pre><span class="lineno"><a href="#line_1179" id="line_1179"> 1179.</a></span><span class="count    ">   1640</span><span>        baton.buffer,</span></pre>
-<pre><span class="lineno"><a href="#line_1180" id="line_1180"> 1180.</a></span><span class="count    ">   1640</span><span>        baton.byteOffset + JSBATON_OFFSET_FUNCNAME,</span></pre>
-<pre><span class="lineno"><a href="#line_1181" id="line_1181"> 1181.</a></span><span class="count    ">   1640</span><span>        SIZEOF_FUNCNAME - 1</span></pre>
-<pre><span class="lineno"><a href="#line_1182" id="line_1182"> 1182.</a></span><span class="count    ">   1640</span><span>    ).set(new TextEncoder().encode(funcname));</span></pre>
-<pre><span class="lineno"><a href="#line_1183" id="line_1183"> 1183.</a></span><span class="count    ">   1640</span><span>    return baton;</span></pre>
-<pre><span class="lineno"><a href="#line_1184" id="line_1184"> 1184.</a></span><span class="count    ">   1640</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_1170" id="line_1170"> 1170.</a></span><span class="count    ">   1641</span><span>function jsbatonCreate(funcname) {</span></pre>
+<pre><span class="lineno"><a href="#line_1171" id="line_1171"> 1171.</a></span><span class="count    ">   1641</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_1172" id="line_1172"> 1172.</a></span><span class="count    ">   1641</span><span>// This function will create buffer &lt;baton&gt;.</span></pre>
+<pre><span class="lineno"><a href="#line_1173" id="line_1173"> 1173.</a></span><span class="count    ">   1641</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_1174" id="line_1174"> 1174.</a></span><span class="count    ">   1641</span><span>    let baton = new DataView(new ArrayBuffer(JSBATON_OFFSET_ALL));</span></pre>
+<pre><span class="lineno"><a href="#line_1175" id="line_1175"> 1175.</a></span><span class="count    ">   1641</span><span>    // init nused; c never reads nallc</span></pre>
+<pre><span class="lineno"><a href="#line_1176" id="line_1176"> 1176.</a></span><span class="count    ">   1641</span><span>    baton.setInt32(4, JSBATON_OFFSET_ALL, true);</span></pre>
+<pre><span class="lineno"><a href="#line_1177" id="line_1177"> 1177.</a></span><span class="count    ">   1641</span><span>    // copy funcname into baton</span></pre>
+<pre><span class="lineno"><a href="#line_1178" id="line_1178"> 1178.</a></span><span class="count    ">   1641</span><span>    new Uint8Array(</span></pre>
+<pre><span class="lineno"><a href="#line_1179" id="line_1179"> 1179.</a></span><span class="count    ">   1641</span><span>        baton.buffer,</span></pre>
+<pre><span class="lineno"><a href="#line_1180" id="line_1180"> 1180.</a></span><span class="count    ">   1641</span><span>        baton.byteOffset + JSBATON_OFFSET_FUNCNAME,</span></pre>
+<pre><span class="lineno"><a href="#line_1181" id="line_1181"> 1181.</a></span><span class="count    ">   1641</span><span>        SIZEOF_FUNCNAME - 1</span></pre>
+<pre><span class="lineno"><a href="#line_1182" id="line_1182"> 1182.</a></span><span class="count    ">   1641</span><span>    ).set(new TextEncoder().encode(funcname));</span></pre>
+<pre><span class="lineno"><a href="#line_1183" id="line_1183"> 1183.</a></span><span class="count    ">   1641</span><span>    return baton;</span></pre>
+<pre><span class="lineno"><a href="#line_1184" id="line_1184"> 1184.</a></span><span class="count    ">   1641</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_1185" id="line_1185"> 1185.</a></span><span class="count    ">      1</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_1186" id="line_1186"> 1186.</a></span><span class="count    ">     24</span><span>function jsbatonGetInt64(baton, argi) {</span></pre>
 <pre><span class="lineno"><a href="#line_1187" id="line_1187"> 1187.</a></span><span class="count    ">     24</span><span></span></pre>
@@ -1368,29 +1368,29 @@ body {
 <pre><span class="lineno"><a href="#line_1203" id="line_1203"> 1203.</a></span><span class="count    ">      9</span><span>    ));</span></pre>
 <pre><span class="lineno"><a href="#line_1204" id="line_1204"> 1204.</a></span><span class="count    ">      9</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_1205" id="line_1205"> 1205.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1206" id="line_1206"> 1206.</a></span><span class="count    ">   4446</span><span>function jsbatonSetValue(baton, argi, val, bufi, referenceList) {</span></pre>
-<pre><span class="lineno"><a href="#line_1207" id="line_1207"> 1207.</a></span><span class="count    ">   4446</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1208" id="line_1208"> 1208.</a></span><span class="count    ">   4446</span><span>// This function will set &lt;val&gt; to buffer &lt;baton&gt;.</span></pre>
-<pre><span class="lineno"><a href="#line_1209" id="line_1209"> 1209.</a></span><span class="count    ">   4446</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1210" id="line_1210"> 1210.</a></span><span class="count    ">   4446</span><span>    let nn;</span></pre>
-<pre><span class="lineno"><a href="#line_1211" id="line_1211"> 1211.</a></span><span class="count    ">   4446</span><span>    let nused;</span></pre>
-<pre><span class="lineno"><a href="#line_1212" id="line_1212"> 1212.</a></span><span class="count    ">   4446</span><span>    let tmp;</span></pre>
-<pre><span class="lineno"><a href="#line_1213" id="line_1213"> 1213.</a></span><span class="count    ">   4446</span><span>    let vsize;</span></pre>
-<pre><span class="lineno"><a href="#line_1214" id="line_1214"> 1214.</a></span><span class="count    ">   4446</span><span>    let vtype;</span></pre>
-<pre><span class="lineno"><a href="#line_1215" id="line_1215"> 1215.</a></span><span class="count    ">   4446</span><span>    // 10. 1.boolean</span></pre>
-<pre><span class="lineno"><a href="#line_1216" id="line_1216"> 1216.</a></span><span class="count    ">   4422</span><span>    if (val === 1 || val === 1n) {</span></pre>
+<pre><span class="lineno"><a href="#line_1206" id="line_1206"> 1206.</a></span><span class="count    ">   4447</span><span>function jsbatonSetValue(baton, argi, val, bufi, referenceList) {</span></pre>
+<pre><span class="lineno"><a href="#line_1207" id="line_1207"> 1207.</a></span><span class="count    ">   4447</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_1208" id="line_1208"> 1208.</a></span><span class="count    ">   4447</span><span>// This function will set &lt;val&gt; to buffer &lt;baton&gt;.</span></pre>
+<pre><span class="lineno"><a href="#line_1209" id="line_1209"> 1209.</a></span><span class="count    ">   4447</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_1210" id="line_1210"> 1210.</a></span><span class="count    ">   4447</span><span>    let nn;</span></pre>
+<pre><span class="lineno"><a href="#line_1211" id="line_1211"> 1211.</a></span><span class="count    ">   4447</span><span>    let nused;</span></pre>
+<pre><span class="lineno"><a href="#line_1212" id="line_1212"> 1212.</a></span><span class="count    ">   4447</span><span>    let tmp;</span></pre>
+<pre><span class="lineno"><a href="#line_1213" id="line_1213"> 1213.</a></span><span class="count    ">   4447</span><span>    let vsize;</span></pre>
+<pre><span class="lineno"><a href="#line_1214" id="line_1214"> 1214.</a></span><span class="count    ">   4447</span><span>    let vtype;</span></pre>
+<pre><span class="lineno"><a href="#line_1215" id="line_1215"> 1215.</a></span><span class="count    ">   4447</span><span>    // 10. 1.boolean</span></pre>
+<pre><span class="lineno"><a href="#line_1216" id="line_1216"> 1216.</a></span><span class="count    ">   4423</span><span>    if (val === 1 || val === 1n) {</span></pre>
 <pre><span class="lineno"><a href="#line_1217" id="line_1217"> 1217.</a></span><span class="count    ">     27</span><span>        val = true;</span></pre>
 <pre><span class="lineno"><a href="#line_1218" id="line_1218"> 1218.</a></span><span class="count    ">     27</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_1219" id="line_1219"> 1219.</a></span><span class="count    ">   4446</span><span>    switch (</span></pre>
-<pre><span class="lineno"><a href="#line_1220" id="line_1220"> 1220.</a></span><span class="count    ">   4446</span><span>        val</span></pre>
-<pre><span class="lineno"><a href="#line_1221" id="line_1221"> 1221.</a></span><span class="count    ">   4113</span><span>        ? "1." + typeof(val)</span></pre>
+<pre><span class="lineno"><a href="#line_1219" id="line_1219"> 1219.</a></span><span class="count    ">   4447</span><span>    switch (</span></pre>
+<pre><span class="lineno"><a href="#line_1220" id="line_1220"> 1220.</a></span><span class="count    ">   4447</span><span>        val</span></pre>
+<pre><span class="lineno"><a href="#line_1221" id="line_1221"> 1221.</a></span><span class="count    ">   4114</span><span>        ? "1." + typeof(val)</span></pre>
 <pre><span class="lineno"><a href="#line_1222" id="line_1222"> 1222.</a></span><span class="count    ">    333</span><span>        : "0." + typeof(val)</span></pre>
-<pre><span class="lineno"><a href="#line_1223" id="line_1223"> 1223.</a></span><span class="count    ">   4446</span><span>    ) {</span></pre>
-<pre><span class="lineno"><a href="#line_1224" id="line_1224"> 1224.</a></span><span class="count    ">   4446</span><span>    //  1. 0.bigint</span></pre>
+<pre><span class="lineno"><a href="#line_1223" id="line_1223"> 1223.</a></span><span class="count    ">   4447</span><span>    ) {</span></pre>
+<pre><span class="lineno"><a href="#line_1224" id="line_1224"> 1224.</a></span><span class="count    ">   4447</span><span>    //  1. 0.bigint</span></pre>
 <pre><span class="lineno"><a href="#line_1225" id="line_1225"> 1225.</a></span><span class="count    ">     12</span><span>    case "0.bigint":</span></pre>
-<pre><span class="lineno"><a href="#line_1226" id="line_1226"> 1226.</a></span><span class="count    ">   4446</span><span>    //  2. 0.boolean</span></pre>
+<pre><span class="lineno"><a href="#line_1226" id="line_1226"> 1226.</a></span><span class="count    ">   4447</span><span>    //  2. 0.boolean</span></pre>
 <pre><span class="lineno"><a href="#line_1227" id="line_1227"> 1227.</a></span><span class="count    ">     15</span><span>    case "0.boolean":</span></pre>
-<pre><span class="lineno"><a href="#line_1228" id="line_1228"> 1228.</a></span><span class="count    ">   4446</span><span>    //  4. 0.number</span></pre>
+<pre><span class="lineno"><a href="#line_1228" id="line_1228"> 1228.</a></span><span class="count    ">   4447</span><span>    //  4. 0.number</span></pre>
 <pre><span class="lineno"><a href="#line_1229" id="line_1229"> 1229.</a></span><span class="count    ">    211</span><span>    case "0.number":</span></pre>
 <pre><span class="lineno"><a href="#line_1230" id="line_1230"> 1230.</a></span><span class="count    ">    211</span><span>        if (Number.isNaN(val)) {</span></pre>
 <pre><span class="lineno"><a href="#line_1231" id="line_1231"> 1231.</a></span><span class="count    ">    211</span><span>            vtype = SQLITE_DATATYPE_NULL;</span></pre>
@@ -1400,50 +1400,50 @@ body {
 <pre><span class="lineno"><a href="#line_1235" id="line_1235"> 1235.</a></span><span class="count    ">    211</span><span>        vtype = SQLITE_DATATYPE_INTEGER_0;</span></pre>
 <pre><span class="lineno"><a href="#line_1236" id="line_1236"> 1236.</a></span><span class="count    ">    211</span><span>        vsize = 0;</span></pre>
 <pre><span class="lineno"><a href="#line_1237" id="line_1237"> 1237.</a></span><span class="count    ">    211</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1238" id="line_1238"> 1238.</a></span><span class="count    ">   4446</span><span>    //  3. 0.function</span></pre>
-<pre><span class="lineno"><a href="#line_1239" id="line_1239"> 1239.</a></span><span class="count    ">   4446</span><span>    // case "0.function":</span></pre>
-<pre><span class="lineno"><a href="#line_1240" id="line_1240"> 1240.</a></span><span class="count    ">   4446</span><span>    //  5. 0.object</span></pre>
+<pre><span class="lineno"><a href="#line_1238" id="line_1238"> 1238.</a></span><span class="count    ">   4447</span><span>    //  3. 0.function</span></pre>
+<pre><span class="lineno"><a href="#line_1239" id="line_1239"> 1239.</a></span><span class="count    ">   4447</span><span>    // case "0.function":</span></pre>
+<pre><span class="lineno"><a href="#line_1240" id="line_1240"> 1240.</a></span><span class="count    ">   4447</span><span>    //  5. 0.object</span></pre>
 <pre><span class="lineno"><a href="#line_1241" id="line_1241"> 1241.</a></span><span class="count    ">     95</span><span>    case "0.object":</span></pre>
-<pre><span class="lineno"><a href="#line_1242" id="line_1242"> 1242.</a></span><span class="count    ">   4446</span><span>    //  7. 0.symbol</span></pre>
+<pre><span class="lineno"><a href="#line_1242" id="line_1242"> 1242.</a></span><span class="count    ">   4447</span><span>    //  7. 0.symbol</span></pre>
 <pre><span class="lineno"><a href="#line_1243" id="line_1243"> 1243.</a></span><span class="count    ">     95</span><span>    case "0.symbol":</span></pre>
-<pre><span class="lineno"><a href="#line_1244" id="line_1244"> 1244.</a></span><span class="count    ">   4446</span><span>    //  8. 0.undefined</span></pre>
+<pre><span class="lineno"><a href="#line_1244" id="line_1244"> 1244.</a></span><span class="count    ">   4447</span><span>    //  8. 0.undefined</span></pre>
 <pre><span class="lineno"><a href="#line_1245" id="line_1245"> 1245.</a></span><span class="count    ">     99</span><span>    case "0.undefined":</span></pre>
-<pre><span class="lineno"><a href="#line_1246" id="line_1246"> 1246.</a></span><span class="count    ">   4446</span><span>    // 11. 1.function</span></pre>
+<pre><span class="lineno"><a href="#line_1246" id="line_1246"> 1246.</a></span><span class="count    ">   4447</span><span>    // 11. 1.function</span></pre>
 <pre><span class="lineno"><a href="#line_1247" id="line_1247"> 1247.</a></span><span class="count    ">    110</span><span>    case "1.function":</span></pre>
-<pre><span class="lineno"><a href="#line_1248" id="line_1248"> 1248.</a></span><span class="count    ">   4446</span><span>    // 15. 1.symbol</span></pre>
+<pre><span class="lineno"><a href="#line_1248" id="line_1248"> 1248.</a></span><span class="count    ">   4447</span><span>    // 15. 1.symbol</span></pre>
 <pre><span class="lineno"><a href="#line_1249" id="line_1249"> 1249.</a></span><span class="count    ">    113</span><span>    case "1.symbol":</span></pre>
 <pre><span class="lineno"><a href="#line_1250" id="line_1250"> 1250.</a></span><span class="count    ">    113</span><span>    // 16. 1.undefined</span></pre>
 <pre><span class="lineno"><a href="#line_1251" id="line_1251"> 1251.</a></span><span class="count    ">    113</span><span>    // case "1.undefined":</span></pre>
 <pre><span class="lineno"><a href="#line_1252" id="line_1252"> 1252.</a></span><span class="count    ">    113</span><span>        vtype = SQLITE_DATATYPE_NULL;</span></pre>
 <pre><span class="lineno"><a href="#line_1253" id="line_1253"> 1253.</a></span><span class="count    ">    113</span><span>        vsize = 0;</span></pre>
 <pre><span class="lineno"><a href="#line_1254" id="line_1254"> 1254.</a></span><span class="count    ">    113</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1255" id="line_1255"> 1255.</a></span><span class="count    ">   4446</span><span>    //  6. 0.string</span></pre>
+<pre><span class="lineno"><a href="#line_1255" id="line_1255"> 1255.</a></span><span class="count    ">   4447</span><span>    //  6. 0.string</span></pre>
 <pre><span class="lineno"><a href="#line_1256" id="line_1256"> 1256.</a></span><span class="count    ">     23</span><span>    case "0.string":</span></pre>
 <pre><span class="lineno"><a href="#line_1257" id="line_1257"> 1257.</a></span><span class="count    ">     23</span><span>        vtype = SQLITE_DATATYPE_TEXT_0;</span></pre>
 <pre><span class="lineno"><a href="#line_1258" id="line_1258"> 1258.</a></span><span class="count    ">     23</span><span>        vsize = 0;</span></pre>
 <pre><span class="lineno"><a href="#line_1259" id="line_1259"> 1259.</a></span><span class="count    ">     23</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1260" id="line_1260"> 1260.</a></span><span class="count    ">   4446</span><span>    //  9. 1.bigint</span></pre>
+<pre><span class="lineno"><a href="#line_1260" id="line_1260"> 1260.</a></span><span class="count    ">   4447</span><span>    //  9. 1.bigint</span></pre>
 <pre><span class="lineno"><a href="#line_1261" id="line_1261"> 1261.</a></span><span class="count    ">     21</span><span>    case "1.bigint":</span></pre>
 <pre><span class="lineno"><a href="#line_1262" id="line_1262"> 1262.</a></span><span class="count    ">     21</span><span>        vtype = SQLITE_DATATYPE_INTEGER;</span></pre>
 <pre><span class="lineno"><a href="#line_1263" id="line_1263"> 1263.</a></span><span class="count    ">     21</span><span>        vsize = 8;</span></pre>
 <pre><span class="lineno"><a href="#line_1264" id="line_1264"> 1264.</a></span><span class="count    ">     21</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1265" id="line_1265"> 1265.</a></span><span class="count    ">   4446</span><span>    // 10. 1.boolean</span></pre>
+<pre><span class="lineno"><a href="#line_1265" id="line_1265"> 1265.</a></span><span class="count    ">   4447</span><span>    // 10. 1.boolean</span></pre>
 <pre><span class="lineno"><a href="#line_1266" id="line_1266"> 1266.</a></span><span class="count    ">     30</span><span>    case "1.boolean":</span></pre>
 <pre><span class="lineno"><a href="#line_1267" id="line_1267"> 1267.</a></span><span class="count    ">     30</span><span>        vtype = SQLITE_DATATYPE_INTEGER_1;</span></pre>
 <pre><span class="lineno"><a href="#line_1268" id="line_1268"> 1268.</a></span><span class="count    ">     30</span><span>        vsize = 0;</span></pre>
 <pre><span class="lineno"><a href="#line_1269" id="line_1269"> 1269.</a></span><span class="count    ">     30</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1270" id="line_1270"> 1270.</a></span><span class="count    ">   4446</span><span>    // 12. 1.number</span></pre>
+<pre><span class="lineno"><a href="#line_1270" id="line_1270"> 1270.</a></span><span class="count    ">   4447</span><span>    // 12. 1.number</span></pre>
 <pre><span class="lineno"><a href="#line_1271" id="line_1271"> 1271.</a></span><span class="count    ">    534</span><span>    case "1.number":</span></pre>
 <pre><span class="lineno"><a href="#line_1272" id="line_1272"> 1272.</a></span><span class="count    ">    534</span><span>        vtype = SQLITE_DATATYPE_FLOAT;</span></pre>
 <pre><span class="lineno"><a href="#line_1273" id="line_1273"> 1273.</a></span><span class="count    ">    534</span><span>        vsize = 8;</span></pre>
 <pre><span class="lineno"><a href="#line_1274" id="line_1274"> 1274.</a></span><span class="count    ">    534</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1275" id="line_1275"> 1275.</a></span><span class="count    ">   4446</span><span>    // 14. 1.string</span></pre>
-<pre><span class="lineno"><a href="#line_1276" id="line_1276"> 1276.</a></span><span class="count    ">   3447</span><span>    case "1.string":</span></pre>
-<pre><span class="lineno"><a href="#line_1277" id="line_1277"> 1277.</a></span><span class="count    ">   3447</span><span>        val = new TextEncoder().encode(val);</span></pre>
-<pre><span class="lineno"><a href="#line_1278" id="line_1278"> 1278.</a></span><span class="count    ">   3447</span><span>        vtype = SQLITE_DATATYPE_TEXT;</span></pre>
-<pre><span class="lineno"><a href="#line_1279" id="line_1279"> 1279.</a></span><span class="count    ">   3447</span><span>        vsize = 4 + val.byteLength;</span></pre>
-<pre><span class="lineno"><a href="#line_1280" id="line_1280"> 1280.</a></span><span class="count    ">   3447</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1281" id="line_1281"> 1281.</a></span><span class="count    ">   4446</span><span>    // 13. 1.object</span></pre>
+<pre><span class="lineno"><a href="#line_1275" id="line_1275"> 1275.</a></span><span class="count    ">   4447</span><span>    // 14. 1.string</span></pre>
+<pre><span class="lineno"><a href="#line_1276" id="line_1276"> 1276.</a></span><span class="count    ">   3448</span><span>    case "1.string":</span></pre>
+<pre><span class="lineno"><a href="#line_1277" id="line_1277"> 1277.</a></span><span class="count    ">   3448</span><span>        val = new TextEncoder().encode(val);</span></pre>
+<pre><span class="lineno"><a href="#line_1278" id="line_1278"> 1278.</a></span><span class="count    ">   3448</span><span>        vtype = SQLITE_DATATYPE_TEXT;</span></pre>
+<pre><span class="lineno"><a href="#line_1279" id="line_1279"> 1279.</a></span><span class="count    ">   3448</span><span>        vsize = 4 + val.byteLength;</span></pre>
+<pre><span class="lineno"><a href="#line_1280" id="line_1280"> 1280.</a></span><span class="count    ">   3448</span><span>        break;</span></pre>
+<pre><span class="lineno"><a href="#line_1281" id="line_1281"> 1281.</a></span><span class="count    ">   4447</span><span>    // 13. 1.object</span></pre>
 <pre><span class="lineno"><a href="#line_1282" id="line_1282"> 1282.</a></span><span class="count    ">     67</span><span>    default:</span></pre>
 <pre><span class="lineno"><a href="#line_1283" id="line_1283"> 1283.</a></span><span class="count    ">     67</span><span>        // 18. 1.externalbuffer</span></pre>
 <pre><span class="lineno"><a href="#line_1284" id="line_1284"> 1284.</a></span><span class="count    ">     67</span><span>        if (isExternalBuffer(val)) {</span></pre>
@@ -1474,53 +1474,53 @@ body {
 <pre><span class="lineno"><a href="#line_1309" id="line_1309"> 1309.</a></span><span class="count    ">     67</span><span>        );</span></pre>
 <pre><span class="lineno"><a href="#line_1310" id="line_1310"> 1310.</a></span><span class="count    ">     67</span><span>        vtype = SQLITE_DATATYPE_TEXT;</span></pre>
 <pre><span class="lineno"><a href="#line_1311" id="line_1311"> 1311.</a></span><span class="count    ">     67</span><span>        vsize = 4 + val.byteLength;</span></pre>
-<pre><span class="lineno"><a href="#line_1312" id="line_1312"> 1312.</a></span><span class="count    ">   4446</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_1313" id="line_1313"> 1313.</a></span><span class="count    ">   4446</span><span>    nused = baton.getInt32(4, true);</span></pre>
-<pre><span class="lineno"><a href="#line_1314" id="line_1314"> 1314.</a></span><span class="count    ">   4446</span><span>    nn = nused + 1 + vsize;</span></pre>
-<pre><span class="lineno"><a href="#line_1315" id="line_1315"> 1315.</a></span><span class="count    ">   4446</span><span>    assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_1316" id="line_1316"> 1316.</a></span><span class="count    ">   4446</span><span>        nn &lt;= 0x7fff_ffff,</span></pre>
-<pre><span class="lineno"><a href="#line_1317" id="line_1317"> 1317.</a></span><span class="count    ">   4446</span><span>        "jsbaton cannot exceed 0x7fff_ffff / 2,147,483,647 bytes"</span></pre>
-<pre><span class="lineno"><a href="#line_1318" id="line_1318"> 1318.</a></span><span class="count    ">   4446</span><span>    );</span></pre>
-<pre><span class="lineno"><a href="#line_1319" id="line_1319"> 1319.</a></span><span class="count    ">   4446</span><span>    // exponentially grow baton as needed</span></pre>
-<pre><span class="lineno"><a href="#line_1320" id="line_1320"> 1320.</a></span><span class="count    ">   1611</span><span>    if (baton.byteLength &lt; nn) {</span></pre>
-<pre><span class="lineno"><a href="#line_1321" id="line_1321"> 1321.</a></span><span class="count    ">   1611</span><span>        tmp = baton;</span></pre>
-<pre><span class="lineno"><a href="#line_1322" id="line_1322"> 1322.</a></span><span class="count    ">   1611</span><span>        baton = new DataView(new ArrayBuffer(</span></pre>
-<pre><span class="lineno"><a href="#line_1323" id="line_1323"> 1323.</a></span><span class="count    ">   1611</span><span>            Math.min(2 ** Math.ceil(Math.log2(nn)), 0x7fff_ffff)</span></pre>
-<pre><span class="lineno"><a href="#line_1324" id="line_1324"> 1324.</a></span><span class="count    ">   1611</span><span>        ));</span></pre>
-<pre><span class="lineno"><a href="#line_1325" id="line_1325"> 1325.</a></span><span class="count    ">   1611</span><span>        // copy old-baton into new-baton</span></pre>
-<pre><span class="lineno"><a href="#line_1326" id="line_1326"> 1326.</a></span><span class="count    ">   1611</span><span>        new Uint8Array(baton.buffer, baton.byteOffset, nused).set(</span></pre>
-<pre><span class="lineno"><a href="#line_1327" id="line_1327"> 1327.</a></span><span class="count    ">   1611</span><span>            new Uint8Array(tmp.buffer, tmp.byteOffset, nused)</span></pre>
-<pre><span class="lineno"><a href="#line_1328" id="line_1328"> 1328.</a></span><span class="count    ">   1611</span><span>        );</span></pre>
-<pre><span class="lineno"><a href="#line_1329" id="line_1329"> 1329.</a></span><span class="count    ">   1611</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_1330" id="line_1330"> 1330.</a></span><span class="count    ">   4446</span><span>    // push vtype - 1-byte</span></pre>
-<pre><span class="lineno"><a href="#line_1331" id="line_1331"> 1331.</a></span><span class="count    ">   4446</span><span>    baton.setUint8(nused, vtype);</span></pre>
-<pre><span class="lineno"><a href="#line_1332" id="line_1332"> 1332.</a></span><span class="count    ">   4446</span><span>    // update nused</span></pre>
-<pre><span class="lineno"><a href="#line_1333" id="line_1333"> 1333.</a></span><span class="count    ">   4446</span><span>    baton.setInt32(4, nused + 1 + vsize, true);</span></pre>
-<pre><span class="lineno"><a href="#line_1334" id="line_1334"> 1334.</a></span><span class="count    ">   4446</span><span>    // handle blob-value</span></pre>
-<pre><span class="lineno"><a href="#line_1335" id="line_1335"> 1335.</a></span><span class="count    ">   4446</span><span>    switch (vtype) {</span></pre>
+<pre><span class="lineno"><a href="#line_1312" id="line_1312"> 1312.</a></span><span class="count    ">   4447</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_1313" id="line_1313"> 1313.</a></span><span class="count    ">   4447</span><span>    nused = baton.getInt32(4, true);</span></pre>
+<pre><span class="lineno"><a href="#line_1314" id="line_1314"> 1314.</a></span><span class="count    ">   4447</span><span>    nn = nused + 1 + vsize;</span></pre>
+<pre><span class="lineno"><a href="#line_1315" id="line_1315"> 1315.</a></span><span class="count    ">   4447</span><span>    assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_1316" id="line_1316"> 1316.</a></span><span class="count    ">   4447</span><span>        nn &lt;= 0x7fff_ffff,</span></pre>
+<pre><span class="lineno"><a href="#line_1317" id="line_1317"> 1317.</a></span><span class="count    ">   4447</span><span>        "jsbaton cannot exceed 0x7fff_ffff / 2,147,483,647 bytes"</span></pre>
+<pre><span class="lineno"><a href="#line_1318" id="line_1318"> 1318.</a></span><span class="count    ">   4447</span><span>    );</span></pre>
+<pre><span class="lineno"><a href="#line_1319" id="line_1319"> 1319.</a></span><span class="count    ">   4447</span><span>    // exponentially grow baton as needed</span></pre>
+<pre><span class="lineno"><a href="#line_1320" id="line_1320"> 1320.</a></span><span class="count    ">   1612</span><span>    if (baton.byteLength &lt; nn) {</span></pre>
+<pre><span class="lineno"><a href="#line_1321" id="line_1321"> 1321.</a></span><span class="count    ">   1612</span><span>        tmp = baton;</span></pre>
+<pre><span class="lineno"><a href="#line_1322" id="line_1322"> 1322.</a></span><span class="count    ">   1612</span><span>        baton = new DataView(new ArrayBuffer(</span></pre>
+<pre><span class="lineno"><a href="#line_1323" id="line_1323"> 1323.</a></span><span class="count    ">   1612</span><span>            Math.min(2 ** Math.ceil(Math.log2(nn)), 0x7fff_ffff)</span></pre>
+<pre><span class="lineno"><a href="#line_1324" id="line_1324"> 1324.</a></span><span class="count    ">   1612</span><span>        ));</span></pre>
+<pre><span class="lineno"><a href="#line_1325" id="line_1325"> 1325.</a></span><span class="count    ">   1612</span><span>        // copy old-baton into new-baton</span></pre>
+<pre><span class="lineno"><a href="#line_1326" id="line_1326"> 1326.</a></span><span class="count    ">   1612</span><span>        new Uint8Array(baton.buffer, baton.byteOffset, nused).set(</span></pre>
+<pre><span class="lineno"><a href="#line_1327" id="line_1327"> 1327.</a></span><span class="count    ">   1612</span><span>            new Uint8Array(tmp.buffer, tmp.byteOffset, nused)</span></pre>
+<pre><span class="lineno"><a href="#line_1328" id="line_1328"> 1328.</a></span><span class="count    ">   1612</span><span>        );</span></pre>
+<pre><span class="lineno"><a href="#line_1329" id="line_1329"> 1329.</a></span><span class="count    ">   1612</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_1330" id="line_1330"> 1330.</a></span><span class="count    ">   4447</span><span>    // push vtype - 1-byte</span></pre>
+<pre><span class="lineno"><a href="#line_1331" id="line_1331"> 1331.</a></span><span class="count    ">   4447</span><span>    baton.setUint8(nused, vtype);</span></pre>
+<pre><span class="lineno"><a href="#line_1332" id="line_1332"> 1332.</a></span><span class="count    ">   4447</span><span>    // update nused</span></pre>
+<pre><span class="lineno"><a href="#line_1333" id="line_1333"> 1333.</a></span><span class="count    ">   4447</span><span>    baton.setInt32(4, nused + 1 + vsize, true);</span></pre>
+<pre><span class="lineno"><a href="#line_1334" id="line_1334"> 1334.</a></span><span class="count    ">   4447</span><span>    // handle blob-value</span></pre>
+<pre><span class="lineno"><a href="#line_1335" id="line_1335"> 1335.</a></span><span class="count    ">   4447</span><span>    switch (vtype) {</span></pre>
 <pre><span class="lineno"><a href="#line_1336" id="line_1336"> 1336.</a></span><span class="count    ">     39</span><span>    case SQLITE_DATATYPE_BLOB:</span></pre>
-<pre><span class="lineno"><a href="#line_1337" id="line_1337"> 1337.</a></span><span class="count    ">   3502</span><span>    case SQLITE_DATATYPE_TEXT:</span></pre>
-<pre><span class="lineno"><a href="#line_1338" id="line_1338"> 1338.</a></span><span class="count    ">   3502</span><span>        // set argv[ii] to blob/text location</span></pre>
-<pre><span class="lineno"><a href="#line_1339" id="line_1339"> 1339.</a></span><span class="count    ">   3502</span><span>        if (argi !== undefined) {</span></pre>
-<pre><span class="lineno"><a href="#line_1340" id="line_1340"> 1340.</a></span><span class="count    ">   3502</span><span>            baton.setInt32(JSBATON_OFFSET_ARGV + argi * 8, nused, true);</span></pre>
-<pre><span class="lineno"><a href="#line_1341" id="line_1341"> 1341.</a></span><span class="count    ">   3502</span><span>        }</span></pre>
-<pre><span class="lineno"><a href="#line_1342" id="line_1342"> 1342.</a></span><span class="count    ">   3502</span><span>        vsize -= 4;</span></pre>
-<pre><span class="lineno"><a href="#line_1343" id="line_1343"> 1343.</a></span><span class="count    ">   3502</span><span>        assertOrThrow(</span></pre>
-<pre><span class="lineno"><a href="#line_1344" id="line_1344"> 1344.</a></span><span class="count    ">   3502</span><span>            0 &lt;= vsize &amp;&amp; vsize &lt;= SIZEOF_BLOB_MAX,</span></pre>
-<pre><span class="lineno"><a href="#line_1345" id="line_1345"> 1345.</a></span><span class="count    ">   3502</span><span>            (</span></pre>
-<pre><span class="lineno"><a href="#line_1346" id="line_1346"> 1346.</a></span><span class="count    ">   3502</span><span>                "sqlite-blob byte-length must be within inclusive-range" +</span></pre>
-<pre><span class="lineno"><a href="#line_1347" id="line_1347"> 1347.</a></span><span class="count    ">   3502</span><span>                ` 0 to ${SIZEOF_BLOB_MAX}`</span></pre>
-<pre><span class="lineno"><a href="#line_1348" id="line_1348"> 1348.</a></span><span class="count    ">   3502</span><span>            )</span></pre>
-<pre><span class="lineno"><a href="#line_1349" id="line_1349"> 1349.</a></span><span class="count    ">   3502</span><span>        );</span></pre>
-<pre><span class="lineno"><a href="#line_1350" id="line_1350"> 1350.</a></span><span class="count    ">   3502</span><span>        // push vsize - 4-byte</span></pre>
-<pre><span class="lineno"><a href="#line_1351" id="line_1351"> 1351.</a></span><span class="count    ">   3502</span><span>        baton.setInt32(nused + 1, vsize, true);</span></pre>
-<pre><span class="lineno"><a href="#line_1352" id="line_1352"> 1352.</a></span><span class="count    ">   3502</span><span>        // push SQLITE-BLOB/TEXT - vsize-byte</span></pre>
-<pre><span class="lineno"><a href="#line_1353" id="line_1353"> 1353.</a></span><span class="count    ">   3502</span><span>        new Uint8Array(</span></pre>
-<pre><span class="lineno"><a href="#line_1354" id="line_1354"> 1354.</a></span><span class="count    ">   3502</span><span>            baton.buffer,</span></pre>
-<pre><span class="lineno"><a href="#line_1355" id="line_1355"> 1355.</a></span><span class="count    ">   3502</span><span>            baton.byteOffset + nused + 1 + 4,</span></pre>
-<pre><span class="lineno"><a href="#line_1356" id="line_1356"> 1356.</a></span><span class="count    ">   3502</span><span>            vsize</span></pre>
-<pre><span class="lineno"><a href="#line_1357" id="line_1357"> 1357.</a></span><span class="count    ">   3502</span><span>        ).set(new Uint8Array(val.buffer, val.byteOffset, vsize));</span></pre>
-<pre><span class="lineno"><a href="#line_1358" id="line_1358"> 1358.</a></span><span class="count    ">   3502</span><span>        break;</span></pre>
+<pre><span class="lineno"><a href="#line_1337" id="line_1337"> 1337.</a></span><span class="count    ">   3503</span><span>    case SQLITE_DATATYPE_TEXT:</span></pre>
+<pre><span class="lineno"><a href="#line_1338" id="line_1338"> 1338.</a></span><span class="count    ">   3503</span><span>        // set argv[ii] to blob/text location</span></pre>
+<pre><span class="lineno"><a href="#line_1339" id="line_1339"> 1339.</a></span><span class="count    ">   3503</span><span>        if (argi !== undefined) {</span></pre>
+<pre><span class="lineno"><a href="#line_1340" id="line_1340"> 1340.</a></span><span class="count    ">   3503</span><span>            baton.setInt32(JSBATON_OFFSET_ARGV + argi * 8, nused, true);</span></pre>
+<pre><span class="lineno"><a href="#line_1341" id="line_1341"> 1341.</a></span><span class="count    ">   3503</span><span>        }</span></pre>
+<pre><span class="lineno"><a href="#line_1342" id="line_1342"> 1342.</a></span><span class="count    ">   3503</span><span>        vsize -= 4;</span></pre>
+<pre><span class="lineno"><a href="#line_1343" id="line_1343"> 1343.</a></span><span class="count    ">   3503</span><span>        assertOrThrow(</span></pre>
+<pre><span class="lineno"><a href="#line_1344" id="line_1344"> 1344.</a></span><span class="count    ">   3503</span><span>            0 &lt;= vsize &amp;&amp; vsize &lt;= SIZEOF_BLOB_MAX,</span></pre>
+<pre><span class="lineno"><a href="#line_1345" id="line_1345"> 1345.</a></span><span class="count    ">   3503</span><span>            (</span></pre>
+<pre><span class="lineno"><a href="#line_1346" id="line_1346"> 1346.</a></span><span class="count    ">   3503</span><span>                "sqlite-blob byte-length must be within inclusive-range" +</span></pre>
+<pre><span class="lineno"><a href="#line_1347" id="line_1347"> 1347.</a></span><span class="count    ">   3503</span><span>                ` 0 to ${SIZEOF_BLOB_MAX}`</span></pre>
+<pre><span class="lineno"><a href="#line_1348" id="line_1348"> 1348.</a></span><span class="count    ">   3503</span><span>            )</span></pre>
+<pre><span class="lineno"><a href="#line_1349" id="line_1349"> 1349.</a></span><span class="count    ">   3503</span><span>        );</span></pre>
+<pre><span class="lineno"><a href="#line_1350" id="line_1350"> 1350.</a></span><span class="count    ">   3503</span><span>        // push vsize - 4-byte</span></pre>
+<pre><span class="lineno"><a href="#line_1351" id="line_1351"> 1351.</a></span><span class="count    ">   3503</span><span>        baton.setInt32(nused + 1, vsize, true);</span></pre>
+<pre><span class="lineno"><a href="#line_1352" id="line_1352"> 1352.</a></span><span class="count    ">   3503</span><span>        // push SQLITE-BLOB/TEXT - vsize-byte</span></pre>
+<pre><span class="lineno"><a href="#line_1353" id="line_1353"> 1353.</a></span><span class="count    ">   3503</span><span>        new Uint8Array(</span></pre>
+<pre><span class="lineno"><a href="#line_1354" id="line_1354"> 1354.</a></span><span class="count    ">   3503</span><span>            baton.buffer,</span></pre>
+<pre><span class="lineno"><a href="#line_1355" id="line_1355"> 1355.</a></span><span class="count    ">   3503</span><span>            baton.byteOffset + nused + 1 + 4,</span></pre>
+<pre><span class="lineno"><a href="#line_1356" id="line_1356"> 1356.</a></span><span class="count    ">   3503</span><span>            vsize</span></pre>
+<pre><span class="lineno"><a href="#line_1357" id="line_1357"> 1357.</a></span><span class="count    ">   3503</span><span>        ).set(new Uint8Array(val.buffer, val.byteOffset, vsize));</span></pre>
+<pre><span class="lineno"><a href="#line_1358" id="line_1358"> 1358.</a></span><span class="count    ">   3503</span><span>        break;</span></pre>
 <pre><span class="lineno"><a href="#line_1359" id="line_1359"> 1359.</a></span><span class="count    ">      6</span><span>    case SQLITE_DATATYPE_EXTERNALBUFFER:</span></pre>
 <pre><span class="lineno"><a href="#line_1360" id="line_1360"> 1360.</a></span><span class="count    ">      6</span><span>        vsize = val.byteLength;</span></pre>
 <pre><span class="lineno"><a href="#line_1361" id="line_1361"> 1361.</a></span><span class="count    ">      6</span><span>        assertOrThrow(</span></pre>
@@ -1552,9 +1552,9 @@ body {
 <pre><span class="lineno"><a href="#line_1387" id="line_1387"> 1387.</a></span><span class="count    ">     21</span><span>        // push SQLITE-INTEGER - 8-byte</span></pre>
 <pre><span class="lineno"><a href="#line_1388" id="line_1388"> 1388.</a></span><span class="count    ">     21</span><span>        baton.setBigInt64(nused + 1, val, true);</span></pre>
 <pre><span class="lineno"><a href="#line_1389" id="line_1389"> 1389.</a></span><span class="count    ">     21</span><span>        break;</span></pre>
-<pre><span class="lineno"><a href="#line_1390" id="line_1390"> 1390.</a></span><span class="count    ">   4440</span><span>    }</span></pre>
-<pre><span class="lineno"><a href="#line_1391" id="line_1391"> 1391.</a></span><span class="count    ">   4440</span><span>    return baton;</span></pre>
-<pre><span class="lineno"><a href="#line_1392" id="line_1392"> 1392.</a></span><span class="count    ">   4440</span><span>}</span></pre>
+<pre><span class="lineno"><a href="#line_1390" id="line_1390"> 1390.</a></span><span class="count    ">   4441</span><span>    }</span></pre>
+<pre><span class="lineno"><a href="#line_1391" id="line_1391"> 1391.</a></span><span class="count    ">   4441</span><span>    return baton;</span></pre>
+<pre><span class="lineno"><a href="#line_1392" id="line_1392"> 1392.</a></span><span class="count    ">   4441</span><span>}</span></pre>
 <pre><span class="lineno"><a href="#line_1393" id="line_1393"> 1393.</a></span><span class="count    ">      1</span><span></span></pre>
 <pre><span class="lineno"><a href="#line_1394" id="line_1394"> 1394.</a></span><span class="count    ">   1461</span><span>function jsonParseArraybuffer(buf) {</span></pre>
 <pre><span class="lineno"><a href="#line_1395" id="line_1395"> 1395.</a></span><span class="count    ">   1461</span><span></span></pre>
@@ -1769,78 +1769,82 @@ body {
 <pre><span class="lineno"><a href="#line_1604" id="line_1604"> 1604.</a></span><span class="count    ">      1</span><span>await sqlmathInit();</span></pre>
 <pre><span class="lineno"><a href="#line_1605" id="line_1605"> 1605.</a></span><span class="count    ">      1</span><span>sqlmathInit(); // coverage-hack</span></pre>
 <pre><span class="lineno"><a href="#line_1606" id="line_1606"> 1606.</a></span><span class="count    ">      1</span><span></span></pre>
-<pre><span class="lineno"><a href="#line_1607" id="line_1607"> 1607.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r8, KEPT: a whole Number other than 0 and 1</span></pre>
-<pre><span class="lineno"><a href="#line_1608" id="line_1608"> 1608.</a></span><span class="count    ">      1</span><span>// binds REAL (2 -&gt; "2.0" as text) - changing it is a behaviour change plus a</span></pre>
-<pre><span class="lineno"><a href="#line_1609" id="line_1609"> 1609.</a></span><span class="count    ">      1</span><span>// branch; dbFileLoadAsync of a missing file creates it (betadog_tos cold start</span></pre>
-<pre><span class="lineno"><a href="#line_1610" id="line_1610"> 1610.</a></span><span class="count    ">      1</span><span>// relies on it); the finalizer's second _dbClose(0n), a no-op;</span></pre>
-<pre><span class="lineno"><a href="#line_1611" id="line_1611"> 1611.</a></span><span class="count    ">      1</span><span>// csvFromListofList writes object cells as unquoted json (scalars only).</span></pre>
-<pre><span class="lineno"><a href="#line_1612" id="line_1612"> 1612.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r4, KEPT: dbExecProfile's overlap</span></pre>
-<pre><span class="lineno"><a href="#line_1613" id="line_1613"> 1613.</a></span><span class="count    ">      1</span><span>// undercount (a fix needs a branch); referenceList across the await (a GC</span></pre>
-<pre><span class="lineno"><a href="#line_1614" id="line_1614"> 1614.</a></span><span class="count    ">      1</span><span>// use-after-free not reproduced; only sqlmath's tests bind an ArrayBuffer).</span></pre>
-<pre><span class="lineno"><a href="#line_1615" id="line_1615"> 1615.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r3, KEPT: the arraybuffer BIND path</span></pre>
-<pre><span class="lineno"><a href="#line_1616" id="line_1616"> 1616.</a></span><span class="count    ">      1</span><span>// (cutting it rebinds an ArrayBuffer as "{}", a behaviour change, owner's</span></pre>
-<pre><span class="lineno"><a href="#line_1617" id="line_1617"> 1617.</a></span><span class="count    ">      1</span><span>// call); dbFileLoadAsync and dbFileSaveAsync return values (windebt imports</span></pre>
-<pre><span class="lineno"><a href="#line_1618" id="line_1618"> 1618.</a></span><span class="count    ">      1</span><span>// both); csv trimEnd of trailing blanks (python rstrip mirrors it).</span></pre>
-<pre><span class="lineno"><a href="#line_1619" id="line_1619"> 1619.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r2, KEPT: jsbatonSetValue's two blob</span></pre>
-<pre><span class="lineno"><a href="#line_1620" id="line_1620"> 1620.</a></span><span class="count    ">      1</span><span>// asserts (each arm computes vsize its own way); dbTableImportAsync's column</span></pre>
-<pre><span class="lineno"><a href="#line_1621" id="line_1621"> 1621.</a></span><span class="count    ">      1</span><span>// dedupe loop; filename and headerMissing (test convenience, owner's call);</span></pre>
-<pre><span class="lineno"><a href="#line_1622" id="line_1622"> 1622.</a></span><span class="count    ">      1</span><span>// dbExecProfile's output shape. CHANGED: csv quote and tab handling, spawn</span></pre>
-<pre><span class="lineno"><a href="#line_1623" id="line_1623"> 1623.</a></span><span class="count    ">      1</span><span>// asserts exitCode itself, one db handle (threadCount had no caller), the</span></pre>
-<pre><span class="lineno"><a href="#line_1624" id="line_1624"> 1624.</a></span><span class="count    ">      1</span><span>// dlopen promise is awaited by every open; arraybuffer responseType cut r3.</span></pre>
-<pre><span class="lineno"><a href="#line_1625" id="line_1625"> 1625.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r1, KEPT: dbCallAsync's entry db.busy</span></pre>
-<pre><span class="lineno"><a href="#line_1626" id="line_1626"> 1626.</a></span><span class="count    ">      1</span><span>// check (rejects a non-db), its safe-integer assert (clear message past</span></pre>
-<pre><span class="lineno"><a href="#line_1627" id="line_1627"> 1627.</a></span><span class="count    ">      1</span><span>// 2^53), DB_STATE.lgbm (python's test reads its copy). LEAVE, owner's call:</span></pre>
-<pre><span class="lineno"><a href="#line_1628" id="line_1628"> 1628.</a></span><span class="count    ">      1</span><span>// the slow-postMessage log and its testTimeElapsed probe.</span></pre>
-<pre><span class="lineno"><a href="#line_1629" id="line_1629"> 1629.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 [owner "Fix 1-7"]: sqlmath's scope is betadog, the</span></pre>
-<pre><span class="lineno"><a href="#line_1630" id="line_1630"> 1630.</a></span><span class="count    ">      1</span><span>// tests proving sqlmath correct, and windebt-node's minimal imports (grep</span></pre>
-<pre><span class="lineno"><a href="#line_1631" id="line_1631"> 1631.</a></span><span class="count    ">      1</span><span>// its `from "./sqlmath.mjs"` before cutting an export); sqlmath/__init__.py</span></pre>
-<pre><span class="lineno"><a href="#line_1632" id="line_1632"> 1632.</a></span><span class="count    ">      1</span><span>// mirrors this api. KEPT for windebt-node: csvToListofList. r3 2026-12-18:</span></pre>
-<pre><span class="lineno"><a href="#line_1633" id="line_1633"> 1633.</a></span><span class="count    ">      1</span><span>// windebt imports 24 names across 7 files, not a minimal few - grep every</span></pre>
-<pre><span class="lineno"><a href="#line_1634" id="line_1634"> 1634.</a></span><span class="count    ">      1</span><span>// windebt-node.dev *.mjs before cutting any export.</span></pre>
-<pre><span class="lineno"><a href="#line_1635" id="line_1635"> 1635.</a></span><span class="count    ">      1</span><span>// CUT: assertNumericalEqual, listOrEmptyList, responseType "lastblob" (js,</span></pre>
-<pre><span class="lineno"><a href="#line_1636" id="line_1636"> 1636.</a></span><span class="count    ">      1</span><span>// py, c), 29 LGBM_ and SQLITE_OPEN_ consts, 5 internal-only exports; c sql</span></pre>
-<pre><span class="lineno"><a href="#line_1637" id="line_1637"> 1637.</a></span><span class="count    ">      1</span><span>// funcs lgbm_dataset*, lgbm_predictforfile, lgbm_trainfromfile,</span></pre>
-<pre><span class="lineno"><a href="#line_1638" id="line_1638"> 1638.</a></span><span class="count    ">      1</span><span>// lgbm_trainfromdataset, normalizewith*, sqrtwithsign, squaredwithsign.</span></pre>
-<pre><span class="lineno"><a href="#line_1639" id="line_1639"> 1639.</a></span><span class="count    ">      1</span><span>// KEPT for value round-trip tests: dbNoopAsync, jsbatonGetString,</span></pre>
-<pre><span class="lineno"><a href="#line_1640" id="line_1640"> 1640.</a></span><span class="count    ">      1</span><span>// jsbatonGetInt64, sql copyblob, doublearray_jsonfrom, doublearray_jsonto,</span></pre>
-<pre><span class="lineno"><a href="#line_1641" id="line_1641"> 1641.</a></span><span class="count    ">      1</span><span>// throwerror. KEPT for betadog: sqlmath_browser.mjs and wasm, the viewer of</span></pre>
-<pre><span class="lineno"><a href="#line_1642" id="line_1642"> 1642.</a></span><span class="count    ">      1</span><span>// .tradebot_public.sqlite. LEAVE AS IS, owner's call: the sqlmath shell exe.</span></pre>
-<pre><span class="lineno"><a href="#line_1643" id="line_1643"> 1643.</a></span><span class="count    ">      1</span><span>export {</span></pre>
-<pre><span class="lineno"><a href="#line_1644" id="line_1644"> 1644.</a></span><span class="count    ">      1</span><span>    LGBM_PREDICT_NORMAL,</span></pre>
-<pre><span class="lineno"><a href="#line_1645" id="line_1645"> 1645.</a></span><span class="count    ">      1</span><span>    SQLMATH_EXE,</span></pre>
-<pre><span class="lineno"><a href="#line_1646" id="line_1646"> 1646.</a></span><span class="count    ">      1</span><span>    assertErrorThrownAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1647" id="line_1647"> 1647.</a></span><span class="count    ">      1</span><span>    assertJsonEqual,</span></pre>
-<pre><span class="lineno"><a href="#line_1648" id="line_1648"> 1648.</a></span><span class="count    ">      1</span><span>    assertOrThrow,</span></pre>
-<pre><span class="lineno"><a href="#line_1649" id="line_1649"> 1649.</a></span><span class="count    ">      1</span><span>    childProcessSpawn2,</span></pre>
-<pre><span class="lineno"><a href="#line_1650" id="line_1650"> 1650.</a></span><span class="count    ">      1</span><span>    ciBuildExt,</span></pre>
-<pre><span class="lineno"><a href="#line_1651" id="line_1651"> 1651.</a></span><span class="count    ">      1</span><span>    csvFromListofList,</span></pre>
-<pre><span class="lineno"><a href="#line_1652" id="line_1652"> 1652.</a></span><span class="count    ">      1</span><span>    csvToListofList,</span></pre>
-<pre><span class="lineno"><a href="#line_1653" id="line_1653"> 1653.</a></span><span class="count    ">      1</span><span>    dbCloseAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1654" id="line_1654"> 1654.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastRow,</span></pre>
-<pre><span class="lineno"><a href="#line_1655" id="line_1655"> 1655.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastTable,</span></pre>
-<pre><span class="lineno"><a href="#line_1656" id="line_1656"> 1656.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastValue,</span></pre>
-<pre><span class="lineno"><a href="#line_1657" id="line_1657"> 1657.</a></span><span class="count    ">      1</span><span>    dbExecAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1658" id="line_1658"> 1658.</a></span><span class="count    ">      1</span><span>    dbExecProfile,</span></pre>
-<pre><span class="lineno"><a href="#line_1659" id="line_1659"> 1659.</a></span><span class="count    ">      1</span><span>    dbFileLoadAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1660" id="line_1660"> 1660.</a></span><span class="count    ">      1</span><span>    dbFileSaveAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1661" id="line_1661"> 1661.</a></span><span class="count    ">      1</span><span>    dbNoopAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1662" id="line_1662"> 1662.</a></span><span class="count    ">      1</span><span>    dbOpenAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1663" id="line_1663"> 1663.</a></span><span class="count    ">      1</span><span>    dbTableImportAsync,</span></pre>
-<pre><span class="lineno"><a href="#line_1664" id="line_1664"> 1664.</a></span><span class="count    ">      1</span><span>    debugInline,</span></pre>
-<pre><span class="lineno"><a href="#line_1665" id="line_1665"> 1665.</a></span><span class="count    ">      1</span><span>    fsCopyFileUnlessTest,</span></pre>
-<pre><span class="lineno"><a href="#line_1666" id="line_1666"> 1666.</a></span><span class="count    ">      1</span><span>    fsExistsUnlessTest,</span></pre>
-<pre><span class="lineno"><a href="#line_1667" id="line_1667"> 1667.</a></span><span class="count    ">      1</span><span>    fsReadFileUnlessTest,</span></pre>
-<pre><span class="lineno"><a href="#line_1668" id="line_1668"> 1668.</a></span><span class="count    ">      1</span><span>    fsWriteFileUnlessTest,</span></pre>
-<pre><span class="lineno"><a href="#line_1669" id="line_1669"> 1669.</a></span><span class="count    ">      1</span><span>    jsbatonGetInt64,</span></pre>
-<pre><span class="lineno"><a href="#line_1670" id="line_1670"> 1670.</a></span><span class="count    ">      1</span><span>    jsbatonGetString,</span></pre>
-<pre><span class="lineno"><a href="#line_1671" id="line_1671"> 1671.</a></span><span class="count    ">      1</span><span>    noop,</span></pre>
-<pre><span class="lineno"><a href="#line_1672" id="line_1672"> 1672.</a></span><span class="count    ">      1</span><span>    objectDeepCopyWithKeysSorted,</span></pre>
-<pre><span class="lineno"><a href="#line_1673" id="line_1673"> 1673.</a></span><span class="count    ">      1</span><span>    sqlmathWebworkerInit,</span></pre>
-<pre><span class="lineno"><a href="#line_1674" id="line_1674"> 1674.</a></span><span class="count    ">      1</span><span>    uvthreadpoolsizeGet,</span></pre>
-<pre><span class="lineno"><a href="#line_1675" id="line_1675"> 1675.</a></span><span class="count    ">      1</span><span>    version,</span></pre>
-<pre><span class="lineno"><a href="#line_1676" id="line_1676"> 1676.</a></span><span class="count    ">      1</span><span>    waitAsync</span></pre>
-<pre><span class="lineno"><a href="#line_1677" id="line_1677"> 1677.</a></span><span class="count    ">      1</span><span>};</span></pre>
-<pre><span class="lineno"><a href="#line_1678" id="line_1678"> 1678.</a></span><span class="count    ">      1</span><span></span></pre>
+<pre><span class="lineno"><a href="#line_1607" id="line_1607"> 1607.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-19 squash review, KEPT: zero-arg IDATEFROM() now errors</span></pre>
+<pre><span class="lineno"><a href="#line_1608" id="line_1608"> 1608.</a></span><span class="count    ">      1</span><span>// (base read argv[0] unguarded); a failed LGBM_DLOPEN rejects later opens;</span></pre>
+<pre><span class="lineno"><a href="#line_1609" id="line_1609"> 1609.</a></span><span class="count    ">      1</span><span>// an unterminated csv quote throws; test rows CASTREALORNULL(1e999), COPYBLOB</span></pre>
+<pre><span class="lineno"><a href="#line_1610" id="line_1610"> 1610.</a></span><span class="count    ">      1</span><span>// dropped, behaviour unchanged.</span></pre>
+<pre><span class="lineno"><a href="#line_1611" id="line_1611"> 1611.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r8, KEPT: a whole Number other than 0 and 1</span></pre>
+<pre><span class="lineno"><a href="#line_1612" id="line_1612"> 1612.</a></span><span class="count    ">      1</span><span>// binds REAL (2 -&gt; "2.0" as text) - changing it is a behaviour change plus a</span></pre>
+<pre><span class="lineno"><a href="#line_1613" id="line_1613"> 1613.</a></span><span class="count    ">      1</span><span>// branch; dbFileLoadAsync of a missing file creates it (betadog_tos cold start</span></pre>
+<pre><span class="lineno"><a href="#line_1614" id="line_1614"> 1614.</a></span><span class="count    ">      1</span><span>// relies on it); the finalizer's second _dbClose(0n), a no-op;</span></pre>
+<pre><span class="lineno"><a href="#line_1615" id="line_1615"> 1615.</a></span><span class="count    ">      1</span><span>// csvFromListofList writes object cells as unquoted json (scalars only).</span></pre>
+<pre><span class="lineno"><a href="#line_1616" id="line_1616"> 1616.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r4, KEPT: dbExecProfile's overlap</span></pre>
+<pre><span class="lineno"><a href="#line_1617" id="line_1617"> 1617.</a></span><span class="count    ">      1</span><span>// undercount (a fix needs a branch); referenceList across the await (a GC</span></pre>
+<pre><span class="lineno"><a href="#line_1618" id="line_1618"> 1618.</a></span><span class="count    ">      1</span><span>// use-after-free not reproduced; only sqlmath's tests bind an ArrayBuffer).</span></pre>
+<pre><span class="lineno"><a href="#line_1619" id="line_1619"> 1619.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r3, KEPT: the arraybuffer BIND path</span></pre>
+<pre><span class="lineno"><a href="#line_1620" id="line_1620"> 1620.</a></span><span class="count    ">      1</span><span>// (cutting it rebinds an ArrayBuffer as "{}", a behaviour change, owner's</span></pre>
+<pre><span class="lineno"><a href="#line_1621" id="line_1621"> 1621.</a></span><span class="count    ">      1</span><span>// call); dbFileLoadAsync and dbFileSaveAsync return values (windebt imports</span></pre>
+<pre><span class="lineno"><a href="#line_1622" id="line_1622"> 1622.</a></span><span class="count    ">      1</span><span>// both); csv trimEnd of trailing blanks (python rstrip mirrors it).</span></pre>
+<pre><span class="lineno"><a href="#line_1623" id="line_1623"> 1623.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r2, KEPT: jsbatonSetValue's two blob</span></pre>
+<pre><span class="lineno"><a href="#line_1624" id="line_1624"> 1624.</a></span><span class="count    ">      1</span><span>// asserts (each arm computes vsize its own way); dbTableImportAsync's column</span></pre>
+<pre><span class="lineno"><a href="#line_1625" id="line_1625"> 1625.</a></span><span class="count    ">      1</span><span>// dedupe loop; filename and headerMissing (test convenience, owner's call);</span></pre>
+<pre><span class="lineno"><a href="#line_1626" id="line_1626"> 1626.</a></span><span class="count    ">      1</span><span>// dbExecProfile's output shape. CHANGED: csv quote and tab handling, spawn</span></pre>
+<pre><span class="lineno"><a href="#line_1627" id="line_1627"> 1627.</a></span><span class="count    ">      1</span><span>// asserts exitCode itself, one db handle (threadCount had no caller), the</span></pre>
+<pre><span class="lineno"><a href="#line_1628" id="line_1628"> 1628.</a></span><span class="count    ">      1</span><span>// dlopen promise is awaited by every open; arraybuffer responseType cut r3.</span></pre>
+<pre><span class="lineno"><a href="#line_1629" id="line_1629"> 1629.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 review loop r1, KEPT: dbCallAsync's entry db.busy</span></pre>
+<pre><span class="lineno"><a href="#line_1630" id="line_1630"> 1630.</a></span><span class="count    ">      1</span><span>// check (rejects a non-db), its safe-integer assert (clear message past</span></pre>
+<pre><span class="lineno"><a href="#line_1631" id="line_1631"> 1631.</a></span><span class="count    ">      1</span><span>// 2^53), DB_STATE.lgbm (python's test reads its copy). LEAVE, owner's call:</span></pre>
+<pre><span class="lineno"><a href="#line_1632" id="line_1632"> 1632.</a></span><span class="count    ">      1</span><span>// the slow-postMessage log and its testTimeElapsed probe.</span></pre>
+<pre><span class="lineno"><a href="#line_1633" id="line_1633"> 1633.</a></span><span class="count    ">      1</span><span>// REVIEWED 2026-12-18 [owner "Fix 1-7"]: sqlmath's scope is betadog, the</span></pre>
+<pre><span class="lineno"><a href="#line_1634" id="line_1634"> 1634.</a></span><span class="count    ">      1</span><span>// tests proving sqlmath correct, and windebt-node's minimal imports (grep</span></pre>
+<pre><span class="lineno"><a href="#line_1635" id="line_1635"> 1635.</a></span><span class="count    ">      1</span><span>// its `from "./sqlmath.mjs"` before cutting an export); sqlmath/__init__.py</span></pre>
+<pre><span class="lineno"><a href="#line_1636" id="line_1636"> 1636.</a></span><span class="count    ">      1</span><span>// mirrors this api. KEPT for windebt-node: csvToListofList. r3 2026-12-18:</span></pre>
+<pre><span class="lineno"><a href="#line_1637" id="line_1637"> 1637.</a></span><span class="count    ">      1</span><span>// windebt imports 24 names across 7 files, not a minimal few - grep every</span></pre>
+<pre><span class="lineno"><a href="#line_1638" id="line_1638"> 1638.</a></span><span class="count    ">      1</span><span>// windebt-node.dev *.mjs before cutting any export.</span></pre>
+<pre><span class="lineno"><a href="#line_1639" id="line_1639"> 1639.</a></span><span class="count    ">      1</span><span>// CUT: assertNumericalEqual, listOrEmptyList, responseType "lastblob" (js,</span></pre>
+<pre><span class="lineno"><a href="#line_1640" id="line_1640"> 1640.</a></span><span class="count    ">      1</span><span>// py, c), 29 LGBM_ and SQLITE_OPEN_ consts, 5 internal-only exports; c sql</span></pre>
+<pre><span class="lineno"><a href="#line_1641" id="line_1641"> 1641.</a></span><span class="count    ">      1</span><span>// funcs lgbm_dataset*, lgbm_predictforfile, lgbm_trainfromfile,</span></pre>
+<pre><span class="lineno"><a href="#line_1642" id="line_1642"> 1642.</a></span><span class="count    ">      1</span><span>// lgbm_trainfromdataset, normalizewith*, sqrtwithsign, squaredwithsign.</span></pre>
+<pre><span class="lineno"><a href="#line_1643" id="line_1643"> 1643.</a></span><span class="count    ">      1</span><span>// KEPT for value round-trip tests: dbNoopAsync, jsbatonGetString,</span></pre>
+<pre><span class="lineno"><a href="#line_1644" id="line_1644"> 1644.</a></span><span class="count    ">      1</span><span>// jsbatonGetInt64, sql copyblob, doublearray_jsonfrom, doublearray_jsonto,</span></pre>
+<pre><span class="lineno"><a href="#line_1645" id="line_1645"> 1645.</a></span><span class="count    ">      1</span><span>// throwerror. KEPT for betadog: sqlmath_browser.mjs and wasm, the viewer of</span></pre>
+<pre><span class="lineno"><a href="#line_1646" id="line_1646"> 1646.</a></span><span class="count    ">      1</span><span>// .tradebot_public.sqlite. LEAVE AS IS, owner's call: the sqlmath shell exe.</span></pre>
+<pre><span class="lineno"><a href="#line_1647" id="line_1647"> 1647.</a></span><span class="count    ">      1</span><span>export {</span></pre>
+<pre><span class="lineno"><a href="#line_1648" id="line_1648"> 1648.</a></span><span class="count    ">      1</span><span>    LGBM_PREDICT_NORMAL,</span></pre>
+<pre><span class="lineno"><a href="#line_1649" id="line_1649"> 1649.</a></span><span class="count    ">      1</span><span>    SQLMATH_EXE,</span></pre>
+<pre><span class="lineno"><a href="#line_1650" id="line_1650"> 1650.</a></span><span class="count    ">      1</span><span>    assertErrorThrownAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1651" id="line_1651"> 1651.</a></span><span class="count    ">      1</span><span>    assertJsonEqual,</span></pre>
+<pre><span class="lineno"><a href="#line_1652" id="line_1652"> 1652.</a></span><span class="count    ">      1</span><span>    assertOrThrow,</span></pre>
+<pre><span class="lineno"><a href="#line_1653" id="line_1653"> 1653.</a></span><span class="count    ">      1</span><span>    childProcessSpawn2,</span></pre>
+<pre><span class="lineno"><a href="#line_1654" id="line_1654"> 1654.</a></span><span class="count    ">      1</span><span>    ciBuildExt,</span></pre>
+<pre><span class="lineno"><a href="#line_1655" id="line_1655"> 1655.</a></span><span class="count    ">      1</span><span>    csvFromListofList,</span></pre>
+<pre><span class="lineno"><a href="#line_1656" id="line_1656"> 1656.</a></span><span class="count    ">      1</span><span>    csvToListofList,</span></pre>
+<pre><span class="lineno"><a href="#line_1657" id="line_1657"> 1657.</a></span><span class="count    ">      1</span><span>    dbCloseAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1658" id="line_1658"> 1658.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastRow,</span></pre>
+<pre><span class="lineno"><a href="#line_1659" id="line_1659"> 1659.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastTable,</span></pre>
+<pre><span class="lineno"><a href="#line_1660" id="line_1660"> 1660.</a></span><span class="count    ">      1</span><span>    dbExecAndReturnLastValue,</span></pre>
+<pre><span class="lineno"><a href="#line_1661" id="line_1661"> 1661.</a></span><span class="count    ">      1</span><span>    dbExecAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1662" id="line_1662"> 1662.</a></span><span class="count    ">      1</span><span>    dbExecProfile,</span></pre>
+<pre><span class="lineno"><a href="#line_1663" id="line_1663"> 1663.</a></span><span class="count    ">      1</span><span>    dbFileLoadAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1664" id="line_1664"> 1664.</a></span><span class="count    ">      1</span><span>    dbFileSaveAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1665" id="line_1665"> 1665.</a></span><span class="count    ">      1</span><span>    dbNoopAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1666" id="line_1666"> 1666.</a></span><span class="count    ">      1</span><span>    dbOpenAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1667" id="line_1667"> 1667.</a></span><span class="count    ">      1</span><span>    dbTableImportAsync,</span></pre>
+<pre><span class="lineno"><a href="#line_1668" id="line_1668"> 1668.</a></span><span class="count    ">      1</span><span>    debugInline,</span></pre>
+<pre><span class="lineno"><a href="#line_1669" id="line_1669"> 1669.</a></span><span class="count    ">      1</span><span>    fsCopyFileUnlessTest,</span></pre>
+<pre><span class="lineno"><a href="#line_1670" id="line_1670"> 1670.</a></span><span class="count    ">      1</span><span>    fsExistsUnlessTest,</span></pre>
+<pre><span class="lineno"><a href="#line_1671" id="line_1671"> 1671.</a></span><span class="count    ">      1</span><span>    fsReadFileUnlessTest,</span></pre>
+<pre><span class="lineno"><a href="#line_1672" id="line_1672"> 1672.</a></span><span class="count    ">      1</span><span>    fsWriteFileUnlessTest,</span></pre>
+<pre><span class="lineno"><a href="#line_1673" id="line_1673"> 1673.</a></span><span class="count    ">      1</span><span>    jsbatonGetInt64,</span></pre>
+<pre><span class="lineno"><a href="#line_1674" id="line_1674"> 1674.</a></span><span class="count    ">      1</span><span>    jsbatonGetString,</span></pre>
+<pre><span class="lineno"><a href="#line_1675" id="line_1675"> 1675.</a></span><span class="count    ">      1</span><span>    noop,</span></pre>
+<pre><span class="lineno"><a href="#line_1676" id="line_1676"> 1676.</a></span><span class="count    ">      1</span><span>    objectDeepCopyWithKeysSorted,</span></pre>
+<pre><span class="lineno"><a href="#line_1677" id="line_1677"> 1677.</a></span><span class="count    ">      1</span><span>    sqlmathWebworkerInit,</span></pre>
+<pre><span class="lineno"><a href="#line_1678" id="line_1678"> 1678.</a></span><span class="count    ">      1</span><span>    uvthreadpoolsizeGet,</span></pre>
+<pre><span class="lineno"><a href="#line_1679" id="line_1679"> 1679.</a></span><span class="count    ">      1</span><span>    version,</span></pre>
+<pre><span class="lineno"><a href="#line_1680" id="line_1680"> 1680.</a></span><span class="count    ">      1</span><span>    waitAsync</span></pre>
+<pre><span class="lineno"><a href="#line_1681" id="line_1681"> 1681.</a></span><span class="count    ">      1</span><span>};</span></pre>
+<pre><span class="lineno"><a href="#line_1682" id="line_1682"> 1682.</a></span><span class="count    ">      1</span><span></span></pre>
 </div>
 <!-- content end -->
 <div class="footer">

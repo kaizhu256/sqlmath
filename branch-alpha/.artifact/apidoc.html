@@ -1339,7 +1339,7 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
         });
     }
     // headerMissing
-    if (headerMissing &amp;&amp; rowList.length &gt; 0) {
+    if (headerMissing &amp;&amp; rowList.length &gt; 0 &amp;&amp; Array.isArray(rowList[0])) {
         rowList.unshift(Array.from(rowList[0]).map(function (ignore, ii) {
             return String(ii + 1);
         }));
@@ -1365,9 +1365,7 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
         });
         rowList.unshift(colList);
     }
-    // init colList
-    colList = rowList.shift();
- ...
+    // init col...
 }
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...

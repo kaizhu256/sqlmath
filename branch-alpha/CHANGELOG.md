@@ -8,7 +8,10 @@
 - none
 
 # v2026.12.30
-- none
+- sqlmath - Cut to what betadog needs, net -2,605 lines: 22 sql-functions, sha256, lastblob, lgbm file io, pool and arraybuffer modes; win_sinefit2 fixes as v2026.11.29.
+- sqlmath - bugfix - csv cells quoted, NULL as empty; empty errmsg fails as '?'.
+- python - Mirror node: one bind loop, nested nan/inf json binds as null.
+- test - Node and python tests tightened, 100% js coverage, 11 mutants killed.
 
 # v2026.11.29
 - sqlmath - win_sinefit2 drops dead keys mrr, vrr, rra; window step 3 -> 2, blob layout changed.
