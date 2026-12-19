@@ -27,7 +27,6 @@ python setup.py build_ext
 """
 
 __version__ = "2026.11.29"
-__version_info__ = ("2026", "11", "29")
 
 import asyncio
 import base64
@@ -45,7 +44,7 @@ import tempfile
 import zipfile
 
 
-def assert_or_throw(condition, message=None):
+def assert_or_throw(condition, message):
     """This function will throw <message> if <condition> is falsy."""
     if not condition:
         raise SetupError(message)
@@ -147,8 +146,7 @@ async def build_ext_async():
         return (stdout_data, stderr_data)
 
     async def link_ext_obj(file_lib):
-        arg_list = []
-        arg_list += [
+        arg_list = [
             # must be ordered first
             "build/SRC_SQLITE_BASE.obj",
             # ,
@@ -333,7 +331,7 @@ def build_pkg_info():
     ):
         data += f"Classifier: {match[1]}\n"
     for match in re.finditer(
-        '\n(changelog|documentation|homepage|repository) = "(.*?)"',
+        '\n(changelog|homepage) = "(.*?)"',
         toml,
         re.IGNORECASE,
     ):
@@ -488,10 +486,7 @@ def env_vcvarsall():
     """This function will return vcvarsall <env>."""
     env = [
         (
-            (
-                os.getenv("PROGRAMFILES(X86)")
-                or os.getenv("PROGRAMFILES")
-            )
+            os.getenv("PROGRAMFILES(X86)")
             + "\\Microsoft Visual Studio"
             + "\\Installer"
             + "\\vswhere.exe"
@@ -501,21 +496,14 @@ def env_vcvarsall():
         "-property", "installationPath",
         "-products", "*",
     ]
-    # print(" \\\n    ".join(env))
     env = subprocess.check_output(
         env,
         stderr=subprocess.STDOUT,
     ).decode(encoding="mbcs", errors="strict").strip()
-    env = 'cmd /u /c "{}" {} && set'.format(
+    # py r1 2026-12-18: x64 only - the link step uses the x64 zlib lib
+    env = 'cmd /u /c "{}" x86_amd64 && set'.format(
         f"{env}\\VC\\Auxiliary\\Build\\vcvarsall.bat",
-        {
-            "win-amd64": "x86_amd64",
-            "win-arm32": "x86_arm",
-            "win-arm64": "x86_arm64",
-            "win32": "x86",
-        }.get(sysconfig.get_platform()),
     )
-    # print(env)
     env = subprocess.check_output(
         env,
         stderr=subprocess.STDOUT,
@@ -527,7 +515,7 @@ def env_vcvarsall():
         if (
             key and val
             and not re.search("\\W", key)
-            and not re.search("[\"'\n\r]", val)
+            and not re.search("[\"']", val)
         )
     }
     exe_cl = subprocess.check_output(

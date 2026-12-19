@@ -92,8 +92,7 @@ NAN = float("nan")
 # REVIEWED 2026-12-18 review loop r5, KEPT: build_wheel's in-memory
 # __version__ after build_ext rewrites it (first build after a bump only).
 # REVIEWED 2026-12-18 review loop r3, KEPT: setup.py's second cdefine
-# match and communicate() plumbing (build path, low value); the lgbm test's
-# discarded first predict (mirrors test.mjs; cut both or neither).
+# match and communicate() plumbing (build path, low value).
 # REVIEWED 2026-12-18 review loop r2, LEAVE: NaN in assert_json_equal;
 # SqlmathDb.filename; r3: json-mode header str() and integer-key order
 # differ from node (no branch-free fix); r4: strict csv vs node on a stray
@@ -147,7 +146,7 @@ def assert_json_equal(aa, bb, message=None):
             + (
                 " - " + message
                 if isinstance(message, str)
-                else " - " + json.dumps(message)
+                else " - " + json.dumps(message, default=str)
                 if message
                 else ""
             ),
@@ -390,6 +389,8 @@ def db_table_import( # noqa: PLR0917
     if not isinstance(row_list, list):
         row_list = []
     # Handle header_missing
+    # py r3 2026-12-18: restored - without it json object rows got a
+    # header of NULL columns; py r2 had cut it as an extra branch
     if header_missing and row_list and isinstance(row_list[0], list):
         header = [str(i + 1) for i in range(len(row_list[0]))]
         row_list.insert(0, header)
@@ -463,8 +464,8 @@ def debuginline(*argv):
 
 def jsbaton_create(funcname):
     """This function will create buffer <baton>."""
-    baton = memoryview(_sqlmath.PyBaton(1024))
-    # init nalloc, nused
+    baton = memoryview(_sqlmath.PyBaton(JSBATON_OFFSET_ALL))
+    # init nused; c never reads nallc
     struct.pack_into("i", baton, 4, JSBATON_OFFSET_ALL) # ctype-i = int
     # copy funcname into baton
     funcname = bytes(funcname, "utf-8")
@@ -580,9 +581,17 @@ def jsbaton_set_value(baton, argi, val, bufi, reference_list):
         # 30. 1.tuple
         # 31. json
         case _:
-            # compact raw utf-8, as node's JSON.stringify [r11 2026-12-18]
+            # compact raw utf-8, as node's JSON.stringify [r11 2026-12-18];
+            # nan and +-inf nested become null, as node [py r4 2026-12-18].
+            # KEPT [py r5]: same values, but a whole float stays 1.0 (sqlite
+            # real), node writes 1 (integer), and 1.5e-07 for 1.5e-7 [py r10];
+            # matching it adds a branch.
             val = bytes(
-                json.dumps(val, ensure_ascii=False, separators=",:"),
+                json.dumps(
+                    json.loads(json.dumps(val), parse_constant=lambda _: None),
+                    ensure_ascii=False,
+                    separators=",:",
+                ),
                 "utf-8",
             )
             vtype = SQLITE_DATATYPE_TEXT
@@ -655,7 +664,7 @@ def jsbaton_set_value(baton, argi, val, bufi, reference_list):
     return baton
 
 
-def noop(val=None, *_, **__):
+def noop(val=None):
     """This function will do nothing except return <val>."""
     return val
 
@@ -675,10 +684,9 @@ def lib_platform_arch_ext():
 
 def objectdeepcopywithkeyssorted(obj):
     """This function will recursively deep-copy <obj> with keys sorted."""
-    # r1 2026-12-18: list arm was unreachable, dict values were not
-    # recursed, and int(inf) raised; is_integer() is False for inf and nan
-    if isinstance(obj, float):
-        return int(obj) if obj.is_integer() else obj
+    # r1 2026-12-18: list arm was unreachable, dict values were not recursed.
+    # py r7 2026-12-18: float arm cut - it made 0.0 equal 0, so int-as-real
+    # bind mutants passed test_db_bind; stricter than node, which has no 1.0
     if isinstance(obj, (list, tuple)):
         return [objectdeepcopywithkeyssorted(elem) for elem in obj]
     if isinstance(obj, dict):

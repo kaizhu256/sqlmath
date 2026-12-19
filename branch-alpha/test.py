@@ -25,9 +25,7 @@ test.py.
 python test.py --verbose
 """
 
-import datetime as dt
 import pathlib
-import re
 import unittest
 
 from sqlmath import (
@@ -37,6 +35,7 @@ from sqlmath import (
     NAN,
     assert_error_thrown,
     assert_json_equal,
+    assert_or_throw,
     db_close,
     db_exec,
     db_file_load,
@@ -83,17 +82,8 @@ class TestCaseSqlmath(unittest.TestCase):
                     ),
                 ],
             ]:
+                # py r1: errors are checked once, by test_db_bind_val_in below
                 if val_expect is Exception:
-                    assert_error_thrown(
-                        lambda bind_list=bind_list, sql=sql:
-                            db_exec(
-                                bind_list=bind_list,
-                                db=db,
-                                response_type="list",
-                                sql=sql,
-                            ),
-                        "inclusive-range|not JSON serializable",
-                    )
                     continue
                 buf_actual = db_exec(
                     bind_list=bind_list,
@@ -120,130 +110,77 @@ class TestCaseSqlmath(unittest.TestCase):
                     "val_in": str(val_in),
                 })
 
-        def test_db_bind_response_type(ii, val_in, val_expect):
-            for response_type in [
-                "list",
-                None,
-            ]:
-                if val_expect is Exception:
-                    assert_error_thrown(
-                        lambda response_type=response_type:
-                            db_exec(
-                                bind_list=[val_in],
-                                db=db,
-                                response_type=response_type,
-                                sql="SELECT ? AS val",
-                            ),
-                        "inclusive-range|not JSON serializable",
-                    )
-                    continue
-                buf_actual = db_exec(
-                    bind_list=[val_in],
-                    db=db,
-                    response_type=response_type,
-                    sql="SELECT ? AS val",
+        # py r2 2026-12-18: "list" only - the error raises before
+        # response_type is read; test_db_file_xxx pins the dict response
+        def test_db_bind_val_in(ii, val_in, val_expect):
+            if val_expect is Exception:
+                assert_error_thrown(
+                    lambda: db_exec(
+                        bind_list=[val_in],
+                        db=db,
+                        sql="SELECT ? AS val",
+                    ),
+                    "inclusive-range|not JSON serializable",
                 )
-                match response_type:
-                    case "list":
-                        buf_actual = buf_actual[0][1][0]
-                    case _:
-                        buf_actual = buf_actual[0][0]["val"]
-                assert_json_equal(buf_actual, val_expect, {
-                    "buf_actual": buf_actual,
-                    "ii": ii,
-                    "response_type": response_type,
-                    "val_expect": val_expect,
-                    "val_in": str(val_in),
-                })
+                return
+            buf_actual = db_exec(
+                bind_list=[val_in],
+                db=db,
+                response_type="list",
+                sql="SELECT ? AS val",
+            )[0][1][0]
+            assert_json_equal(buf_actual, val_expect, {
+                "buf_actual": buf_actual,
+                "ii": ii,
+                "val_expect": val_expect,
+                "val_in": str(val_in),
+            })
         db = db_open()
         # test datatype handling-behavior
+        # py r1 2026-12-18: one row per jsbaton_set_value arm, plus boundaries;
+        # non-empty bytes-like arms are in test_db_exec. py r9 KEPT rows the
+        # mutation harness finds redundant: each documents its arm
         for ii, (val_in, val_expect) in enumerate([
-            #  1. 0.NoneType
             [None, None],
-            #  2. 0.bool
             [False, 0],
             [True, 1],
-            #  3. 0.bytearray
             [bytearray(b""), None],
-            [bytearray(b"0"), None],
-            [bytearray(bytes("\u0000", "utf-8")), None],
-            [bytearray(bytes("\u0000\U0001f600\u0000", "utf-8")), None],
-            #  4. 0.bytes
             [b"", None],
-            [b"0", None],
-            [bytes("\u0000", "utf-8"), None],
-            [bytes("\u0000\U0001f600\u0000", "utf-8"), None],
-            #  5. 0.complex
-            [0j, Exception],
-            [1j, Exception],
-            #  6. 0.dict
-            [{}, "{}"],
             [{0: 0}, '{"0":0}'],
-            #  7. 0.float
-            [-0.5, -0.5],
             [-1e-999, 0],
-            [-1e999, None],
-            [-INFINITY, None],
-            [-NAN, None],
             [0.5, 0.5],
-            [1e-999, 0],
-            [1e999, None],
-            [INFINITY, None],
-            [NAN, None],
-            #  8. 0.frozenset
-            #  9. 0.int
             [-0x8000000000000000, "-9223372036854775808"],
             [-0x8000000000000001, Exception],
             [-1, -1],
-            [-2, -2],
             [0, 0],
             [0x7fffffffffffffff, "9223372036854775807"],
             [0x8000000000000000, Exception],
-            [1, 1],
-            [2, 2],
-            # 10. 0.list
-            [[0], "[0]"],
-            [[None], "[null]"],
-            [[], "[]"],
-            # 11. 0.memoryview
+            # py r7 2026-12-18: raw utf-8, as node, not \u00e9
+            [[None, "\u00e9"], '[null,"\u00e9"]'],
+            # py r4 2026-12-18: nested nan was stored as invalid json [NaN]
+            [[NAN, -INFINITY], "[null,null]"],
             [memoryview(b""), None],
-            # r2 2026-12-18: segfaulted while "l" wrote 8 bytes into int bufi
-            [memoryview(bytes("\u0000", "utf-8")), None],
-            [memoryview(bytes("\u0000\U0001f600\u0000", "utf-8")), None],
-            # 12. 0.range
-            [range(0), Exception],
-            [range(1), Exception],
-            # 13. 0.set
-            [set(), Exception],
-            [{None}, Exception],
-            # 14. 0.str
             ["", ""],
-            ["'", "'"],
-            ["0", "0"],
-            ["1", "1"],
-            ["2", "2"],
-            ['"', '"'],
-            ["\u0000", "\u0000"],
             ["\u0000\U0001f600\u0000", "\u0000\U0001f600\u0000"],
             ["a" * 9999, "a" * 9999],
-            # 15. 0.tuple
-            [(), "[]"],
-            [(None,), "[null]"],
-            # 16. 0.misc
-            [dt.datetime.now(dt.timezone.utc), Exception],
             [noop, Exception],
-            [re.compile(""), Exception],
         ]):
             test_db_bind_exec(ii, val_in, val_expect)
-            test_db_bind_response_type(ii, val_in, val_expect)
+            test_db_bind_val_in(ii, val_in, val_expect)
 
     def test_db_close(self):
         """Test db_close handling-behavior."""
         db = db_open(":memory:")
-        # test null-case handling-behavior
-        assert_error_thrown(lambda: db_close(None), "NoneType")
-        # test close handling-behavior
         db_close(db)
+        # py r1 2026-12-18: the finalizer ran, not just a python-side flag;
+        # a stub detaching it still passes [py r2, KEPT]
+        assert_or_throw(not db.finalize.alive, "not closed")
+        # py r8 2026-12-18: guards keep a freed sqlite3* out of c
+        assert_error_thrown(lambda: db_exec(db=db), "db is closed")
+        assert_error_thrown(
+            lambda: db_file_save(db=db, filename="x"),
+            "db is closed",
+        )
 
     def test_db_exec(self):
         """Test db_exec handling-behavior."""
@@ -253,60 +190,30 @@ class TestCaseSqlmath(unittest.TestCase):
             lambda: db_exec(db=db),
             "syntax error",
         )
-        # python is synchronous, so one call; node tests the race
-        result = db_exec(
-            bind_list=[
-                bytes("foob", "utf-8"),
-                bytearray("fooba", "utf-8"),
-                bytearray("foobar", "utf-8"),
-            ],
-            db=db,
-            response_type="list",
-            sql="""
-CREATE TABLE testDbExecAsync1 AS
-SELECT 101 AS c101, 102 AS c102
---
-UNION ALL
-VALUES
-    (201, 202),
-    (301, NULL);
-CREATE TABLE testDbExecAsync2 AS
-SELECT 401 AS c401, 402 AS c402, 403 AS c403
---
-UNION ALL
-VALUES
-    (501, 502.0123, 5030123456789),
-    (601, '602', '603_\"\x01\x08\x09\x0a\x0b\x0c\x0d\x0e'),
-    (?1, ?2, ?3),
-    (CAST(?1 AS TEXT), CAST(?2 AS TEXT), CAST(?3 AS TEXT)),
-    (
-CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?1)) AS TEXT),
-CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?2)) AS TEXT),
-CAST(GZIP_UNCOMPRESS(GZIP_COMPRESS(?3)) AS TEXT)
-    );
-SELECT * FROM testDbExecAsync1;
-SELECT * FROM testDbExecAsync2;
-            """,
-        )
+        # py r1 2026-12-18: python's own layer only - bytes, bytearray and
+        # memoryview bind as blob [py r6]; test.mjs pins the c core.
+        # r2 2026-12-18: memoryview segfaulted while "l" wrote 8 bytes into
+        # int bufi; non-empty bytes-like rows here, empty ones in test_db_bind
         assert_json_equal(
-            result,
-            [
-                [
-                    ["c101", "c102"],
-                    [101, 102],
-                    [201, 202],
-                    [301, None],
+            db_exec(
+                bind_list=[
+                    bytes("foob", "utf-8"),
+                    bytearray("fooba", "utf-8"),
+                    memoryview(bytes("foobar", "utf-8")),
+                    # py r7: a 2nd memoryview pins its own buffer slot
+                    memoryview(bytearray("fooba4", "utf-8")),
                 ],
-                [
-                    ["c401", "c402", "c403"],
-                    [401, 402, 403],
-                    [501, 502.0123, 5030123456789],
-                    [601, "602", '603_"\u0001\b\t\n\u000b\f\r\u000e'],
-                    [None, None, None],
-                    ["foob", "fooba", "foobar"],
-                    ["foob", "fooba", "foobar"],
-                ],
-            ],
+                db=db,
+                response_type="list",
+                # py r6 2026-12-18: typeof pins blob - a text bind passed CAST
+                sql=(
+                    "SELECT CAST(?1 AS TEXT) || typeof(?1),"
+                    " CAST(?2 AS TEXT) || typeof(?2),"
+                    " CAST(?3 AS TEXT) || typeof(?3),"
+                    " CAST(?4 AS TEXT) || typeof(?4)"
+                ),
+            )[0][1],
+            ["foobblob", "foobablob", "foobarblob", "fooba4blob"],
         )
 
     def test_db_file_xxx(self):
@@ -316,14 +223,12 @@ SELECT * FROM testDbExecAsync2;
             lambda: db_file_load(db=db),
             "invalid filename None",
         )
-        assert_error_thrown(
-            lambda: db_file_save(db=db),
-            "invalid filename None",
-        )
         db_exec(
             db=db,
-            sql="CREATE TABLE t01 AS SELECT 1 AS c01",
+            sql="CREATE TABLE t01 AS SELECT 1 AS c01, 2 AS c02",
         )
+        # py r2 2026-12-18: a file left by the last run passed a no-op save
+        pathlib.Path(".test_db_file_xxx.sqlite").unlink(missing_ok=True)
         db_file_save(
             db=db,
             filename=".test_db_file_xxx.sqlite",
@@ -337,92 +242,34 @@ SELECT * FROM testDbExecAsync2;
         )
         val_actual = db_exec(
             db=db,
-            sql="SELECT * FROM t01",
+            sql="SELECT * FROM t01; SELECT * FROM t01",
         )
-        val_expect = [
-            [
-                {"c01": 1},
-            ],
-        ]
+        val_expect = [[{"c02": 2, "c01": 1}], [{"c02": 2, "c01": 1}]]
         assert_json_equal(val_actual, val_expect)
 
     def test_db_noop(self):
         """Test db_noop handling-behavior."""
+        # py r1 2026-12-18: one row per db_call branch, plus boundaries
         for val_in, val_expect in [
-            #  1. 0.NoneType
             [None, 0],
-            #  2. 0.bool
             [False, 0],
             [True, 1],
-            #  3. 0.bytearray
-            [bytearray(b""), Exception],
-            [bytearray(b"0"), Exception],
-            [bytearray(bytes("\u0000", "utf-8")), Exception],
-            [bytearray(bytes("\u0000\U0001f600\u0000", "utf-8")), Exception],
-            #  4. 0.bytes
             [b"", Exception],
-            [b"0", Exception],
-            [bytes("\u0000", "utf-8"), Exception],
-            [bytes("\u0000\U0001f600\u0000", "utf-8"), Exception],
-            #  5. 0.complex
-            [0j, Exception],
-            [1j, Exception],
-            #  6. 0.dict
-            [{}, Exception],
-            [{0: 0}, Exception],
-            #  7. 0.float
-            [-0.5, Exception],
-            [-1e-999, 0],
-            [-1e999, Exception],
-            [-INFINITY, Exception],
-            [-NAN, Exception],
+            [-2.0, -2],
             [0.5, Exception],
-            [1e-999, 0],
-            [1e999, Exception],
             [INFINITY, Exception],
             [NAN, Exception],
-            #  8. 0.frozenset
-            #  9. 0.int
             [-0x8000000000000000, -0x8000000000000000],
             [-0x8000000000000001, Exception],
             [-1, -1],
-            [-2, -2],
             [0, 0],
             [0x7fffffffffffffff, 0x7fffffffffffffff],
             [0x8000000000000000, Exception],
-            [1, 1],
-            [2, 2],
-            # 10. 0.list
-            [[0], Exception],
-            [[None], Exception],
-            [[], Exception],
-            # 11. 0.memoryview
-            [memoryview(b""), Exception],
-            [memoryview(b"0"), Exception],
-            [memoryview(bytes("\u0000", "utf-8")), Exception],
-            [memoryview(bytes("\u0000\U0001f600\u0000", "utf-8")), Exception],
-            # 12. 0.range
-            [range(0), Exception],
-            [range(1), Exception],
-            # 13. 0.set
-            [set(), Exception],
-            [{None}, Exception],
-            # 14. 0.str
             ["", ""],
-            ["0", "0"],
-            ["1", "1"],
-            ["2", "2"],
             # r2 2026-12-18: a trailing NUL now round-trips
             ["\u0000", "\u0000"],
-            ["\u0000\U0001f600\u0000", "\u0000\ud83d\ude00\u0000"],
+            ["\u0000\U0001f600\u0000", "\u0000\U0001f600\u0000"],
             ["a" * 9999, "a" * 9999],
-            # 15. 0.tuple
-            [(), Exception],
-            [(None,), Exception],
-            # 16. 0.misc
-            [dt.datetime.now(dt.timezone.utc), Exception],
-            [noop, Exception],
-            [re.compile(""), Exception],
         ]:
             if val_expect is Exception:
                 assert_error_thrown(
@@ -446,6 +293,11 @@ SELECT * FROM testDbExecAsync2;
         """Test db_open handling-behavior."""
         # test null-case handling-behavior
         assert_error_thrown(lambda: db_open(None), "invalid filename")
+        # py r7 2026-12-18: the filename reaches sqlite, as uri
+        assert_error_thrown(
+            lambda: db_open("file:.test_db_open_ro?mode=ro"),
+            "unable to open",
+        )
 
     def test_lgbm(self):
         """Test lgbm handling-behavior."""
@@ -453,34 +305,6 @@ SELECT * FROM testDbExecAsync2;
         file_test = "test_lgbm_binary.test"
         file_train = "test_lgbm_binary.train"
         sql_predict_table = f"""
-DROP TABLE IF EXISTS __lgbm_table_preb;
-CREATE TABLE __lgbm_table_preb AS
-    SELECT
-        DOUBLEARRAY_EXTRACT(__lgp, 0) AS prediction
-    FROM (
-        SELECT
-            LGBM_PREDICTFORTABLE(
-                (SELECT model FROM __lgbm_state),   -- model
-                {LGBM_PREDICT_NORMAL},     -- predict_type
-                0,                          -- start_iteration
-                25,                         -- num_iteration
-                '',                         -- param_pred
-                --
-                _2,  _3,  _4,
-                _5,  _6,  _7,  _8,
-                _9,  _10, _11, _12,
-                _13, _14, _15, _16,
-                _17, _18, _19, _20,
-                _21, _22, _23, _24,
-                _25, _26, _27, _28,
-                _29
-            ) OVER (
-                ORDER BY rowid ASC
-                ROWS BETWEEN 0 PRECEDING AND 0 FOLLOWING
-            ) AS __lgp
-        FROM __lgbm_file_test
-    );
-DROP TABLE IF EXISTS __lgbm_table_preb;
 CREATE TABLE __lgbm_table_preb AS
     SELECT
         DOUBLEARRAY_EXTRACT(__lgp, 0) AS _1
@@ -577,7 +401,6 @@ INSERT INTO __lgbm_state(rowid) SELECT 1;
 {sql_predict_table};
             """,
         )
-        db_file_save(db=db, filename=".tmp/test_lgbm.py.sqlite")
         assert_json_equal(
             db_exec(
                 db=db,

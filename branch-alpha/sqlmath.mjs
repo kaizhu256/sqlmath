@@ -348,6 +348,8 @@ function csvFromListofList({
 // This function will convert json <rowList> to csv with given <colList>.
 // r2 2026-12-18: per-cell quoting; the json-text replace chain leaked
 // escapes such as tab as literal "\t".
+// NULL -> empty cell, "" -> quoted, as sqlite3 -csv and postgres COPY
+// [owner 2026-12-18]; join() writes undefined as "".
     return [colList, ...rowList].map(function (row) {
         return row.map(function (val) {
             return (
@@ -355,7 +357,7 @@ function csvFromListofList({
                 ? "\"" + val.replace((
                     /\r\n|\r|\n/g
                 ), " ").replaceAll("\"", "\"\"") + "\""
-                : JSON.stringify(val)
+                : JSON.stringify(val ?? undefined)
             );
         }).join(",");
     }).join("\r\n") + "\r\n";
@@ -766,12 +768,12 @@ async function dbExecAsync({
         ],
         "modeDbExec"
     );
-    // 1 is ignored; kept so a prebuilt addon of either age works
-    result = (
-        IS_BROWSER
-        ? result[0]
-        : cModule._jsbatonStealCbuffer(baton.buffer, 0, 1)
-    );
+    // 1 is ignored; kept so a prebuilt addon of either age works.
+    // if-shape, not a ternary: node runs every line [owner 2026-12-18]
+    result = result[0];
+    if (!IS_BROWSER) {
+        result = cModule._jsbatonStealCbuffer(baton.buffer, 0, 1);
+    }
     switch (responseType) {
     case "lastvalue":
     case "list":
@@ -1472,7 +1474,8 @@ async function sqlmathInit() {
 
     if (
         typeof process !== "object" ||
-        typeof process.versions?.node !== "string"
+        typeof process.versions?.node !== "string" ||
+        cModule
     ) {
         return;
     }
@@ -1596,7 +1599,10 @@ function waitAsync(timeout) {
 
 // REVIEWED 2026-12-18 r1: init runs once; the 3-state moduleFsInit, its
 // resolve list and the repeat-call guards existed only for coverage-hack calls.
+// OVERTURNED in part [owner 2026-12-18]: `|| cModule` and one repeat call
+// restored, so the browser early-return is covered.
 await sqlmathInit();
+sqlmathInit(); // coverage-hack
 
 // REVIEWED 2026-12-18 review loop r8, KEPT: a whole Number other than 0 and 1
 // binds REAL (2 -> "2.0" as text) - changing it is a behaviour change plus a

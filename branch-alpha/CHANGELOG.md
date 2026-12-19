@@ -8,6 +8,9 @@
 - none
 
 # v2026.11.29
+- sqlmath - win_sinefit2 drops dead keys mrr, vrr, rra; window step 3 -> 2, blob layout changed.
+- sqlmath - bugfix - win_sinefit2 sine fits residuals of the current window line, not each point's insertion-time line.
+- sqlmath - bugfix - dbExecAsync returns REAL at 17 digits, was 15: off by <= 5e-15, DBL_MAX as Infinity.
 - sqlmath - bugfix - win_sinefit2 phase pick compares raw residual sums, not an EMA-centered sum; see rises ~9%.
 - sqlmath - Fix lgbm_* sql-functions segfaulting when lgbm_dlopen() was not called; they error instead.
 - ci - Replace 'shGithubPrCreate', 'shGithubPrCleanup', 'shGithubReleaseCreate' with 'shGithubPrFlow <branch|create|merge|merge_rebase|merge_squash|cleanup|release|publish> <origin|upstream>', each step safe to re-run, and 'shGithubPrFlow all <origin|upstream> <pr|release>' to resume the whole flow unattended.

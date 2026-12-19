@@ -427,21 +427,14 @@ string version
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-                valActual,
-                String("1").replace(npm_config_mode_test_save, "force")
-            );
-            valExpect = await fsReadFileUnlessTest(
-                "test_data_sinefit.csv",
-                "force"
-            );
-            <span class="apidocCodeKeywordSpan">assertJsonEqual</span>(valActual, valExpect);
-        }())
-    ]);
-});
+            db,
+            modeTest: true
+        });
+    });
 });
 
-jstestDescribe((
-"test_sqlmathWebworkerInit"
+// coverage - debugInline, kept for debugging [owner 2026-12-18]
+<span class="apidocCodeKeywordSpan">assertJsonEqual</span>(debugInline(1), 1);
 ...</pre></li>
 
 <li>
@@ -613,6 +606,8 @@ jstestIt((
 // This function will convert json &lt;rowList&gt; to csv with given &lt;colList&gt;.
 // r2 2026-12-18: per-cell quoting; the json-text replace chain leaked
 // escapes such as tab as literal "\t".
+// NULL -&gt; empty cell, "" -&gt; quoted, as sqlite3 -csv and postgres COPY
+// [owner 2026-12-18]; join() writes undefined as "".
     return [colList, ...rowList].map(function (row) {
         return row.map(function (val) {
             return (
@@ -620,7 +615,7 @@ jstestIt((
                 ? "\"" + val.replace((
                     /\r\n|\r|\n/g
                 ), " ").replaceAll("\"", "\"\"") + "\""
-                : JSON.stringify(val)
+                : JSON.stringify(val ?? undefined)
             );
         }).join(",");
     }).join("\r\n") + "\r\n";
@@ -702,20 +697,20 @@ jstestIt((
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
     ), async function () {
-        let rowList = [
-            ["a\\b", "c,d", "e\"f"],
-            ["\"a", "\"", "a\""],
-            ["t\tb", "\u0001", "x\"\"y"],
-            ["a\u2028b", "\u2029", "c"]
-        ];
-        assertJsonEqual(<span class="apidocCodeKeywordSpan">csvToListofList</span>({
-            csv: csvFromListofList({colList: ["x", "y", "z"], rowList})
-        }), [["x", "y", "z"], ...rowList]);
-        await assertErrorThrownAsync(function () {
-            return csvToListofList({csv: "a,\"b"});
-        }, "unterminated quote");
-    });
-});
+let rowList = [
+    ["a\\b", "c,d", "e\"f"],
+    ["\"a", "\"", "a\""],
+    ["t\tb", "\u0001", "x\"\"y"],
+    ["a\u2028b", "\u2029", "c"]
+];
+assertJsonEqual(<span class="apidocCodeKeywordSpan">csvToListofList</span>({
+    csv: csvFromListofList({colList: ["x", "y", "z"], rowList})
+}), [["x", "y", "z"], ...rowList]);
+// NULL is an empty cell, "" stays quoted [owner 2026-12-18]
+assertJsonEqual(csvFromListofList({
+    colList: ["n", "s"],
+    rowList: [[1.5, ""], [null, "a"]]
+}), "\"n\",\"s\"\r\n1.5,\"\"\r\n,\"a\"\r\n");
 ...</pre></li>
 
 <li>
@@ -780,7 +775,7 @@ await <span class="apidocCodeKeywordSpan">dbCloseAsync</span>(db);
     return result;
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-                "rra": 0,
+                "nnn": 6,
                 "rrb": -1.63694722,
                 "xxa": 34,
                 "xxb": 51,
@@ -848,21 +843,21 @@ CREATE TEMP TABLE __sinefit_csv AS
     }, option));
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-Object.entries(funcDict).forEach(async function ([
-    func, valExpect
-]) {
-    let sql;
-    let valActual;
-    sql = `SELECT ${func}(${arg})`;
-    valActual = noop(
-        await <span class="apidocCodeKeywordSpan">dbExecAndReturnLastValue</span>({
-            db,
-            sql
-        })
-    );
-    assertJsonEqual(valActual, valExpect, {
-        sql,
-        valExpect
+    });
+});
+jstestIt((
+    "test sqlite-extension-stdev handling-behavior"
+), async function test_sqlite_extension_stdev() {
+    let db = await dbOpenAsync({});
+    // r28 2026-12-18: RANDOM1 in [0, 1), not constant - it gates orders
+    assertJsonEqual(await <span class="apidocCodeKeywordSpan">dbExecAndReturnLastValue</span>({
+        db,
+        sql: (
+            "SELECT COUNT(DISTINCT x) = 100 AND MIN(x) &gt;= 0" +
+            " AND MAX(x) &lt; 1 AND AVG(x) BETWEEN 0.35 AND 0.65" +
+            " FROM (SELECT RANDOM1() AS x" +
+            " FROM GENERATE_SERIES(1, 100))"
+        )
 ...</pre></li>
 
 <li>
@@ -926,12 +921,12 @@ Object.entries(funcDict).forEach(async function ([
         ],
         "modeDbExec"
     );
-    // 1 is ignored; kept so a prebuilt addon of either age works
-    result = (
-        IS_BROWSER
-        ? result[0]
-        : cModule._jsbatonStealCbuffer(baton.buffer, 0, 1)
-    );
+    // 1 is ignored; kept so a prebuilt addon of either age works.
+    // if-shape, not a ternary: node runs every line [owner 2026-12-18]
+    result = result[0];
+    if (!IS_BROWSER) {
+        result = cModule._jsbatonStealCbuffer(baton.buffer, 0, 1);
+    }
     switch (responseType) {
     case "lastvalue":
     case "list":
@@ -946,11 +941,9 @@ Object.entries(funcDict).forEach(async function ([
                     dict[key] = row[ii];
                 });
                 return dict;
-            });
-        });
-    }
-    return result;
-}</pre></li>
+       ...
+}
+</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
 
 # Platform Notes
@@ -1152,21 +1145,21 @@ data = await dbExecAsync({
     });
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
--- lgbm - train
-${sqlTrainTable};
-
--- lgbm - predict
-${sqlPredictTable};
-    `)
+let data;
+let db = await dbOpenAsync({});
+// test null-case handling-behavior
+dbFileLoadAsync({
+    modeNoop: true
 });
-await <span class="apidocCodeKeywordSpan">dbFileSaveAsync</span>({
+await assertErrorThrownAsync(function () {
+    return <span class="apidocCodeKeywordSpan">dbFileSaveAsync</span>({
+        db,
+        filename: 0
+    });
+}, "invalid filename 0");
+await dbExecAsync({
     db,
-    filename: ".tmp/test_lgbm.js.sqlite"
-});
-assertJsonEqual(
-    noop(
-        await dbExecAndReturnLastTable({
-            db,
+    sql: "CREATE TABLE t01 AS SELECT 1 AS c01"
 ...</pre></li>
 
 <li>
@@ -1411,7 +1404,16 @@ await Promise.all([
     console.error("\n");
     return argList[0];
 }</pre></li>
-<li>Example usage:<pre class="apidocCodePre">N/A</pre></li>
+<li>Example usage:<pre class="apidocCodePre">...
+            db,
+            modeTest: true
+        });
+    });
+});
+
+// coverage - debugInline, kept for debugging [owner 2026-12-18]
+assertJsonEqual(<span class="apidocCodeKeywordSpan">debugInline</span>(1), 1);
+...</pre></li>
 
 <li>
     <h2>
@@ -1430,16 +1432,16 @@ await Promise.all([
     await moduleFs.promises.copyFile(file1, file2);
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-jstestDescribe((
-"test_fsXxx"
 ), function test_fsXxx() {
 jstestIt((
     "test fsXxx handling-behavior"
 ), async function () {
-    await Promise.all([
+    // r20 2026-12-18: was 9 calls, no assert
+    let data = String(Date.now());
+    assertJsonEqual((await Promise.all([
         <span class="apidocCodeKeywordSpan">fsCopyFileUnlessTest</span>("", ""),
         fsExistsUnlessTest(""),
-        fsReadFileUnlessTest("", ""),
+        fsReadFileUnlessTest("", "", "{}"),
         fsWriteFileUnlessTest("", ""),
         //
         fsCopyFileUnlessTest(
@@ -1469,15 +1471,15 @@ jstestIt((
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-"test_fsXxx"
-), function test_fsXxx() {
 jstestIt((
     "test fsXxx handling-behavior"
 ), async function () {
-    await Promise.all([
+    // r20 2026-12-18: was 9 calls, no assert
+    let data = String(Date.now());
+    assertJsonEqual((await Promise.all([
         fsCopyFileUnlessTest("", ""),
         <span class="apidocCodeKeywordSpan">fsExistsUnlessTest</span>(""),
-        fsReadFileUnlessTest("", ""),
+        fsReadFileUnlessTest("", "", "{}"),
         fsWriteFileUnlessTest("", ""),
         //
         fsCopyFileUnlessTest(
@@ -1643,7 +1645,7 @@ assertJsonEqual(valActual, valExpect, {
 // xValue does not allocate an aggregate-context with nhead=0, which
 // would pin nhead=0 for the life of the aggregate and alias
 // doublewinHead() onto doublewinBody(). ncol=2 additionally
-// overflows the 304-byte nhead=0 allocation, needing 2*184+48 = 416
+// overflows the 304-byte nhead=0 allocation, needing 2*160+48 = 368
 // bytes of head.
             assertJsonEqual(
                 <span class="apidocCodeKeywordSpan">noop</span>(
@@ -1772,7 +1774,7 @@ jstestDescribe((
     });
 });
 
-export {
+// coverage - debugInline, kept for debugging [owner 2026-12-18]
 ...</pre></li>
 
 <li>
@@ -1790,14 +1792,14 @@ export {
 </span>    return (await import("os")).availableParallelism();
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-        );
                         `)
                     ]
                 );
                 result = result.stdout.trim();
-                assertJsonEqual(result, "abcd1234|abcd1234");
+                assertJsonEqual(result, "abcd1234|abcd1234|1F8B");
             }()),
-            <span class="apidocCodeKeywordSpan">uvthreadpoolsizeGet</span>()
+            // r22: assert a truthy count - betadog sizes its pool from it
+            <span class="apidocCodeKeywordSpan">uvthreadpoolsizeGet</span>().then(assertOrThrow)
         ]);
     });
 });

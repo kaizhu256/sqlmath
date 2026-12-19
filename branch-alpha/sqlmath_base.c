@@ -240,9 +240,6 @@ file sqlmath_h - start
         sqlite3_str_reset(str99); \
         sqlite3_result_error_code(context, errcode); \
         goto catch_error; \
-    } \
-    if (sqlite3_str_length(str99) <= 0) { \
-        goto catch_error; \
     }
 
 // file sqlmath_h - sqlite3
@@ -475,12 +472,71 @@ file sqlmath_base - start
 #if defined(SRC_SQLMATH_BASE_C2)
 
 
+// REVIEWED 2026-12-18 review loop r30, LOW-only, LOOP DONE (r29, r30): every
+// row vs a two-pass JS recompute, 8 days x 390 + 1000 interday, rel <= 1e-11;
+// r24 resync, r25 clamp, r15 sine target hold. KEPT: lee NULL on exact-flat
+// window (mee 0); betadog reads no lee.
+// REVIEWED 2026-12-18 review loop r29, fresh read, LOW-only: macros, scalars,
+// str99, gzip, glue. KEPT: *_EXTRACT read the index as 32-bit (2^32 wraps);
+// CASTTEXTOREMPTY(blob) stops at NUL; gzip "NULL" message on empty input;
+// gzip ignores trailing bytes; WSF_XX/YY(ii) unparenthesized. test.mjs: SQUARED
+// at -1, RANDOM1 mean.
+// REVIEWED 2026-12-18 review loop r28, js-to-c boundary, LOW-only: ~40
+// betadog call shapes correct. KEPT: sparse bindList shifts binds; empty view
+// binds NULL; mid-text blank line is a row; NUL cuts sql; json import > 2^53
+// rounds; a 0-row last statement returns an earlier table. test.mjs FIXED:
+// SQUARED, RANDOM1, gzip magic were unpinned.
+// REVIEWED 2026-12-18 review loop r27, IDATE family, LOW-only: 4,000 random
+// rows vs Date.UTC and 66 edge cases, 0 off. KEPT: Feb 31 passes a non-YMD
+// modifier unnormalized (sqlite gate); ms rounding; 8-digit IDATEADD truncates.
+// test.mjs KEPT: lgbm feature_importances unpinned (feeds a_ml_frnk, which
+// decides nothing); dbExecProfile output unasserted (stderr diagnostic).
+// REVIEWED 2026-12-18 review loop r26, sine stage, LOW-only. KEPT: a tick
+// leaving a frozen window leaves vyy ~6e-16 > 0, so saa ~1e-8 passes isnormal
+// and predict_cos fits noise until resync; a 1e-9*|myy| floor does not guard
+// betadog's near-zero pcli, dvwi, dmci, which are never frozen; a real floor
+// needs a new field.
+// REVIEWED 2026-12-18 review loop r25: r24 resync verified for its 1 caller;
+// 269,820-row frozen-input fuzz, |lxy| <= 1; FIXED vyy clamp; no dead code.
+// REVIEWED 2026-12-18 review loop r24, numeric: 20k-row random walk near 500
+// within 5e-10 of two-pass; FIXED resync mean (frozen y gave |lxy| 3.4).
+// KEPT: quantile2 (1-f)*a + f*b 1 ulp outside on ties, q 0.25/0.75 exact.
+// REVIEWED 2026-12-18 review loop r23, LOW-only: 150 forced mid-scan aborts
+// per aggregate, RSS flat; async baton lifetime, one-db concurrency and
+// close-while-busy clean. KEPT: trainfromtable_final training on an aborted
+// scan (xFinal cannot tell abort); predictfortable_final dlopen on empty.
+// REVIEWED 2026-12-18 review loop r21, LOW-only, KEPT: roundorzero passing
+// +-inf (betadog cannot make inf); coinflip_extract without a blob check.
+// REVIEWED 2026-12-18 review loop r20, REJECTED: cutting doublewinAggpush's
+// realloc memset - unread today (grep), but it keeps any future read past
+// nbody a reproducible 0, not garbage. KEPT: or_prev's unused return.
+// REVIEWED 2026-12-18 review loop r19: win_sinefit2 dblwin->ncol store CUT
+// (step-local ncol); Doublewin.ncol now lgbm trainfromtable only. KEPT: the
+// RC macro; sinefit_extract's lower-bound size check (pre-r16 blobs are
+// rebuilt each taskStep1; never hot-swap the addon mid-session).
+// REVIEWED 2026-12-18 review loop r18: quantile2 ncol CUT (nhead / 2);
+// dbExec char runs merged. KEPT: coinflip2 step and inverse decode
+// duplication; quantile2 leading NULL as 0 (or_prev by design); trainfromtable
+// SetField leak (unreachable, r1); dbDlopen intptr_t (no 32-bit build).
+// test.mjs KEPT: dbBind and dbNoop duplicate rows (test.py mirror parity,
+// python loop later); dbTableXxx smoke imports (see owner note).
+// REVIEWED 2026-12-18 review loop r17: STR99_RESULT_ERROR's empty-str99
+// arm CUT - str99ResultBlob already gives NULL. KEPT: doubleSign's ternary;
+// the bindByKey prefix loop.
+// REVIEWED 2026-12-18 review loop r15, KEPT: doublearray_jsonto at %!.15g
+// (test.mjs asserts its text; betadog unused); nnn=2 sine on rounding noise
+// (outside every reader); predict_cos 1 on a failed fit (NOT NULL readers);
+// the vxx guard terms in winSinefitSnr.
+// REVIEWED 2026-12-18 review loop r14, KEPT: dbOpen leaks the handle a failed
+// open returns; dbFileLoad reads pInMemory errcode without its mutex (a
+// concurrent exec unshown); SppPick tmp/rr scope and spp2 fmod (exact-value
+// lock); window-mode vrr form (vrr CUT r16).
 // REVIEWED 2026-12-18 review loop r12, KEPT: the SRC_SQLITE_BASE_C2 #undef
 // guard and SQLITE_MAX_FUNCTION_ARG #ifndef; idate's implied range terms;
 // commented-out debug fprintfs; refitlast trusting columns 1+ nnn (IEEE only).
 // REVIEWED 2026-12-18 review loop r11, KEPT: the sinefit-blob type checks in
 // sinefit_extract and refitlast (a validation choice); columntype's repeated
-// 0 -> INTEGER; %!.15g for REAL in json (betadog and test.mjs read it).
+// 0 -> INTEGER. OVERTURNED r15: %!.15g for REAL in dbExec json, now %!.17g.
 // REVIEWED 2026-12-18 review loop r8, KEPT: predictfortable_final's checked
 // LGBM_FastConfigFree and LGBM_BoosterFree ("cannot fail" was recalled, not
 // read from lightgbm's source); random1's epsilon grid; roundorzero's empty
@@ -585,7 +641,7 @@ SQLMATH_API int dbDlopen(
         return SQLITE_BUSY;
     }
     // intptr_t - a relational compare of unrelated pointers is undefined
-    if ((intptr_t) *library > isBusy) {
+    if ((intptr_t) * library > isBusy) {
         return 0;
     }
     *library = (void *) isBusy;
@@ -641,13 +697,14 @@ static inline void dbExecStr99AppendValue(
         }
         break;
     case SQLITE_FLOAT:
-        if (!isfinite(sqlite3_column_double(pStmt, ii))) {
-            sqlite3_str_append(str99, "null", 4);
-        } else {
-            sqlite3_str_append(str99,
-                (char *) sqlite3_column_text(pStmt, ii),
-                sqlite3_column_bytes(pStmt, ii));
-        }
+        // r15 2026-12-18 [owner go]: %!.17g, was sqlite's %!.15g column
+        // text - 62% of doubles came back off by <= 5e-15. Round-trips for
+        // |x| ~1e-50..1e100 only: sqlite's decimal conversion errs beyond
+        // (1e300 -> 9.999999999999999e+299, r16). Keep the isfinite arm:
+        // without it inf prints 9.0e+999 and parses back as Infinity.
+        sqlite3_str_appendf(str99,
+            isfinite(sqlite3_column_double(pStmt, ii)) ? "%!.17g" : "null",
+            sqlite3_column_double(pStmt, ii));
         break;
     case SQLITE_TEXT:
         // append text as json-escaped string
@@ -852,14 +909,10 @@ SQLMATH_API void dbExec(
                 if (nCol == -1) {
                     nCol = sqlite3_column_count(pStmt);
                     if (sqlite3_str_length(str99) > 1) {
-                        sqlite3_str_appendchar(str99, 1, ',');
-                        sqlite3_str_appendchar(str99, 1, '\n');
-                        sqlite3_str_appendchar(str99, 1, '\n');
+                        sqlite3_str_append(str99, ",\n\n", 3);
                     }
-                    // bracket table [
-                    sqlite3_str_appendchar(str99, 1, '[');
-                    // bracket column [
-                    sqlite3_str_appendchar(str99, 1, '[');
+                    // bracket table [, column [
+                    sqlite3_str_append(str99, "[[", 2);
                     // loop over each column-name
                     ii = 0;
                     while (ii < nCol) {
@@ -875,9 +928,7 @@ SQLMATH_API void dbExec(
                     sqlite3_str_appendchar(str99, 1, ']');
                 }
                 // bracket row [
-                sqlite3_str_appendchar(str99, 1, ',');
-                sqlite3_str_appendchar(str99, 1, '\n');
-                sqlite3_str_appendchar(str99, 1, '[');
+                sqlite3_str_append(str99, ",\n[", 3);
                 // loop over each column-value
                 ii = 0;
                 while (ii < nCol) {
@@ -903,8 +954,7 @@ SQLMATH_API void dbExec(
     // loop over each table - end
     if (responseType != SQLITE_RESPONSETYPE_LASTVALUE) {
         // bracket database ]
-        sqlite3_str_appendchar(str99, 1, ']');
-        sqlite3_str_appendchar(str99, 1, '\n');
+        sqlite3_str_append(str99, "]\n", 2);
     }
     errcode = sqlite3_str_errcode(str99);
     JSBATON_ASSERT_OK();
@@ -2136,7 +2186,7 @@ SQLMATH_FUNC static void sql2_lgbm_trainfromtable_final(
     // label - init
     DatasetHandle out = NULL;
     const int ncol = (int) dblwin->ncol;
-    const int nrow = (int) (dblwin->nbody / dblwin->ncol);
+    const int nrow = (int) dblwin->nbody / ncol;
     int errcode = 0;
     label = sqlite3_malloc(nrow * sizeof(float));
     if (label == NULL) {
@@ -2200,7 +2250,7 @@ SQLMATH_FUNC static void sql2_lgbm_trainfromtable_step(
             "lgbm_trainfromtable - wrong number of arguments", -1);
         return;
     }
-    // Asserted here, before a row is stored, so final0 leaves by nbody == 0.
+    // Asserted here, before a row is stored, so _final leaves by nbody == 0.
     LGBM_ASSERT_DLOPEN();
     DOUBLEWIN_AGGREGATE_CONTEXT(sizeof(AggLgbmDataset) / sizeof(double) + 1);
     if (dblwin->nbody == 0) {
@@ -2642,10 +2692,6 @@ SQLMATH_FUNC static void sql3_win_quantile2_step(
     // dblwin - init
     const int ncol = argc / 2;
     DOUBLEWIN_AGGREGATE_CONTEXT(2 * ncol);
-    if (dblwin->nbody == 0) {
-        // dblwin - init ncol
-        dblwin->ncol = ncol;
-    }
     // dblwin - push xx
     for (int ii = 0; ii < ncol; ii += 1) {
         sqlite3_value_double_or_prev(argv[ii * 2 + 1], &dblwin_head[ii]);
@@ -2691,12 +2737,13 @@ SQLMATH_FUNC static void sql3_win_quantile2_value(
 // This function will calculate running quantile.
     // dblwin - init
     DOUBLEWIN_AGGREGATE_CONTEXT(0);
-    if (!dblwin->ncol) {
+    // nhead = 2 * ncol, set at alloc; 0 on an empty frame [r18]
+    if (!dblwin->nhead) {
         return;
     }
     // dblwin - result
-    doublearrayResult(context, dblwin_head + (int) dblwin->ncol,
-        (int) dblwin->ncol, SQLITE_TRANSIENT);
+    doublearrayResult(context, dblwin_head + (int) dblwin->nhead / 2,
+        (int) dblwin->nhead / 2, SQLITE_TRANSIENT);
 }
 
 SQLMATH_FUNC static void sql3_win_quantile2_final(
@@ -2718,20 +2765,20 @@ SQLMATH_FUNC static void sql3_win_quantile2_final(
 // flags the oldest value for the next step to replace, so a frame ending
 // "k FOLLOWING" (k > 0) returns a stale result on its last k rows.
 // Correct on frames ending at CURRENT ROW - all betadog uses.
-#define WIN_SINEFIT_WSF_RR(ii) (xxyy[ii + 2])
 #define WIN_SINEFIT_WSF_XX(ii) (xxyy[ii + 0])
 #define WIN_SINEFIT_WSF_YY(ii) (xxyy[ii + 1])
+// residual against the CURRENT window line - laa, lbb in scope [r15]
+#define WIN_SINEFIT_WSF_RC(ii) \
+    (WIN_SINEFIT_WSF_YY(ii) - laa - lbb * WIN_SINEFIT_WSF_XX(ii))
 
 typedef struct WinSinefit {
     double laa;                 // linest y-intercept
     double lbb;                 // linest slope
     //
-    double mrr;                 // r-mean
     double mxx;                 // x-mean
     double myy;                 // y-mean
     double nnn;                 // number of elements
     //
-    double rra;                 // r-left (outgoing window value)
     double rrb;                 // r-current
     //
     double saa;                 // sine amplitude
@@ -2739,7 +2786,6 @@ typedef struct WinSinefit {
     double spp;                 // sine phase
     double sww;                 // sine angular-frequency
     //
-    double vrr;                 // r-M2 (sum of squared deviations from mrr)
     double vxx;                 // x-M2 (sum of squared deviations from mxx)
     double vxy;                 // xy-C2 (sum of cross deviations)
     double vyy;                 // y-M2 (sum of squared deviations from myy)
@@ -2754,8 +2800,9 @@ typedef struct WinSinefit {
     double yyb;                 // y-current
 } WinSinefit;
 static const int WIN_SINEFIT_N = sizeof(WinSinefit) / sizeof(double);
-static const int WIN_SINEFIT_STEP = 3 + 0;
-// static const int WIN_SINEFIT_STEP = 3 + 2;
+// r16 2026-12-18 [owner go]: 2, was 3 - the stored insertion-time residual
+// and its mrr, vrr, rra went dead once the sine fit current-line residuals.
+static const int WIN_SINEFIT_STEP = 2;
 
 static void winSinefitLnr(
     WinSinefit * wsf
@@ -2765,10 +2812,8 @@ static void winSinefitLnr(
     const double invn0 = 1.0 / wsf->nnn;
     const double xx = wsf->xxb;
     const double yy = wsf->yyb;
-    double mrr = wsf->mrr;
     double mxx = wsf->mxx;
     double myy = wsf->myy;
-    double vrr = wsf->vrr;
     double vxx = wsf->vxx;
     double vxy = wsf->vxy;
     double vyy = wsf->vyy;
@@ -2792,7 +2837,9 @@ static void winSinefitLnr(
         const double dyb = yy - myy;
         const double dya = yya - myy;
         vxx += dxb * dxb - dxa * dxa - dx * dx * invn0;
-        vyy += dyb * dyb - dya * dya - dy * dy * invn0;
+        // r25 2026-12-18: clamp - one off-level point leaving a frozen window
+        // left vyy -5e-16 until resync, so mee read NULL, not 0.
+        vyy = fmax(0, vyy + dyb * dyb - dya * dya - dy * dy * invn0);
         vxy += dxb * dyb - dxa * dya - dx * dy * invn0;
         mxx += dx * invn0;
         myy += dy * invn0;
@@ -2814,30 +2861,12 @@ static void winSinefitLnr(
     const double laa = myy - lbb * mxx;
     double rr = yy - (laa + lbb * xx);
     rr = isfinite(rr) ? rr : 0;
-    // calculate lnr - mrr, vrr
-    if (wsf->wnn) {
-        // calculate running lnr - window
-        const double rra = wsf->rra;
-        const double dr = rr - rra;
-        vrr += (rr * rr - rra * rra) - dr * (dr * invn0 + 2 * mrr);
-        mrr += dr * invn0;
-        // fprintf(stderr, "n=%d rr=%f r0=%f mr=%f\n", (int) wsf->nnn, rr, rra,
-        //     mrr);
-    } else {
-        // calculate running lnr - welford
-        const double dr = rr - mrr;
-        // welford - increment vrr
-        mrr += dr * invn0;
-        vrr += dr * (rr - mrr);
-    }
     // wsf - save
     wsf->laa = laa;
     wsf->lbb = lbb;
-    wsf->mrr = mrr;
     wsf->mxx = mxx;
     wsf->myy = myy;
     wsf->rrb = rr;
-    wsf->vrr = vrr;
     wsf->vxx = vxx;
     wsf->vxy = vxy;
     wsf->vyy = vyy;
@@ -2849,7 +2878,7 @@ static void winSinefitLnrFull(
     const int nbody,
     const int ncol
 ) {
-// This function will recompute mxx, myy, mrr, vxx, vyy, vxy, vrr from
+// This function will recompute mxx, myy, vxx, vyy, vxy from
 // scratch off the full window-buffer <xxyy>. The incremental swap-update
 // in winSinefitLnr() (subtracting the outgoing point, adding the incoming
 // one) accumulates floating-point error over long streams because it
@@ -2858,45 +2887,44 @@ static void winSinefitLnrFull(
 // window-rotation, see caller) rather than on every step.
     // the one caller runs after an inverse, so nnn >= 1
     const double invn0 = 1.0 / wsf->nnn;
+    // r24 2026-12-18 [owner standing go]: mean as an offset from the first
+    // point - a frozen y then gives myy exact, vyy = vxy = 0, lxy NULL; the
+    // plain sum/n was off ~3e-13 and drove |lxy| to 3.4 on flat input.
+    const double xx0 = WIN_SINEFIT_WSF_XX(0);
+    const double yy0 = WIN_SINEFIT_WSF_YY(0);
     double sxx = 0;
     double syy = 0;
-    double srr = 0;
     for (int ii = 0; ii < nbody; ii += ncol * WIN_SINEFIT_STEP) {
-        sxx += WIN_SINEFIT_WSF_XX(ii);
-        syy += WIN_SINEFIT_WSF_YY(ii);
-        srr += WIN_SINEFIT_WSF_RR(ii);
+        sxx += WIN_SINEFIT_WSF_XX(ii) - xx0;
+        syy += WIN_SINEFIT_WSF_YY(ii) - yy0;
     }
-    const double mxx = sxx * invn0;
-    const double myy = syy * invn0;
-    const double mrr = srr * invn0;
+    const double mxx = xx0 + sxx * invn0;
+    const double myy = yy0 + syy * invn0;
     double vxx = 0;
     double vyy = 0;
     double vxy = 0;
-    double vrr = 0;
     for (int ii = 0; ii < nbody; ii += ncol * WIN_SINEFIT_STEP) {
         const double dx = WIN_SINEFIT_WSF_XX(ii) - mxx;
         const double dy = WIN_SINEFIT_WSF_YY(ii) - myy;
-        const double dr = WIN_SINEFIT_WSF_RR(ii) - mrr;
         vxx += dx * dx;
         vyy += dy * dy;
         vxy += dx * dy;
-        vrr += dr * dr;
     }
     // wsf - save (population sum-of-deviations, matching existing convention
-    // that vxx/vyy/vxy/vrr are NOT divided by nnn)
+    // that vxx/vyy/vxy are NOT divided by nnn)
     wsf->mxx = mxx;
     wsf->myy = myy;
-    wsf->mrr = mrr;
     wsf->vxx = vxx;
     wsf->vyy = vyy;
     wsf->vxy = vxy;
-    wsf->vrr = vrr;
 }
 
 static double winSinefitSppPick(
     const double *xxyy,
     const int nbody,
     const int ncol,
+    const double laa,
+    const double lbb,
     const double saa,
     const double sww,
     double *sppOut
@@ -2917,9 +2945,9 @@ static double winSinefitSppPick(
     double vrr2 = 0;            // sum of squared residuals, phase spp2
     for (int ii = 0; ii < nbody; ii += ncol * WIN_SINEFIT_STEP) {
         tmp = fmod(sww * WIN_SINEFIT_WSF_XX(ii), 2 * MATH_PI);
-        rr = WIN_SINEFIT_WSF_RR(ii) - saa * sin(tmp + spp);
+        rr = WIN_SINEFIT_WSF_RC(ii) - saa * sin(tmp + spp);
         vrr1 += rr * rr;
-        rr = WIN_SINEFIT_WSF_RR(ii) - saa * sin(tmp + spp2);
+        rr = WIN_SINEFIT_WSF_RC(ii) - saa * sin(tmp + spp2);
         vrr2 += rr * rr;
     }
     if (vrr2 < vrr1) {
@@ -2940,6 +2968,12 @@ static void winSinefitSnr(
     // declare var0
     const double nnn = nbody / (ncol * WIN_SINEFIT_STEP);
     const double invn0 = 1.0 / nnn;
+    // r15 2026-12-18 [owner go]: the sine fits yy - (current line), via
+    // WIN_SINEFIT_WSF_RC; it fitted the stored per-point rr column (cut
+    // r16), each point's residual against the line at its arrival (corr
+    // 0.70 median to the current one, sd 1.18x).
+    const double laa = wsf->laa;
+    const double lbb = wsf->lbb;
     double inva = 0;
     double saa = 0;
     double spp = 0;
@@ -2982,7 +3016,7 @@ static void winSinefitSnr(
             const double sxx = cos(tmp);
             const double syy = sin(tmp);
             // Use de-trended residual.
-            const double szz = inva * WIN_SINEFIT_WSF_RR(ii);
+            const double szz = inva * WIN_SINEFIT_WSF_RC(ii);
             sumxx += sxx * sxx;
             sumxy += sxx * syy;
             sumxz += sxx * szz;
@@ -2997,7 +3031,7 @@ static void winSinefitSnr(
         }
     }
     // Offset spp by pi if root of derivative is maxima instead of minima.
-    winSinefitSppPick(xxyy, nbody, ncol, saa, sww, &spp);
+    winSinefitSppPick(xxyy, nbody, ncol, laa, lbb, saa, sww, &spp);
     // calculate snr - spp, sww - using gauss-newton-method
     for (int jj = 16; jj > 0; jj -= 1) {
         double gp = 0;          // gradient-phase
@@ -3027,7 +3061,7 @@ static void winSinefitSnr(
             const double cost = cos(tmp);
             const double sint = sin(tmp);
             // solve spp, sww
-            const double rr = inva * WIN_SINEFIT_WSF_RR(ii) - sint;
+            const double rr = inva * WIN_SINEFIT_WSF_RC(ii) - sint;
             tmp = -cost * rr;
             gp += tmp;
             gw += tmp * tt;
@@ -3060,18 +3094,14 @@ static void winSinefitSnr(
     // calculate snr - see
     if (1) {
         const double vrr1 =
-            winSinefitSppPick(xxyy, nbody, ncol, saa, sww, &spp);
-        // dof = nnn-5: the lnr stage consumes 2 params (laa, lbb) and the
-        // snr stage 3 more (saa, spp, sww), taken from the (nnn-2)-dim lnr
-        // residual subspace. Verified by monte-carlo at nnn = 42/64/252,
-        // against both this sequential estimator and a joint 5-parameter
-        // reference fit - BEFORE r13 2026-12-18 made vrr1 raw; unre-checked.
-        // The fmax() cannot be folded into the divisor - a
-        // negative (nnn-5) would be clamped to 0 and silently report a
-        // perfect fit, so guard nnn explicitly and yield NAN -> sqlite
-        // NULL instead.
-        wsf->see = (nnn > 5 ? sqrt(fmax(0, vrr1 / (nnn - 5)))
-            : NAN);
+            winSinefitSppPick(xxyy, nbody, ncol, laa, lbb, saa, sww,
+            &spp);
+        // see is BIASED HIGH, not unbiased at nnn-5: saa stays at its
+        // sqrt(2)*sd guess, never refit, so a mis-phased sine adds ~saa^2/2 a
+        // point. Monte-carlo r14 2026-12-18, pure noise: E[see^2]/sigma^2 =
+        // 1.49/1.58/1.74 at nnn 42/64/252. betadog reads no see. vrr1 is a
+        // raw sum, never negative; nnn <= 5 -> NAN -> sqlite NULL.
+        wsf->see = (nnn > 5 ? sqrt(vrr1 / (nnn - 5)) : NAN);
     }
     // Canonicalize sww >= 0: sin(-w*t+p) == -sin(w*t-p).
     if (sww < 0) {
@@ -3169,10 +3199,6 @@ static void sql3_win_sinefit2_step(
         return;
     }
     DOUBLEWIN_AGGREGATE_CONTEXT(ncol * WIN_SINEFIT_N);
-    if (dblwin->nbody == 0) {
-        // dblwin - init ncol
-        dblwin->ncol = ncol;
-    }
     // dblwin - init argv
     const double xxr = sqlite3_value_double_or_nan(argv[1]);
     // modeSnr - bitmask, bit <ii> enables sine-fit on column <ii>. A
@@ -3185,7 +3211,7 @@ static void sql3_win_sinefit2_step(
     const int wbb = (int) (dblwin->wnn ? dblwin->waa : dblwin->nbody);
     double *xxyy = NULL;
     for (int ii = 0; ii < ncol; ii += 1) {
-        // dblwin - init xx, yy, rr
+        // dblwin - init xx, yy
         wsf = (WinSinefit *) dblwin_head + ii;
         sqlite3_value_double_or_prev(argv[0], &wsf->xxb);
         sqlite3_value_double_or_prev(argv[1], &wsf->yyb);
@@ -3194,18 +3220,14 @@ static void sql3_win_sinefit2_step(
             xxyy = dblwin_body + ii * WIN_SINEFIT_STEP;
             wsf->xxa = WIN_SINEFIT_WSF_XX(waa);
             wsf->yya = WIN_SINEFIT_WSF_YY(waa);
-            wsf->rra = WIN_SINEFIT_WSF_RR(waa);
         }
         wsf->wbb = wbb;
         wsf->xxr = xxr;
         const double xx = wsf->xxb;
         const double yy = wsf->yyb;
-        // dblwin - push xx, yy, rr, sff
+        // dblwin - push xx, yy
         DOUBLEWIN_AGGREGATE_PUSH(xx);
         DOUBLEWIN_AGGREGATE_PUSH(yy);
-        for (int jj = 2; jj < WIN_SINEFIT_STEP; jj += 1) {
-            DOUBLEWIN_AGGREGATE_PUSH(0);
-        }
         // increment counter
         argv += 2;
     }
@@ -3217,10 +3239,9 @@ static void sql3_win_sinefit2_step(
         wsf->wnn = dblwin->wnn;
         // dblwin - calculate lnr
         winSinefitLnr(wsf);
-        WIN_SINEFIT_WSF_RR(wbb) = wsf->rrb;
         // dblwin - calculate snr
         if (modeSnr & (1 << ii)) {
-            winSinefitSnr(wsf, xxyy, (int) dblwin->nbody, (int) dblwin->ncol);
+            winSinefitSnr(wsf, xxyy, (int) dblwin->nbody, ncol);
         }
         // increment counter
         wsf += 1;
@@ -3232,8 +3253,7 @@ static void sql3_win_sinefit2_step(
         wsf = (WinSinefit *) dblwin_head;
         xxyy = dblwin_body;
         for (int ii = 0; ii < ncol; ii += 1) {
-            winSinefitLnrFull(wsf, xxyy, (int) dblwin->nbody,
-                (int) dblwin->ncol);
+            winSinefitLnrFull(wsf, xxyy, (int) dblwin->nbody, ncol);
             wsf += 1;
             xxyy += WIN_SINEFIT_STEP;
         }
@@ -3282,12 +3302,10 @@ SQLMATH_FUNC static void sql1_sinefit_extract_func(
         "laa",
         "lbb",
         //
-        "mrr",
         "mxx",
         "myy",
         "nnn",
         //
-        "rra",
         "rrb",
         //
         "saa",
@@ -3295,7 +3313,6 @@ SQLMATH_FUNC static void sql1_sinefit_extract_func(
         "spp",
         "sww",
         //
-        "vrr",
         "vxx",
         "vxy",
         "vyy",
@@ -3484,7 +3501,6 @@ SQLMATH_FUNC static void sql1_sinefit_refitlast_func(
         wsf->wnn = 1;
         wsf->xxa = WIN_SINEFIT_WSF_XX(wbb);
         wsf->yya = WIN_SINEFIT_WSF_YY(wbb);
-        wsf->rra = WIN_SINEFIT_WSF_RR(wbb);
         sqlite3_value_double_or_prev(argv[0], &wsf->xxb);
         sqlite3_value_double_or_prev(argv[1], &wsf->yyb);
         WIN_SINEFIT_WSF_XX(wbb) = wsf->xxb;
@@ -3492,7 +3508,6 @@ SQLMATH_FUNC static void sql1_sinefit_refitlast_func(
         // fprintf(stderr, "wb=%d x=%f y=%f\n", (int) wbb, wsf->xxb, wsf->yyb);
         // dblwin - calculate lnr
         winSinefitLnr(wsf);
-        WIN_SINEFIT_WSF_RR(wbb) = wsf->rrb;
         // dblwin - calculate snr
         // sww is exactly 0 when the column was never sine-fit - either its
         // modeSnr bit was clear in win_sinefit2, or the fit hit catch_nan.
