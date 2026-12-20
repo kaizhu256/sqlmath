@@ -357,7 +357,9 @@ function csvFromListofList({
 // sheet "Sheet1". LEAVE AS IS: csv and tsv formula-injection (xlsx cells are
 // type s); xlsx throws on a cell over 32767 chars, writes past Excel's
 // 1048576 rows.
-    let workbook;
+// REVIEWED 2026-12-20 squash, LEAVE AS IS: a round trip drops a NULL row of a
+// 1-column tsv and an all-NULL xlsx row, and trailing NULL cells shorten an
+// xlsx row. The importers skip blank lines and blank rows, by ruling.
     switch (mode) {
     // objects - byte-identical to the browser's old dbtableSaveJson
     case "json":
@@ -377,13 +379,14 @@ function csvFromListofList({
     // always compress [owner 2026-12-20] - 300k rows 50.5 -> 17.1 MB, and
     // faster, 5.0 -> 2.1 s (sheetjs default stores uncompressed)
     case "xlsx":
-        workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
-            colList, ...rowList
-        ], {
-            dense: true
-        }), "Sheet1");
-        return new Uint8Array(XLSX.write(workbook, {
+        // book_new(sheet) names it "Sheet1" [squash review 2026-12-20]
+        return new Uint8Array(XLSX.write(XLSX.utils.book_new(
+            XLSX.utils.aoa_to_sheet([
+                colList, ...rowList
+            ], {
+                dense: true
+            })
+        ), {
             bookType: "xlsx",
             compression: true,
             type: "array"
@@ -532,8 +535,9 @@ function csvToListofList({
                     ? new Date(
                         Math.round(val / 1000) * 1000
                     ).toISOString().slice(0, 19).replace("T", " ").replace((
-                        // time-only is 1899-12-31 in every format; -30 is a
-                        // negative serial, kept a date [review 2026-12-20]
+                        // time-only is 1899-12-31 in every format; -30, a
+                        // negative serial, stays a date in xlsx and ods, and
+                        // xls and xlsb give a number [review 2026-12-20]
                         /^1899-12-31 /
                     ), "").replace((
                         / 00:00:00$/

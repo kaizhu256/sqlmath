@@ -615,7 +615,9 @@ jstestIt((
 // sheet "Sheet1". LEAVE AS IS: csv and tsv formula-injection (xlsx cells are
 // type s); xlsx throws on a cell over 32767 chars, writes past Excel's
 // 1048576 rows.
-    let workbook;
+// REVIEWED 2026-12-20 squash, LEAVE AS IS: a round trip drops a NULL row of a
+// 1-column tsv and an all-NULL xlsx row, and trailing NULL cells shorten an
+// xlsx row. The importers skip blank lines and blank rows, by ruling.
     switch (mode) {
     // objects - byte-identical to the browser's old dbtableSaveJson
     case "json":
@@ -635,22 +637,20 @@ jstestIt((
     // always compress [owner 2026-12-20] - 300k rows 50.5 -&gt; 17.1 MB, and
     // faster, 5.0 -&gt; 2.1 s (sheetjs default stores uncompressed)
     case "xlsx":
-        workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
-            colList, ...rowList
-        ], {
-            dense: true
-        }), "Sheet1");
-        return new Uint8Array(XLSX.write(workbook, {
+        // book_new(sheet) names it "Sheet1" [squash review 2026-12-20]
+        return new Uint8Array(XLSX.write(XLSX.utils.book_new(
+            XLSX.utils.aoa_to_sheet([
+                colList, ...rowList
+            ], {
+                dense: true
+            })
+        ), {
             bookType: "xlsx",
             compression: true,
             type: "array"
         }));
     }
-// r2 2026-12-18: per-cell quoting; the json-text replace chain leaked
-// escapes such as tab as literal "\t".
-// NULL -&gt; empty cell, "" -&gt; quoted, as sqlite3 -csv and postgres COPY
-// [owner 2026-12-18]; join() writes undefi...
+/...
 }
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...

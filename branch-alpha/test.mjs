@@ -238,6 +238,7 @@ jstestDescribe((
     ), function () {
         let colList = ["aa", "bb"];
         let rowList = [[1.5, "x\ty"], [null, "z"]];
+        let xlsx = csvFromListofList({colList, mode: "xlsx", rowList});
         // json and xlsx keep types and NULL; tsv is text, its BOM dropped
         [
             ["json", [colList, ...rowList]],
@@ -255,6 +256,9 @@ jstestDescribe((
         assertJsonEqual(csvToListofList({
             csv: "\ufeffaa\r\n1\r\n"
         }), [["aa"], ["1"]]);
+        // xlsx always compressed (zip method 8 is deflate), sheet "Sheet1"
+        // [owner 2026-12-20]
+        assertJsonEqual([xlsx[8], XLSX.read(xlsx).SheetNames], [8, ["Sheet1"]]);
     });
 });
 
