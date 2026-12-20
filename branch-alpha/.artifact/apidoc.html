@@ -119,6 +119,7 @@ function ciBuildExt<span class="apidocSignatureSpan">()</span>
 <a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.csvFromListofList">6.
 function csvFromListofList<span class="apidocSignatureSpan">({
     colList,
+    mode,
     rowList
 })</span>
 </a>
@@ -128,7 +129,9 @@ function csvFromListofList<span class="apidocSignatureSpan">({
 
 <a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.csvToListofList">7.
 function csvToListofList<span class="apidocSignatureSpan">({
-    csv
+    csv,
+    headerMissing,
+    mode
 })</span>
 </a>
 
@@ -329,28 +332,21 @@ function waitAsync<span class="apidocSignatureSpan">(timeout)</span>
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync">31.
-function xlsxInitAsync<span class="apidocSignatureSpan">()</span>
-</a>
-
-</li>
-<li>
-
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.LGBM_PREDICT_NORMAL">32.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.LGBM_PREDICT_NORMAL">31.
 number LGBM_PREDICT_NORMAL
 </a>
 
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.SQLMATH_EXE">33.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.SQLMATH_EXE">32.
 string SQLMATH_EXE
 </a>
 
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.version">34.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.version">33.
 string version
 </a>
 
@@ -464,21 +460,21 @@ await Promise.all([
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-jstestIt((
-    "test xlsxInitAsync handling-behavior"
-), async function () {
-    let XLSX = await xlsxInitAsync();
-    let aoa = [["aa", "bb"], [1, "xx"], [2.5, "yy"]];
-    let wb = XLSX.utils.book_new();
-    // second call returns the loaded global
-    <span class="apidocCodeKeywordSpan">assertOrThrow</span>(XLSX === await xlsxInitAsync(), XLSX);
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
-    wb = XLSX.read(XLSX.write(wb, {
-        bookType: "xlsx",
-        type: "buffer"
-    }));
-    assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
-        header: 1
+            WINDOW __w AS (ORDER BY id ASC ${sqlFrame})
+    )
+    WINDOW __w AS (ORDER BY id ASC ${sqlFrame})
+);
+                `)
+            });
+            assertJsonEqual(valActual[0].nn, 200, sqlFrame);
+            <span class="apidocCodeKeywordSpan">assertOrThrow</span>(valActual[0].diff &lt; 1e-9, valActual);
+        })),
+        // test win_quantilex-aggregate-normal handling-behavior
+        test_win_quantilex_aggregate({
+            quantile: 0,
+            valExpect: [
+                0.0000, 0.0000, 0.0000, 0.0000,
+                0.0000, 0.0000, 0.0000, 0.0000,
 ...</pre></li>
 
 <li>
@@ -601,6 +597,7 @@ jstestIt((
     <a href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.csvFromListofList" id="apidoc.elem.%22.%2Fsqlmath.mjs%22.csvFromListofList">
     function csvFromListofList<span class="apidocSignatureSpan">({
     colList,
+    mode,
     rowList
 })</span>
     </a>
@@ -608,25 +605,54 @@ jstestIt((
 </li>
 <li>Description and source-code:<pre class="apidocCodePre">function csvFromListofList({
     colList,
+    mode,
     rowList
 }) {
-// This function will convert json &lt;rowList&gt; to csv with given &lt;colList&gt;.
+// This function will convert json &lt;rowList&gt; with given &lt;colList&gt; to text
+// in &lt;mode&gt; csv (default; an unknown mode too), json, tsv - or xlsx bytes.
+// Owner rulings 2026-12-20: sync; no sql mode; tsv starts with a BOM, as
+// Excel reads utf-8 only then, csv stays byte-identical without one; xlsx
+// sheet "Sheet1". LEAVE AS IS: csv and tsv formula-injection (xlsx cells are
+// type s); xlsx throws on a cell over 32767 chars, writes past Excel's
+// 1048576 rows.
+    let workbook;
+    switch (mode) {
+    // objects - byte-identical to the browser's old dbtableSaveJson
+    case "json":
+        return JSON.stringify(rowList.map(function (row) {
+            return Object.fromEntries(colList.map(function (key, ii) {
+                return [key, row[ii]];
+            }));
+        }));
+    // NULL -&gt; empty cell; a tab or line break in a cell becomes " "
+    case "tsv":
+        return "\ufeff" + [colList, ...rowList].map(function (row) {
+            return row.map(function (val) {
+                return String(val ?? "").replace((/[\t\n\r]/g), " ");
+            }).join("\t");
+        }).join("\r\n") + "\r\n";
+    // Uint8Array - fs.writeFile and Blob take it; dense halves time and heap;
+    // always compress [owner 2026-12-20] - 300k rows 50.5 -&gt; 17.1 MB, and
+    // faster, 5.0 -&gt; 2.1 s (sheetjs default stores uncompressed)
+    case "xlsx":
+        workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
+            colList, ...rowList
+        ], {
+            dense: true
+        }), "Sheet1");
+        return new Uint8Array(XLSX.write(workbook, {
+            bookType: "xlsx",
+            compression: true,
+            type: "array"
+        }));
+    }
 // r2 2026-12-18: per-cell quoting; the json-text replace chain leaked
 // escapes such as tab as literal "\t".
 // NULL -&gt; empty cell, "" -&gt; quoted, as sqlite3 -csv and postgres COPY
-// [owner 2026-12-18]; join() writes undefined as "".
-    return [colList, ...rowList].map(function (row) {
-        return row.map(function (val) {
-            return (
-                typeof val === "string"
-                ? "\"" + val.replace((
-                    /\r\n|\r|\n/g
-                ), " ").replaceAll("\"", "\"\"") + "\""
-                : JSON.stringify(val ?? undefined)
-            );
-        }).join(",");
-    }).join("\r\n") + "\r\n";
-}</pre></li>
+// [owner 2026-12-18]; join() writes undefi...
+}
+</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
     SELECT
         ii + 1 AS ii,
@@ -649,15 +675,35 @@ jstestIt((
     <h2>
     <a href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.csvToListofList" id="apidoc.elem.%22.%2Fsqlmath.mjs%22.csvToListofList">
     function csvToListofList<span class="apidocSignatureSpan">({
-    csv
+    csv,
+    headerMissing,
+    mode
 })</span>
     </a>
     </h2>
 </li>
 <li>Description and source-code:<pre class="apidocCodePre">function csvToListofList({
-    csv
+    csv,
+    headerMissing,
+    mode
 }) {
-// This function will convert &lt;csv&gt;-text to json list-of-list.
+// This function will convert &lt;csv&gt; - text, or xlsx bytes - in &lt;mode&gt; csv
+// (default), json, tsv or xlsx to json list-of-list, header row first; a
+// json dict gets a rowid column. Moved from dbTableImportAsync 2026-12-20
+// [owner]. A leading BOM is dropped (csv, tsv).
+// xlsx: &lt;csv&gt; is bytes (Buffer, ArrayBuffer); also reads xls, xlsb, ods.
+// Owner rulings 2026-12-19/20, as pandas does unless noted: first sheet by
+// position, its own range; stored values, formulas their cached value, merged
+// cells top-left only; blanks NULL (csv gives ""); blank rows skipped; dates
+// ISO text, a time-only cell its time; booleans 1, 0.
+// REVIEWED 2026-12-20, LEAVE AS IS: no sheet arg (pandas has sheet_name);
+// cells wider than the header drop, as csv (pandas adds Unnamed); a 1904-system
+// time-only cell keeps 1904-01-01; a formula with no cached value is NULL; no
+// dense mode; the browser parses on the main thread; a first chart sheet gives
+// an empty table. REVIEWED 2026-12-20 squash: a date-formatted number past
+// year 9999 garbles or throws; [h]:mm elapsed over 24 h reads as a 1900 date;
+// serial 60, Excel's 1900-02-29, is sheetjs's per format; 23:59:59.9 rounds
+// to 1900-01-01.
 //
 // https://tools.ietf.org/html/rfc4180#section-2
 // Definition of the CSV Format
@@ -677,47 +723,25 @@ jstestIt((
 //     aaa,bbb,ccc CRLF
 //     zzz,yyy,xxx
 //
-// 3.  There maybe an optional header line appearing as the first line
-//     of the file with the same format as normal record lines.  This
-//     header will contain names corresponding to the fields in the file
-//     and should contain the same number of fields as the records in
-//     the rest of the file (the presence or absence of the header line
-//     should be indicated via the optional "header" parameter of this
-//     MIME type).  For example:
-//     field_name,field_name,field_name CRLF
-//     aaa,bbb,ccc CRLF
-//     zzz,yyy,xxx CRLF
-//
-// 4.  Within the header and each record, there may be one or more
-//     fields, separated by commas.  Each line should contain the same
-//     number of fields throughout the file.  Spaces are considered part
-//     of a field and should not be ignored.  The last field in the
-//     record must not be followed by a comma.  For example:
-//     aaa,bbb,ccc
-//
-// 5.  Each field may or may not be enclosed in double quotes (however
-//     some programs, such as Microsoft Excel, do not use double quotes
-//     at all).  If fields are not enclosed with double quotes, then
-//     double quotes may not appear inside the fields.  For example:
-//     "aaa","bbb","ccc" CRLF...
+// 3.  There maybe an optional header line appearin...
 }
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-    ), async function () {
-let rowList = [
-    ["a\\b", "c,d", "e\"f"],
-    ["\"a", "\"", "a\""],
-    ["t\tb", "\u0001", "x\"\"y"],
-    ["a\u2028b", "\u2029", "c"]
-];
-assertJsonEqual(<span class="apidocCodeKeywordSpan">csvToListofList</span>({
-    csv: csvFromListofList({colList: ["x", "y", "z"], rowList})
-}), [["x", "y", "z"], ...rowList]);
-// NULL is an empty cell, "" stays quoted [owner 2026-12-18]
-assertJsonEqual(csvFromListofList({
-    colList: ["n", "s"],
-    rowList: [[1.5, ""], [null, "a"]]
-}), "\"n\",\"s\"\r\n1.5,\"\"\r\n,\"a\"\r\n");
+[
+    ["json", [colList, ...rowList]],
+    ["tsv", [colList, ["1.5", "x y"], ["", "z"]]],
+    ["xlsx", [colList, ...rowList]]
+].forEach(function ([
+    mode, valExpect
+]) {
+    assertJsonEqual(<span class="apidocCodeKeywordSpan">csvToListofList</span>({
+        csv: csvFromListofList({colList, mode, rowList}),
+        mode
+    }), valExpect, mode);
+});
+// a csv BOM is dropped too
+assertJsonEqual(csvToListofList({
+    csv: "\ufeffaa\r\n1\r\n"
 ...</pre></li>
 
 <li>
@@ -1306,23 +1330,10 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
     tableName,
     textData
 }) {
-// This function will create table from imported csv/json/tsv/xlsx &lt;textData&gt;.
-// xlsx: &lt;textData&gt; is bytes (Buffer, ArrayBuffer); also reads xls, xlsb, ods.
-// Owner rulings 2026-12-19/20, as pandas does unless noted: first sheet by
-// position, its own range; stored values, formulas their cached value, merged
-// cells top-left only; blanks NULL (csv gives ""); blank rows skipped; dates
-// ISO text, a time-only cell its time; booleans 1, 0.
-// REVIEWED 2026-12-20, LEAVE AS IS: no sheet arg (pandas has sheet_name);
-// cells wider than the header drop, as csv (pandas adds Unnamed); a 1904-system
-// time-only cell keeps 1904-01-01; a formula with no cached value is NULL; no
-// dense mode; the browser parses on the main thread; a first chart sheet gives
-// an empty table. REVIEWED 2026-12-20 squash: a date-formatted number past
-// year 9999 garbles or throws; [h]:mm elapsed over 24 h reads as a 1900 date;
-// serial 60, Excel's 1900-02-29, is sheetjs's per format; 23:59:59.9 rounds
-// to 1900-01-01.
+// This function will create table from imported csv/json/tsv/xlsx &lt;textData&gt;,
+// parsed by csvToListofList.
     let colList;
     let rowList;
-    let rowidList;
     let tmp;
     if (filename) {
         textData = await moduleFs.promises.readFile(filename, (
@@ -1331,27 +1342,50 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
             : "utf8"
         ));
     }
-    switch (mode) {
-    case "csv":
-        rowList = csvToListofList({
-            csv: textData
-        });
-        break;
-    case "tsv":
-        rowList = [];
-        // [^\n\r] - . also splits at U+2028, unlike python [r4 2026-12-18]
-        // no trimEnd - it cut the last row's empty cells [r7 2026-12-18]
-        textData.replace((/[^\n\r]+/g), function (line) {
-            rowList.push(line.split("\t"));
-        });
-        break;
-    case "xlsx":
-        textData = new Uint8Array(textData);
-        // zip (xlsx, xlsb, ods) or cfb (xls) magic - else csv or json text
-        // imports silently as a one-cell sheet [review 2026-12-20]
-        assertOr...
-}
-</pre></li>
+    rowList = csvToListofList({
+        csv: textData,
+        headerMissing,
+        mode
+    });
+    colList = rowList.shift();
+    // normalize colList
+    tmp = new Set();
+    // Array.from visits holes - an xlsx blank header cell - as "", named _
+    colList = Array.from(colList, function (colName = "") {
+        let colName2;
+        let duplicate = 0;
+        colName = String(colName).trim();
+        colName = colName.replace((/\W/g), "_");
+        colName = colName.replace((/^[^A-Z_a-z]|^$/gm), "_$&amp;");
+        while (true) {
+            duplicate += 1;
+            colName2 = (
+                duplicate === 1
+                ? colName
+                : colName + "_" + duplicate
+            );
+            if (!tmp.has(colName2.toLowerCase())) {
+                tmp.add(colName2.toLowerCase());
+                return colName2;
+            }
+        }
+    });
+    // create dbtable from rowList
+    await dbExecAsync({
+        bindList: {
+            rowList: JSON.stringify(rowList)
+        },
+        db,
+        // an empty rowList gives the same columns, so no special case
+        sql: (
+            `CREATE TABLE ${tableName} AS SELECT ` +
+            colList.map(function (colName, ii) {
+                return "value-&gt;&gt;" + ii + " AS \"" + colName + "\"";
+            }).join(",") +
+            " FROM JSON_EACH($rowList);"
+        )
+    });
+}</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
     {"_1": "aa", "_2": null, "_3": "cc", "_4": "dd"}
 ]);
@@ -1823,51 +1857,6 @@ jstestDescribe((
 "test_childProcessSpawn2"
 ), function test_childProcessSpawn2() {
 jstestIt((
-...</pre></li>
-
-<li>
-    <h2>
-    <a href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync" id="apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync">
-    function xlsxInitAsync<span class="apidocSignatureSpan">()</span>
-    </a>
-    </h2>
-</li>
-<li>Description and source-code:<pre class="apidocCodePre">async function xlsxInitAsync() {
-<span class="apidocCodeCommentSpan">
-// This function will return sheetjs XLSX. The browser gets it from the
-// &lt;script&gt; asset_sqlmath_external_rollup.js; nodejs evaluates that file from
-// its sheetjs segment, the last one, as codemirror before it needs a dom.
-// A missing marker evaluates "/*undefined", a SyntaxError, never undefined.
-// REVIEWED 2026-12-20: a web worker has neither XLSX nor fs; kept, no caller.
-
-</span>    let data;
-    if (!globalThis.XLSX) {
-        data = await moduleFs.promises.readFile(import.meta.filename.replace(
-            (/\bsqlmath\.mjs$/),
-            "asset_sqlmath_external_rollup.js"
-        ), "utf8");
-        (await import("vm")).runInThisContext("/*" + data.split(
-            "/*\nfile https://cdn.sheetjs.com/"
-        )[1]);
-    }
-    return globalThis.XLSX;
-}</pre></li>
-<li>Example usage:<pre class="apidocCodePre">...
-    assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
-        header: 1
-    }), aoa);
-});
-jstestIt((
-    "test xlsxInitAsync, dbTableImportAsync xlsx handling-behavior"
-), async function () {
-    let XLSX = await <span class="apidocCodeKeywordSpan">xlsxInitAsync</span>();
-    let buf;
-    let db = await dbOpenAsync({});
-    let filename = ".testDbTableImportXlsx.xlsx";
-    let wb = XLSX.utils.book_new();
-    // B1 blank header -&gt; _; rows: date, datetime, blank row, time-only
-    // 12:00, midnight, 13:04:59.9999 (sheetjs rounds), 13:05:07 (it
-    // reads back 13:05:06.999, so ours rounds)
 ...</pre></li>
 
 <li>

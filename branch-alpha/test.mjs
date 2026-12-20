@@ -58,9 +58,9 @@ import {
     sqlmathWebworkerInit,
     uvthreadpoolsizeGet,
     version,
-    waitAsync,
-    xlsxInitAsync
+    waitAsync
 } from "./sqlmath.mjs";
+import {XLSX} from "./asset_sqlmath_external_rollup.mjs";
 let {
     jstestDescribe,
     jstestIt
@@ -232,6 +232,29 @@ jstestDescribe((
         await assertErrorThrownAsync(function () {
             return csvToListofList({csv: "a,\"b"});
         }, "unterminated quote");
+    });
+    jstestIt((
+        "test csvXxx mode json, tsv, xlsx round-trip"
+    ), function () {
+        let colList = ["aa", "bb"];
+        let rowList = [[1.5, "x\ty"], [null, "z"]];
+        // json and xlsx keep types and NULL; tsv is text, its BOM dropped
+        [
+            ["json", [colList, ...rowList]],
+            ["tsv", [colList, ["1.5", "x y"], ["", "z"]]],
+            ["xlsx", [colList, ...rowList]]
+        ].forEach(function ([
+            mode, valExpect
+        ]) {
+            assertJsonEqual(csvToListofList({
+                csv: csvFromListofList({colList, mode, rowList}),
+                mode
+            }), valExpect, mode);
+        });
+        // a csv BOM is dropped too
+        assertJsonEqual(csvToListofList({
+            csv: "\ufeffaa\r\n1\r\n"
+        }), [["aa"], ["1"]]);
     });
 });
 
@@ -3594,16 +3617,17 @@ jstestDescribe((
 });
 
 jstestDescribe((
-    "test_xlsxInitAsync"
-), function test_xlsxInitAsync() {
+    "test_xlsx"
+), function test_xlsx() {
     jstestIt((
-        "test xlsxInitAsync handling-behavior"
-    ), async function () {
-        let XLSX = await xlsxInitAsync();
+        "test xlsx import handling-behavior"
+    ), function () {
         let aoa = [["aa", "bb"], [1, "xx"], [2.5, "yy"]];
         let wb = XLSX.utils.book_new();
-        // second call returns the loaded global
-        assertOrThrow(XLSX === await xlsxInitAsync(), XLSX);
+        // a named export, never a collision-prone global
+        assertJsonEqual([XLSX.version, typeof globalThis.XLSX], [
+            "0.20.3", "undefined"
+        ]);
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
         wb = XLSX.read(XLSX.write(wb, {
             bookType: "xlsx",
@@ -3614,9 +3638,8 @@ jstestDescribe((
         }), aoa);
     });
     jstestIt((
-        "test xlsxInitAsync, dbTableImportAsync xlsx handling-behavior"
+        "test xlsx, dbTableImportAsync xlsx handling-behavior"
     ), async function () {
-        let XLSX = await xlsxInitAsync();
         let buf;
         let db = await dbOpenAsync({});
         let filename = ".testDbTableImportXlsx.xlsx";
