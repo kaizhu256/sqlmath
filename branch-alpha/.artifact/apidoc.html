@@ -329,21 +329,28 @@ function waitAsync<span class="apidocSignatureSpan">(timeout)</span>
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.LGBM_PREDICT_NORMAL">31.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync">31.
+function xlsxInitAsync<span class="apidocSignatureSpan">()</span>
+</a>
+
+</li>
+<li>
+
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.LGBM_PREDICT_NORMAL">32.
 number LGBM_PREDICT_NORMAL
 </a>
 
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.SQLMATH_EXE">32.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.SQLMATH_EXE">33.
 string SQLMATH_EXE
 </a>
 
 </li>
 <li>
 
-<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.version">33.
+<a class="apidocElementLiA" href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.version">34.
 string version
 </a>
 
@@ -427,14 +434,21 @@ string version
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-            db,
-            modeTest: true
-        });
+        // second call returns the loaded global
+        assertOrThrow(XLSX === await xlsxInitAsync(), XLSX);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
+        wb = XLSX.read(XLSX.write(wb, {
+            bookType: "xlsx",
+            type: "buffer"
+        }));
+        <span class="apidocCodeKeywordSpan">assertJsonEqual</span>(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
+            header: 1
+        }), aoa);
     });
 });
 
 // coverage - debugInline, kept for debugging [owner 2026-12-18]
-<span class="apidocCodeKeywordSpan">assertJsonEqual</span>(debugInline(1), 1);
+assertJsonEqual(debugInline(1), 1);
 ...</pre></li>
 
 <li>
@@ -457,21 +471,21 @@ string version
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-            WINDOW __w AS (ORDER BY id ASC ${sqlFrame})
-    )
-    WINDOW __w AS (ORDER BY id ASC ${sqlFrame})
-);
-                `)
-            });
-            assertJsonEqual(valActual[0].nn, 200, sqlFrame);
-            <span class="apidocCodeKeywordSpan">assertOrThrow</span>(valActual[0].diff &lt; 1e-9, valActual);
-        })),
-        // test win_quantilex-aggregate-normal handling-behavior
-        test_win_quantilex_aggregate({
-            quantile: 0,
-            valExpect: [
-                0.0000, 0.0000, 0.0000, 0.0000,
-                0.0000, 0.0000, 0.0000, 0.0000,
+jstestIt((
+    "test xlsxInitAsync handling-behavior"
+), async function () {
+    let XLSX = await xlsxInitAsync();
+    let aoa = [["aa", "bb"], [1, "xx"], [2.5, "yy"]];
+    let wb = XLSX.utils.book_new();
+    // second call returns the loaded global
+    <span class="apidocCodeKeywordSpan">assertOrThrow</span>(XLSX === await xlsxInitAsync(), XLSX);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
+    wb = XLSX.read(XLSX.write(wb, {
+        bookType: "xlsx",
+        type: "buffer"
+    }));
+    assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
+        header: 1
 ...</pre></li>
 
 <li>
@@ -1403,9 +1417,9 @@ await Promise.all([
     return argList[0];
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-            db,
-            modeTest: true
-        });
+        assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
+            header: 1
+        }), aoa);
     });
 });
 
@@ -1772,7 +1786,7 @@ jstestDescribe((
     });
 });
 
-// coverage - debugInline, kept for debugging [owner 2026-12-18]
+jstestDescribe((
 ...</pre></li>
 
 <li>
@@ -1839,6 +1853,49 @@ jstestDescribe((
 "test_childProcessSpawn2"
 ), function test_childProcessSpawn2() {
 jstestIt((
+...</pre></li>
+
+<li>
+    <h2>
+    <a href="#apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync" id="apidoc.elem.%22.%2Fsqlmath.mjs%22.xlsxInitAsync">
+    function xlsxInitAsync<span class="apidocSignatureSpan">()</span>
+    </a>
+    </h2>
+</li>
+<li>Description and source-code:<pre class="apidocCodePre">async function xlsxInitAsync() {
+<span class="apidocCodeCommentSpan">
+// This function will return sheetjs XLSX. The browser gets it from the
+// &lt;script&gt; asset_sqlmath_external_rollup.js; nodejs evaluates that file from
+// its sheetjs segment, the last one, as codemirror before it needs a dom.
+
+</span>    let data;
+    if (!globalThis.XLSX) {
+        data = await moduleFs.promises.readFile(import.meta.filename.replace(
+            (/\bsqlmath\.mjs$/),
+            "asset_sqlmath_external_rollup.js"
+        ), "utf8");
+        (await import("vm")).runInThisContext(data.slice(
+            data.indexOf("/*\nfile https://cdn.sheetjs.com/")
+        ));
+    }
+    return globalThis.XLSX;
+}</pre></li>
+<li>Example usage:<pre class="apidocCodePre">...
+
+jstestDescribe((
+"test_xlsxInitAsync"
+), function test_xlsxInitAsync() {
+jstestIt((
+    "test xlsxInitAsync handling-behavior"
+), async function () {
+    let XLSX = await <span class="apidocCodeKeywordSpan">xlsxInitAsync</span>();
+    let aoa = [["aa", "bb"], [1, "xx"], [2.5, "yy"]];
+    let wb = XLSX.utils.book_new();
+    // second call returns the loaded global
+    assertOrThrow(XLSX === await xlsxInitAsync(), XLSX);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
+    wb = XLSX.read(XLSX.write(wb, {
+        bookType: "xlsx",
 ...</pre></li>
 
 <li>

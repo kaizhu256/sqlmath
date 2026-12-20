@@ -20,21 +20,52 @@ shRollupFetch
             "url": "https://github.com/codemirror/codemirror5/blob/5.65.10/mode/sql/sql.js"
         },
         {
+            "footer": "\n}());",
+            "header": "(function () {\n\"use strict\";\n",
             "replaceList": [
                 {
                     "aa": "InflRaw.bytesRead",
                     "bb": "InflRaw.bytesWritten",
                     "flags": "g"
+                },
+                {
+                    "aa": "^export const version = XLSX\\.version;\\n",
+                    "bb": "",
+                    "flags": "m"
+                },
+                {
+                    "aa": "^export \\{[^}]*\\};\\n",
+                    "bb": "",
+                    "flags": "m"
+                },
+                {
+                    "aa": "^export default \\{",
+                    "bb": "globalThis.XLSX = {\n\tversion: XLSX.version,",
+                    "flags": "m"
                 }
             ],
             "url": "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs"
         }
     ],
-    "replaceList": []
+    "replaceList": [
+        {
+            "aa": "^\\/\\*jslint-enable\\*\\/$",
+            "bb": "/\\\\*coverage-enable*\\\\/\n/\\\\*jslint-enable*\\\\/",
+            "flags": "m",
+            "substr": ""
+        },
+        {
+            "aa": "^\\n",
+            "bb": "\n/\\\\*coverage-disable*\\\\/\n",
+            "flags": "",
+            "substr": ""
+        }
+    ]
 }
 */
 
 
+/*coverage-disable*/
 /*
 repo https://github.com/codemirror/codemirror5/tree/5.65.10
 committed 2022-11-20T15:35:33Z
@@ -10732,6 +10763,8 @@ committed 1970-01-01T00:00:00Z
 /*
 file https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs
 */
+(function () {
+"use strict";
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 /* vim: set ts=2: */
 /*exported XLSX */
@@ -38916,27 +38949,8 @@ var __stream = {
 	to_xlml: write_xlml_stream,
 	set_readable: set_readable
 };
-export const version = XLSX.version;
-export {
-	parse_xlscfb,
-	parse_zip,
-	readSync as read,
-	readFileSync as readFile,
-	readFileSync,
-	writeSync as write,
-	writeFileSync as writeFile,
-	writeFileSync,
-	writeFileAsync,
-	writeSyncXLSX as writeXLSX,
-	writeFileSyncXLSX as writeFileXLSX,
-	utils,
-	set_fs,
-	set_cptable,
-	__stream as stream,
-	SSF,
-	CFB
-};
-export default {
+globalThis.XLSX = {
+	version: XLSX.version,
 	parse_xlscfb,
 	parse_zip,
 	read: readSync,
@@ -38955,9 +38969,11 @@ export default {
 	SSF,
 	CFB
 }
+}());
 
 
 /*
 file none
 */
+/*coverage-enable*/
 /*jslint-enable*/
