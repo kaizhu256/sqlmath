@@ -986,13 +986,30 @@ async function dbTableImportAsync({
     tableName,
     textData
 }) {
-// This function will create table from imported csv/json <textData>.
+// This function will create table from imported csv/json/tsv/xlsx <textData>.
+// xlsx: <textData> is bytes (Buffer, ArrayBuffer); also reads xls, xlsb, ods.
+// Owner rulings 2026-12-19/20, as pandas does unless noted: first sheet by
+// position, its own range; stored values, formulas their cached value, merged
+// cells top-left only; blanks NULL (csv gives ""); blank rows skipped; dates
+// ISO text, a time-only cell its time; booleans 1, 0.
+// REVIEWED 2026-12-20, LEAVE AS IS: no sheet arg (pandas has sheet_name);
+// cells wider than the header drop, as csv (pandas adds Unnamed); a 1904-system
+// time-only cell keeps 1904-01-01; a formula with no cached value is NULL; no
+// dense mode; the browser parses on the main thread; a first chart sheet gives
+// an empty table. REVIEWED 2026-12-20 squash: a date-formatted number past
+// year 9999 garbles or throws; [h]:mm elapsed over 24 h reads as a 1900 date;
+// serial 60, Excel's 1900-02-29, is sheetjs's per format; 23:59:59.9 rounds
+// to 1900-01-01.
     let colList;
     let rowList;
     let rowidList;
     let tmp;
     if (filename) {
-        textData = await moduleFs.promises.readFile(filename, "utf8");
+        textData = await moduleFs.promises.readFile(filename, (
+            mode === "xlsx"
+            ? undefined
+            : "utf8"
+        ));
     }
     switch (mode) {
     case "csv":
@@ -1006,6 +1023,48 @@ async function dbTableImportAsync({
         // no trimEnd - it cut the last row's empty cells [r7 2026-12-18]
         textData.replace((/[^\n\r]+/g), function (line) {
             rowList.push(line.split("\t"));
+        });
+        break;
+    case "xlsx":
+        textData = new Uint8Array(textData);
+        // zip (xlsx, xlsb, ods) or cfb (xls) magic - else csv or json text
+        // imports silently as a one-cell sheet [review 2026-12-20]
+        assertOrThrow((
+            /^(?:80,75,3,4|208,207,17,224)$/
+        ).test(textData.slice(0, 4).join()), (
+            "dbTableImportAsync - xlsx - not a spreadsheet"
+        ));
+        tmp = await xlsxInitAsync();
+        textData = tmp.read(textData, {
+            UTC: true,
+            cellDates: true
+        });
+        rowList = tmp.utils.sheet_to_json(
+            textData.Sheets[textData.SheetNames[0]],
+            {
+                UTC: true,
+                blankrows: false,
+                header: 1
+            }
+        ).map(function (row) {
+            // row.map keeps holes, so a blank cell stays NULL
+            return row.map(function (val) {
+                return (
+                    // a #NULL! cell is null [review 2026-12-20]
+                    Object.prototype.toString.call(val) === "[object Date]"
+                    // round - 13:05:07 reads back 13:05:06.999 [2026-12-20]
+                    ? new Date(
+                        Math.round(val / 1000) * 1000
+                    ).toISOString().slice(0, 19).replace("T", " ").replace((
+                        // time-only is 1899-12-31 in every format; -30 is a
+                        // negative serial, kept a date [review 2026-12-20]
+                        /^1899-12-31 /
+                    ), "").replace((
+                        / 00:00:00$/
+                    ), "")
+                    : val
+                );
+            });
         });
         break;
     // case "json":
@@ -1066,7 +1125,8 @@ async function dbTableImportAsync({
     }
     // normalize colList
     tmp = new Set();
-    colList = colList.map(function (colName) {
+    // Array.from visits holes - an xlsx blank header cell - as "", named _
+    colList = Array.from(colList, function (colName = "") {
         let colName2;
         let duplicate = 0;
         colName = String(colName).trim();
@@ -1602,6 +1662,8 @@ async function xlsxInitAsync() {
 // This function will return sheetjs XLSX. The browser gets it from the
 // <script> asset_sqlmath_external_rollup.js; nodejs evaluates that file from
 // its sheetjs segment, the last one, as codemirror before it needs a dom.
+// A missing marker evaluates "/*undefined", a SyntaxError, never undefined.
+// REVIEWED 2026-12-20: a web worker has neither XLSX nor fs; kept, no caller.
 
     let data;
     if (!globalThis.XLSX) {
@@ -1609,9 +1671,9 @@ async function xlsxInitAsync() {
             (/\bsqlmath\.mjs$/),
             "asset_sqlmath_external_rollup.js"
         ), "utf8");
-        (await import("vm")).runInThisContext(data.slice(
-            data.indexOf("/*\nfile https://cdn.sheetjs.com/")
-        ));
+        (await import("vm")).runInThisContext("/*" + data.split(
+            "/*\nfile https://cdn.sheetjs.com/"
+        )[1]);
     }
     return globalThis.XLSX;
 }

@@ -390,21 +390,21 @@ string version
     );
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-    await Promise.all([
-        "'hello'",
-        "123",
-        "1.5",
-        "NULL",
-        "zeroblob(0)"
-    ].map(function (arg) {
-        return <span class="apidocCodeKeywordSpan">assertErrorThrownAsync</span>(function () {
-            return dbExecAsync({
-                db,
-                sql: `SELECT sinefit_extract(${arg}, 0, 'nnn', 0)`
-            });
-        }, "sinefit_extract");
-    }));
-}()),
+}), [
+    {"_1": "aa", "_2": null, "_3": "cc", "_4": "dd"}
+]);
+// csv text, json text, empty bytes - each not a spreadsheet
+await Promise.all([
+    "aa,bb\n1,2", "[1]", ""
+].map(async function (textData) {
+    await <span class="apidocCodeKeywordSpan">assertErrorThrownAsync</span>(function () {
+        return dbTableImportAsync({
+            db,
+            mode: "xlsx",
+            tableName: "__xlsx3",
+            textData: new TextEncoder().encode(textData).buffer
+        });
+    }, "not a spreadsheet");
 ...</pre></li>
 
 <li>
@@ -434,21 +434,14 @@ string version
     }
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-        // second call returns the loaded global
-        assertOrThrow(XLSX === await xlsxInitAsync(), XLSX);
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
-        wb = XLSX.read(XLSX.write(wb, {
-            bookType: "xlsx",
-            type: "buffer"
+                });
+            }, "not a spreadsheet");
         }));
-        <span class="apidocCodeKeywordSpan">assertJsonEqual</span>(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
-            header: 1
-        }), aoa);
     });
 });
 
 // coverage - debugInline, kept for debugging [owner 2026-12-18]
-assertJsonEqual(debugInline(1), 1);
+<span class="apidocCodeKeywordSpan">assertJsonEqual</span>(debugInline(1), 1);
 ...</pre></li>
 
 <li>
@@ -823,21 +816,21 @@ FROM (
     return result;
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-                    elem = elem.split(" ");
-                    return {
-                        date: elem[0],
-                        ii,
-                        priceClose: Number(elem[1])
-                    };
-                });
-                valActual = await <span class="apidocCodeKeywordSpan">dbExecAndReturnLastTable</span>({
-                    bindList: {
-                        testDataSpx
-                    },
-                    db,
-                    sql: (`
-DROP TABLE IF EXISTS __sinefit_csv;
-CREATE TEMP TABLE __sinefit_csv AS
+        tableName: "__xlsx2",
+        textData: buf.buffer.slice(
+            buf.byteOffset,
+            buf.byteOffset + buf.length
+        )
+    })
+]);
+assertJsonEqual(await <span class="apidocCodeKeywordSpan">dbExecAndReturnLastTable</span>({
+    db,
+    sql: "SELECT * FROM __xlsx1;"
+}), [
+    {"_": 1.5, aa: "2026-12-20", cc: 1, dd: 3},
+    {"_": null, aa: "2026-12-20 13:05:07", cc: "xx", dd: null},
+    {"_": null, aa: "12:00:00", cc: null, dd: null},
+    {"_": null, aa: "00:00:00", cc: null, dd: null},
 ...</pre></li>
 
 <li>
@@ -1313,13 +1306,30 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
     tableName,
     textData
 }) {
-// This function will create table from imported csv/json &lt;textData&gt;.
+// This function will create table from imported csv/json/tsv/xlsx &lt;textData&gt;.
+// xlsx: &lt;textData&gt; is bytes (Buffer, ArrayBuffer); also reads xls, xlsb, ods.
+// Owner rulings 2026-12-19/20, as pandas does unless noted: first sheet by
+// position, its own range; stored values, formulas their cached value, merged
+// cells top-left only; blanks NULL (csv gives ""); blank rows skipped; dates
+// ISO text, a time-only cell its time; booleans 1, 0.
+// REVIEWED 2026-12-20, LEAVE AS IS: no sheet arg (pandas has sheet_name);
+// cells wider than the header drop, as csv (pandas adds Unnamed); a 1904-system
+// time-only cell keeps 1904-01-01; a formula with no cached value is NULL; no
+// dense mode; the browser parses on the main thread; a first chart sheet gives
+// an empty table. REVIEWED 2026-12-20 squash: a date-formatted number past
+// year 9999 garbles or throws; [h]:mm elapsed over 24 h reads as a 1900 date;
+// serial 60, Excel's 1900-02-29, is sheetjs's per format; 23:59:59.9 rounds
+// to 1900-01-01.
     let colList;
     let rowList;
     let rowidList;
     let tmp;
     if (filename) {
-        textData = await moduleFs.promises.readFile(filename, "utf8");
+        textData = await moduleFs.promises.readFile(filename, (
+            mode === "xlsx"
+            ? undefined
+            : "utf8"
+        ));
     }
     switch (mode) {
     case "csv":
@@ -1335,68 +1345,28 @@ The JavaScript (Node.js) binding is more mature than Python. Key differences:
             rowList.push(line.split("\t"));
         });
         break;
-    // case "json":
-    default:
-        rowList = JSON.parse(textData);
-    }
-    if (!(typeof rowList === "object" &amp;&amp; rowList)) {
-        rowList = [];
-    }
-    // normalize rowList to list
-    if (!Array.isArray(rowList)) {
-        rowidList = [];
-        rowList = Object.entries(rowList).map(function ([
-            key, val
-        ]) {
-            rowidList.push(key);
-            return val;
-        });
-    }
-    // headerMissing
-    if (headerMissing &amp;&amp; rowList.length &gt; 0 &amp;&amp; Array.isArray(rowList[0])) {
-        rowList.unshift(Array.from(rowList[0]).map(function (ignore, ii) {
-            return String(ii + 1);
-        }));
-    }
-    // normalize rowList[ii] to list
-    if (rowList.length === 0) {
-        rowList.push([
-            "undefined"
-        ]);
-    }
-    if (!Array.isArray(rowList[0])) {
-        colList = Array.from(
-            new Set(
-                rowList.map(function (obj) {
-                    return Object.keys(obj);
-                }).flat()
-            )
-        );
-        rowList = rowList.map(function (obj) {
-            return colList.map(function (key) {
-                return obj[key];
-            });
-        });
-        rowList.unshift(colList);
-    }
-    // init col...
+    case "xlsx":
+        textData = new Uint8Array(textData);
+        // zip (xlsx, xlsb, ods) or cfb (xls) magic - else csv or json text
+        // imports silently as a one-cell sheet [review 2026-12-20]
+        assertOr...
 }
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-`);
-db = await dbOpenAsync({});
+    {"_1": "aa", "_2": null, "_3": "cc", "_4": "dd"}
+]);
+// csv text, json text, empty bytes - each not a spreadsheet
 await Promise.all([
-    [filePreb, "__lgbm_file_preb"],
-    [fileTest, "__lgbm_file_test"],
-    [fileTrain, "__lgbm_file_train"]
-].map(async function ([filename, tableName]) {
-    await <span class="apidocCodeKeywordSpan">dbTableImportAsync</span>({
-        db,
-        filename,
-        headerMissing: true,
-        mode: "tsv",
-        tableName
-    });
+    "aa,bb\n1,2", "[1]", ""
+].map(async function (textData) {
+    await assertErrorThrownAsync(function () {
+        return <span class="apidocCodeKeywordSpan">dbTableImportAsync</span>({
+            db,
+            mode: "xlsx",
+            tableName: "__xlsx3",
+            textData: new TextEncoder().encode(textData).buffer
+        });
+    }, "not a spreadsheet");
 }));
 ...</pre></li>
 
@@ -1417,9 +1387,9 @@ await Promise.all([
     return argList[0];
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-        assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
-            header: 1
-        }), aoa);
+                });
+            }, "not a spreadsheet");
+        }));
     });
 });
 
@@ -1867,6 +1837,8 @@ jstestIt((
 // This function will return sheetjs XLSX. The browser gets it from the
 // &lt;script&gt; asset_sqlmath_external_rollup.js; nodejs evaluates that file from
 // its sheetjs segment, the last one, as codemirror before it needs a dom.
+// A missing marker evaluates "/*undefined", a SyntaxError, never undefined.
+// REVIEWED 2026-12-20: a web worker has neither XLSX nor fs; kept, no caller.
 
 </span>    let data;
     if (!globalThis.XLSX) {
@@ -1874,28 +1846,28 @@ jstestIt((
             (/\bsqlmath\.mjs$/),
             "asset_sqlmath_external_rollup.js"
         ), "utf8");
-        (await import("vm")).runInThisContext(data.slice(
-            data.indexOf("/*\nfile https://cdn.sheetjs.com/")
-        ));
+        (await import("vm")).runInThisContext("/*" + data.split(
+            "/*\nfile https://cdn.sheetjs.com/"
+        )[1]);
     }
     return globalThis.XLSX;
 }</pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
-
-jstestDescribe((
-"test_xlsxInitAsync"
-), function test_xlsxInitAsync() {
+    assertJsonEqual(XLSX.utils.sheet_to_json(wb.Sheets.s1, {
+        header: 1
+    }), aoa);
+});
 jstestIt((
-    "test xlsxInitAsync handling-behavior"
+    "test xlsxInitAsync, dbTableImportAsync xlsx handling-behavior"
 ), async function () {
     let XLSX = await <span class="apidocCodeKeywordSpan">xlsxInitAsync</span>();
-    let aoa = [["aa", "bb"], [1, "xx"], [2.5, "yy"]];
+    let buf;
+    let db = await dbOpenAsync({});
+    let filename = ".testDbTableImportXlsx.xlsx";
     let wb = XLSX.utils.book_new();
-    // second call returns the loaded global
-    assertOrThrow(XLSX === await xlsxInitAsync(), XLSX);
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "s1");
-    wb = XLSX.read(XLSX.write(wb, {
-        bookType: "xlsx",
+    // B1 blank header -&gt; _; rows: date, datetime, blank row, time-only
+    // 12:00, midnight, 13:04:59.9999 (sheetjs rounds), 13:05:07 (it
+    // reads back 13:05:06.999, so ours rounds)
 ...</pre></li>
 
 <li>
