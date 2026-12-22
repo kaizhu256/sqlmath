@@ -1887,7 +1887,7 @@ SELECT
 // second bit per row - was the flip called correctly - so it reads the
 // 4-state code SIGN(outcome) * (1 + hit) documented at struct
 // WinCoinflip, sqlmath_base.c:
-//     +2 head-hit  +1 head-miss  0 excluded  -1 tail-miss  -2 tail-hit
+// +2 head-hit  +1 head-miss  0 tie: nflip, streak 0  -1 tail-miss  -2 tail-hit
 // Sign is the OUTCOME class, so nhead and ntail are the two denominators
 // balanced-accuracy divides by, and biashead reads the CLASS BALANCE
 // under this code, not the hit-rate.

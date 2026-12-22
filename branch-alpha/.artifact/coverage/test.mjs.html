@@ -2052,7 +2052,7 @@ body {
 <pre><span class="lineno"><a href="#line_1887" id="line_1887"> 1887.</a></span><span class="count    ">      1</span><span>// second bit per row - was the flip called correctly - so it reads the</span></pre>
 <pre><span class="lineno"><a href="#line_1888" id="line_1888"> 1888.</a></span><span class="count    ">      1</span><span>// 4-state code SIGN(outcome) * (1 + hit) documented at struct</span></pre>
 <pre><span class="lineno"><a href="#line_1889" id="line_1889"> 1889.</a></span><span class="count    ">      1</span><span>// WinCoinflip, sqlmath_base.c:</span></pre>
-<pre><span class="lineno"><a href="#line_1890" id="line_1890"> 1890.</a></span><span class="count    ">      1</span><span>//     +2 head-hit  +1 head-miss  0 excluded  -1 tail-miss  -2 tail-hit</span></pre>
+<pre><span class="lineno"><a href="#line_1890" id="line_1890"> 1890.</a></span><span class="count    ">      1</span><span>// +2 head-hit  +1 head-miss  0 tie: nflip, streak 0  -1 tail-miss  -2 tail-hit</span></pre>
 <pre><span class="lineno"><a href="#line_1891" id="line_1891"> 1891.</a></span><span class="count    ">      1</span><span>// Sign is the OUTCOME class, so nhead and ntail are the two denominators</span></pre>
 <pre><span class="lineno"><a href="#line_1892" id="line_1892"> 1892.</a></span><span class="count    ">      1</span><span>// balanced-accuracy divides by, and biashead reads the CLASS BALANCE</span></pre>
 <pre><span class="lineno"><a href="#line_1893" id="line_1893"> 1893.</a></span><span class="count    ">      1</span><span>// under this code, not the hit-rate.</span></pre>

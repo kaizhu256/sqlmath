@@ -492,10 +492,6 @@ await Promise.all([
 <span class="apidocCodeCommentSpan">
 // This function will run child_process.spawn as a promise, with stdout and
 // stderr inherited, and throw on a nonzero exitCode.
-// r2 2026-12-18: the assert moved here; configure's caller dropped it.
-// REVIEWED 2026-12-18 r1: modeCapture, its pipes and the reject-on-exitCode
-// arm cut; no caller read stdout or stderr, and ciBuildExt's assert on the
-// build exitCode was unreachable while a nonzero exit rejected first.
 
 </span>    let exitCode;
     if (modeDebug) {
@@ -695,7 +691,7 @@ jstestIt((
 // Owner rulings 2026-12-19/20, as pandas does unless noted: first sheet by
 // position, its own range; stored values, formulas their cached value, merged
 // cells top-left only; blanks NULL (csv gives ""); blank rows skipped; dates
-// ISO text, a time-only cell its time; booleans 1, 0.
+// ISO text, a time-only cell its time; booleans 1, 0 once imported, true here.
 // REVIEWED 2026-12-20, LEAVE AS IS: no sheet arg (pandas has sheet_name);
 // cells wider than the header drop, as csv (pandas adds Unnamed); a 1904-system
 // time-only cell keeps 1904-01-01; a formula with no cached value is NULL; no
@@ -705,25 +701,28 @@ jstestIt((
 // serial 60, Excel's 1900-02-29, is sheetjs's per format; 23:59:59.9 rounds
 // to 1900-01-01.
 //
-// https://tools.ietf.org/html/rfc4180#section-2
-// Definition of the CSV Format
-// While there are various specifications and implementations for the
-// CSV format (for ex. [4], [5], [6] and [7]), there is no formal
-// specification in existence, which allows for a wide variety of
-// interpretations of CSV files.  This section documents the format that
-// seems to be followed by most implementations:
-//
-// 1.  Each record is located on a separate line, delimited by a line
-//     break (CRLF).  For example:
-//     aaa,bbb,ccc CRLF
-//     zzz,yyy,xxx CRLF
-//
-// 2.  The last record in the file may or may not have an ending line
-//     break.  For example:
-//     aaa,bbb,ccc CRLF
-//     zzz,yyy,xxx
-//
-// 3.  There maybe an optional header line appearin...
+// https://tools.ietf.org/html/rfc4180#section-2 rules:
+// 1. one record per line, CRLF-delimited; 2. the last line break is optional
+// 4. fields split on commas; spaces are part of a field
+// 5. a field may be double-quoted; 6. and must be, to hold CRLF, quote, comma
+// 7. a quote inside a quoted field is escaped by doubling it
+    let colList;
+    let match;
+    let quote;
+    let rgx;
+    let row;
+    let rowList;
+    let rowidList;
+    let val;
+    switch (mode) {
+    case "json":
+        rowList = JSON.parse(csv);
+        break;
+    case "tsv":
+        rowList = [];
+        // [^\n\r] - . also splits at U+2028, unlike python [r4 2026-12-18]
+        // no trimEnd - it cut the last row's empty cells [r7 2026-12-18]
+     ...
 }
 </pre></li>
 <li>Example usage:<pre class="apidocCodePre">...
@@ -1739,9 +1738,7 @@ async function sqlmathInit() {
 <span class="apidocCodeCommentSpan">
 // This function will init sqlmath web-worker.
 
-</span>// Feature-detect browser.
-
-    let Worker = globalThis.Worker;
+</span>    let Worker = globalThis.Worker;
     IS_BROWSER = true;
     if (modeTest) {
         Worker = function () {
