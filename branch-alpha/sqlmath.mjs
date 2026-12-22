@@ -359,7 +359,7 @@ function csvFromListofList({
 // 1048576 rows.
 // REVIEWED 2026-12-20 squash, LEAVE AS IS: a round trip drops a NULL row of a
 // 1-column tsv and an all-NULL xlsx row, and trailing NULL cells shorten an
-// xlsx row. The importers skip blank lines and blank rows, by ruling.
+// xlsx row. The tsv, xlsx importers skip blank lines, rows, by ruling.
     switch (mode) {
     // objects - byte-identical to the browser's old dbtableSaveJson
     case "json":
@@ -1015,7 +1015,7 @@ async function dbFileLoadAsync({
     modeSave = 0
 }) {
 
-// This function will load <filename> to <db>.
+// This function will load <filename> to <db>, or save <db> if <modeSave>.
 
     let filename2;
     async function _dbFileLoad() {
@@ -1084,7 +1084,7 @@ async function dbFileSaveAsync({
 
 async function dbNoopAsync(...argList) {
 
-// This function will do nothing except return <argList>.
+// This function will do nothing except return [<baton>, ...<argList>].
 
     return await dbCallAsync(
         jsbatonCreate("_dbNoop"),
@@ -1109,7 +1109,7 @@ async function dbOpenAsync({
         [
             // 0. const char *filename,   Database filename (UTF-8)
             filename,
-            // 1. sqlite3 **ppDb,         OUT: SQLite db handle
+            // 1. unused - c returns the db handle in argv[0]
             undefined,
             // 2. int flags,              Flags
             SQLITE_OPEN_CREATE | SQLITE_OPEN_READWRITE | SQLITE_OPEN_URI,

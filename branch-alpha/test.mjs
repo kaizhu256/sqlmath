@@ -2194,7 +2194,7 @@ SELECT DOUBLEARRAY_JSONTO(WIN_QUANTILE2(1, 2, 3)) AS val FROM __tmp1;
             // because the quantile is computed in xStep and xValue only
             // reads it back [measured 2026-11-10, row 12 of 1..12 at
             // 1 PRECEDING AND 1 FOLLOWING: 11 vs 11.5]. betadog never uses
-            // one - every frame ends "0 FOLLOWING".
+            // one.
             Promise.all([
                 "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",
                 "ROWS UNBOUNDED PRECEDING"
@@ -3189,7 +3189,7 @@ SELECT
                     }
                 );
             }()),
-            // test win_sinefit2-aggregate-window handling-behavior
+            // test win_sinefit2-aggregate-no-window handling-behavior
             (async function () {
                 let valActual;
                 let valExpect;

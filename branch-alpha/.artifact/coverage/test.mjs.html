@@ -2359,7 +2359,7 @@ body {
 <pre><span class="lineno"><a href="#line_2194" id="line_2194"> 2194.</a></span><span class="count    ">      1</span><span>            // because the quantile is computed in xStep and xValue only</span></pre>
 <pre><span class="lineno"><a href="#line_2195" id="line_2195"> 2195.</a></span><span class="count    ">      1</span><span>            // reads it back [measured 2026-11-10, row 12 of 1..12 at</span></pre>
 <pre><span class="lineno"><a href="#line_2196" id="line_2196"> 2196.</a></span><span class="count    ">      1</span><span>            // 1 PRECEDING AND 1 FOLLOWING: 11 vs 11.5]. betadog never uses</span></pre>
-<pre><span class="lineno"><a href="#line_2197" id="line_2197"> 2197.</a></span><span class="count    ">      1</span><span>            // one - every frame ends "0 FOLLOWING".</span></pre>
+<pre><span class="lineno"><a href="#line_2197" id="line_2197"> 2197.</a></span><span class="count    ">      1</span><span>            // one.</span></pre>
 <pre><span class="lineno"><a href="#line_2198" id="line_2198"> 2198.</a></span><span class="count    ">      1</span><span>            Promise.all([</span></pre>
 <pre><span class="lineno"><a href="#line_2199" id="line_2199"> 2199.</a></span><span class="count    ">      1</span><span>                "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",</span></pre>
 <pre><span class="lineno"><a href="#line_2200" id="line_2200"> 2200.</a></span><span class="count    ">      1</span><span>                "ROWS UNBOUNDED PRECEDING"</span></pre>
@@ -3354,7 +3354,7 @@ body {
 <pre><span class="lineno"><a href="#line_3189" id="line_3189"> 3189.</a></span><span class="count    ">      1</span><span>                    }</span></pre>
 <pre><span class="lineno"><a href="#line_3190" id="line_3190"> 3190.</a></span><span class="count    ">      1</span><span>                );</span></pre>
 <pre><span class="lineno"><a href="#line_3191" id="line_3191"> 3191.</a></span><span class="count    ">      1</span><span>            }()),</span></pre>
-<pre><span class="lineno"><a href="#line_3192" id="line_3192"> 3192.</a></span><span class="count    ">      1</span><span>            // test win_sinefit2-aggregate-window handling-behavior</span></pre>
+<pre><span class="lineno"><a href="#line_3192" id="line_3192"> 3192.</a></span><span class="count    ">      1</span><span>            // test win_sinefit2-aggregate-no-window handling-behavior</span></pre>
 <pre><span class="lineno"><a href="#line_3193" id="line_3193"> 3193.</a></span><span class="count    ">      1</span><span>            (async function () {</span></pre>
 <pre><span class="lineno"><a href="#line_3194" id="line_3194"> 3194.</a></span><span class="count    ">      1</span><span>                let valActual;</span></pre>
 <pre><span class="lineno"><a href="#line_3195" id="line_3195"> 3195.</a></span><span class="count    ">      1</span><span>                let valExpect;</span></pre>

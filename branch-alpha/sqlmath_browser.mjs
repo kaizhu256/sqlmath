@@ -290,8 +290,8 @@ async function demoTradebot() {
 // this function will run demo-tradebot
     let tmp;
     let tradebotState;
-    // any failure up to tradebot_state returns falsy - init falls back to
-    // demoDefault; REVIEWED: a truncated file shows "malformed", rare
+    // any failure up to tradebot_state returns falsy - a load with no ?demo=
+    // runs demoDefault; REVIEWED: a truncated file shows "malformed", rare
     try {
         tmp = await fetch(`.tradebot_public.sqlite?aa=${Date.now()}`);
         if (tmp.status !== 200) {
@@ -1075,7 +1075,7 @@ async function init() {
         case "sqlDb":
             modeDemo = undefined;
             // uiTryCatch shows a failed fetch in the error panel, and never
-            // rejects, so init still runs the editor
+            // rejects, so init still renders
             DB_INIT = uiTryCatch(async function () {
                 let res;
                 res = await fetch(val);
@@ -2200,7 +2200,7 @@ function uiFadeOut(elem) {
 }
 
 async function uiRenderDb() {
-// this function will render #dbtableList1
+// this function will render toc and all table lists, and close detached dbs
     let dbList;
     // built aside, swapped in with the DOM - a right-click mid-render must
     // still match the old DOM [r16]
@@ -3086,10 +3086,8 @@ SELECT
         // get closest-series-point to mouse as pointHovered - the table holds
         // 0..plotWidth only, so outside the plot it is undefined [r40]
         pointObj = xpixelToPointDictHovered[mouseX];
-        // REVIEWED r38: isHidden is load-bearing - after hide-all, the redraw
-        // leaves the hover table on a hidden series [r37 comment was wrong]
-        // REVIEWED r39, KEPT: resetting the table in redraw does not cover a
-        // hide whose redraw is still pending
+        // REVIEWED r38, r39, KEPT: isHidden is load-bearing - redraw resets the
+        // table, but a hide whose redraw is still pending is not covered
         if (
             !pointObj ||
             pointObj === pointHovered ||
@@ -3877,7 +3875,7 @@ SELECT
     // this function will translate <xval> to xpixel position on chart
         return xtransOffset + xtransWidth * (xval - xaxisMin);
     }
-    // REVIEWED r17: bars sharing an x map to the last series
+    // REVIEWED r17: bars sharing an x split: left of it first, right last
     function xpixelToPointDictCreate(pointList) {
     // this function will create dict mapping <xpixel> to nearest point in
     // <pointList> along xaxis
@@ -3949,7 +3947,7 @@ SELECT
     //
     // uichartCreate - start
     //
-    // Resize the box and re-align all aligned elements
+    // size the svg to its container
     svgAttrSet(elemCanvasFixed, {
         height: canvasHeight,
         width: canvasWidth
@@ -4222,7 +4220,7 @@ async function uitableAjax(baton, {
         ) {
             return;
         }
-        // Do the uitable redraw based on the calculated start point
+        // center the fetched page on the view
         baton.rowOffset = Math.max(0, Math.round(
             viewRowBeg + 0.5 * UI_VIEW_SIZE - 0.5 * UI_PAGE_SIZE
         ));

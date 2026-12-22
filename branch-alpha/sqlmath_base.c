@@ -134,8 +134,7 @@ file sqlmath_h - start
 
 // This function will, if lgbm_dlopen() was never called, error instead of
 // calling a NULL function-pointer, which segfaults [2026-11-29].
-// return, not goto catch_error: 3 cleanups free through LGBM pointers still
-// NULL [review 2026-11-30]; every site asserts before allocating.
+// return, not goto: one site has no catch_error, so assert before allocating.
 // r2 2026-12-18: test the LAST pointer LGBM_dlsym() sets (sqlmath_base.h),
 // not lgbm_library - a non-lgbm lib or a load in progress leaves it NULL.
 #define LGBM_ASSERT_DLOPEN() \
@@ -990,7 +989,7 @@ SQLMATH_API void dbExec(
 SQLMATH_API void dbFileLoad(
     Jsbaton * baton
 ) {
-// This function will load/save <zFilename> to/from <db>.
+// This function will load/save <zFilename> to/from <pInMemory>.
 /*
 ** https://www.sqlite.org/backup.html
 ** This function is used to load the contents of a database file on disk
@@ -1486,7 +1485,7 @@ SQLMATH_FUNC static void sql1_doublearray_extract_func(
     sqlite3_value ** argv
 ) {
 // This function will extract double-value <xx> from <argv>[0]
-// at position <argv>[ii]. If <xx> is not finite, then return NULL.
+// at position <argv>[1]. If <xx> is not finite, then return NULL.
     UNUSED_PARAMETER(argc);
     const int ii = sqlite3_value_int(argv[1]);
     // blob before bytes - a zeroblob that fails to expand on oom then
@@ -2287,7 +2286,7 @@ typedef struct AggLgbmPredict {
 SQLMATH_FUNC static void sql3_lgbm_predictfortable_value(
     sqlite3_context * context
 ) {
-// This function will make prediction for sql-table from <model_str>.
+// This function will return the prediction of the last row stepped.
     // agg - init
     SQLITE3_AGGREGATE_CONTEXT(AggLgbmPredict);
     // agg - null-case
@@ -2301,7 +2300,7 @@ SQLMATH_FUNC static void sql3_lgbm_predictfortable_value(
 SQLMATH_FUNC static void sql3_lgbm_predictfortable_final(
     sqlite3_context * context
 ) {
-// This function will make prediction for sql-table from <model_str>.
+// This function will return the last prediction and free the booster.
     int errcode = 0;
     // agg - value
     sql3_lgbm_predictfortable_value(context);
@@ -2630,7 +2629,7 @@ SQLMATH_FUNC static void sql3_win_quantile2_inverse(
     int argc,
     sqlite3_value ** argv
 ) {
-// This function will calculate running quantile.
+// This function will drop the oldest value from each sorted column.
     UNUSED_PARAMETER(argv);
     // dblwin - init
     DOUBLEWIN_AGGREGATE_CONTEXT(0);
@@ -2711,7 +2710,7 @@ SQLMATH_FUNC static void sql3_win_quantile2_step(
 SQLMATH_FUNC static void sql3_win_quantile2_value(
     sqlite3_context * context
 ) {
-// This function will calculate running quantile.
+// This function will return the quantiles the last step cached.
     // dblwin - init
     DOUBLEWIN_AGGREGATE_CONTEXT(0);
     // nhead = 2 * ncol, set at alloc; 0 on an empty frame [r18]
@@ -3746,8 +3745,8 @@ static napi_value jspromiseCreate(
     NAPI_ASSERT_OK();
     //
     // Execute dbCall() inside nodejs-promise.
-    // Create an async work item, passing in the addon data, which will give the
-    // worker thread access to the above-created deferred promise.
+    // Create an async work item, passing in <baton>, which gives
+    // jspromiseResolve access to the above-created deferred promise.
     errcode = napi_create_async_work(env,       // napi_env env,
         NULL,                   // napi_value async_resource,
         argv[2],                // napi_value async_resource_name,
@@ -3799,7 +3798,7 @@ napi_value napi_module_sqlmath_init(
 }
 
 NAPI_MODULE(NODE_GYP_MODULE_NAME, napi_module_sqlmath_init);
-#endif                          // SQLMATH_NODEJS_C2
+#endif                          // SRC_SQLMATH_NODEJS_C2
 /*
 file sqlmath_nodejs - end
 */
@@ -3930,7 +3929,7 @@ static PyObject *pybatonStealCbuffer(
         (char *) sqlite_buf->buf,       //
         sqlite_buf->len,        //
         "utf-8",                //
-        // replace, as node's TextDecoder - invalid utf-8 raised
+        // replace, as napi_create_string_utf8 - invalid utf-8 raised
         "replace");
     sqlite3_free((void *) sqlite_buf->buf);
     sqlite_buf->buf = 0;
