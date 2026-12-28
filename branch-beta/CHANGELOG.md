@@ -1,10 +1,6 @@
 # Changelog
 
 # Todo
-- sqlmath - Update function dbTableImportAsync() with excel/xlsx support.
-- sqlmath - Add file asset_sheetjs_rollup.mjs.
-- sqlmath - Streamline and optimize sql-function WIN_SINEFIT2().
-- sqlite - Add similar error-handling from builtin-sql-function PERCENTILE() into custom-sql-function QUANTILE().
 - none
 
 # v2026.12.30
@@ -12,6 +8,10 @@
 - sqlmath - bugfix - csv cells quoted, NULL as empty; empty errmsg fails as '?'.
 - python - Mirror node: one bind loop, nested nan/inf json binds as null.
 - test - Node and python tests tightened, 100% js coverage, 11 mutants killed.
+- sqlmath - Replace hasOwnProperty() with Object.hasOwn().
+- jslint - Allow destructuring defaults on any target, arrow-function 'async () => await aa' and '() => import(aa)'.
+- jslint - Warn 'aa.hasOwnProperty(bb)', naming 'Object.hasOwn(aa, bb)'.
+- jslint - Warn '(aa?.[0]) = bb', 'new Aa?.()' and a '??' that never varies.
 
 # v2026.11.29
 - sqlmath - win_sinefit2 drops dead keys mrr, vrr, rra; window step 3 -> 2, blob layout changed.

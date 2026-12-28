@@ -29,79 +29,79 @@
     textLength="768"
     x="10"
     y="98"
->- sqlmath - Update function dbTableImportAsync() with excel/xlsx support.                        </tspan>
-<tspan
-    lengthAdjust="spacingAndGlyphs"
-    textLength="768"
-    x="10"
-    y="120"
->- sqlmath - Add file asset_sheetjs_rollup.mjs.                                                   </tspan>
-<tspan
-    lengthAdjust="spacingAndGlyphs"
-    textLength="768"
-    x="10"
-    y="142"
->- sqlmath - Streamline and optimize sql-function WIN_SINEFIT2().                                 </tspan>
-<tspan
-    lengthAdjust="spacingAndGlyphs"
-    textLength="768"
-    x="10"
-    y="164"
->- sqlite - Add similar error-handling from builtin-sql-function PERCENTILE() into custom-sql-fun\</tspan>
-<tspan
-    lengthAdjust="spacingAndGlyphs"
-    textLength="768"
-    x="10"
-    y="186"
->  ction QUANTILE().                                                                              </tspan>
-<tspan
-    lengthAdjust="spacingAndGlyphs"
-    textLength="768"
-    x="10"
-    y="208"
 >- none                                                                                           </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="230"
+    y="120"
 >                                                                                                 </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="252"
+    y="142"
 ># v2026.12.30                                                                                    </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="274"
+    y="164"
 >- sqlmath - Cut to what betadog needs, net -2,605 lines: 22 sql-functions, sha256, lastblob, lgb\</tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="296"
+    y="186"
 >  m file io, pool and arraybuffer modes; win_sinefit2 fixes as v2026.11.29.                      </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="318"
+    y="208"
 >- sqlmath - bugfix - csv cells quoted, NULL as empty; empty errmsg fails as '?'.                 </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="340"
+    y="230"
 >- python - Mirror node: one bind loop, nested nan/inf json binds as null.                        </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
     x="10"
-    y="362"
+    y="252"
 >- test - Node and python tests tightened, 100% js coverage, 11 mutants killed.                   </tspan>
+<tspan
+    lengthAdjust="spacingAndGlyphs"
+    textLength="768"
+    x="10"
+    y="274"
+>- sqlmath - Replace hasOwnProperty() with Object.hasOwn().                                       </tspan>
+<tspan
+    lengthAdjust="spacingAndGlyphs"
+    textLength="768"
+    x="10"
+    y="296"
+>- jslint - Allow destructuring defaults on any target, arrow-function 'async () =&gt; await aa' and\</tspan>
+<tspan
+    lengthAdjust="spacingAndGlyphs"
+    textLength="768"
+    x="10"
+    y="318"
+>   '() =&gt; import(aa)'.                                                                           </tspan>
+<tspan
+    lengthAdjust="spacingAndGlyphs"
+    textLength="768"
+    x="10"
+    y="340"
+>- jslint - Warn 'aa.hasOwnProperty(bb)', naming 'Object.hasOwn(aa, bb)'.                         </tspan>
+<tspan
+    lengthAdjust="spacingAndGlyphs"
+    textLength="768"
+    x="10"
+    y="362"
+>- jslint - Warn '(aa?.[0]) = bb', 'new Aa?.()' and a '??' that never varies.                     </tspan>
 <tspan
     lengthAdjust="spacingAndGlyphs"
     textLength="768"
