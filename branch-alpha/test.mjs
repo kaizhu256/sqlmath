@@ -412,6 +412,9 @@ jstestDescribe((
             [new ArrayBuffer(0), null],
             [new ArrayBuffer(1), null],
             [new Date(0), "1970-01-01T00:00:00.000Z"],
+            // r5 2026-12-31: bound as text "null", "[object Object]"
+            [new Date(NaN), null],
+            [{toJSON: () => ({aa: 1})}, "{\"aa\":1}"],
             [new RegExp(), "{}"],
             [new TextEncoder().encode(""), null],
             [new TextEncoder().encode("\u0000"), null],
@@ -669,6 +672,16 @@ jstestDescribe((
                 sql: undefined
             });
         }, "syntax error");
+        // test empty-sql handling-behavior - 'PRAGMA noop' cut 2026-12-31
+        await Promise.all([
+            ["", []],
+            [" \n", []],
+            [";;", []],
+            ["-- aa", []],
+            [";-- aa\n;SELECT 1 AS aa;;-- bb", [[{aa: 1}]]]
+        ].map(async function ([sql, valExpected]) {
+            assertJsonEqual(await dbExecAsync({db, sql}), valExpected);
+        }));
         // an empty sqlite message still fails [squash review 2026-12-19]
         await assertErrorThrownAsync(function () {
             return dbExecAsync({
