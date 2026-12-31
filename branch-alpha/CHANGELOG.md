@@ -4,29 +4,11 @@
 - none
 
 # v2026.12.30
+- sqlmath - Breaking: cut sha256(), use sqlite's sha3(), its digests differ; lgbm_dataset*(), lgbm_*file(), lgbm_trainfromdataset(), normalizewith*(), sqrtwithsign(), squaredwithsign(); lastblob; js exports SQLITE_OPEN_*, most LGBM_*.
 - sqlmath - Breaking: dbTableImportAsync(), python db_table_import() with no mode read csv, was json; asset_sqlmath_external_rollup.js renamed .mjs.
-- sqlmath - Breaking: cut js exports SQLITE_OPEN_*, LGBM_DTYPE_*, LGBM_FEATURE_IMPORTANCE_*, LGBM_MATRIX_TYPE_*, LGBM_PREDICT_CONTRIB, LGBM_PREDICT_LEAF_INDEX, LGBM_PREDICT_RAW_SCORE, DB_EXEC_PROFILE_DICT, DB_STATE, SQLMATH_NODE, assertInt64, assertNumericalEqual, dbExecAndReturnLastBlob, libPlatformArchExt, listOrEmptyList; python db_exec_and_return_lastblob.
-- sqlmath - Breaking: sha256() is cut, use sqlite's sha3(); its digests differ.
-- sqlmath - Import xlsx, xls, xlsb, ods in dbTableImportAsync(); csvFromListofList(), csvToListofList() take mode csv, json, tsv, xlsx; browser saves tsv, xlsx.
-- sqlmath - bugfix - a bad addon argument crashed node.
-- sqlmath - bugfix - dbExecAsync returns REAL bit-exact, sqlite misrounds below 1e-50.
-- sqlmath - bugfix - dbExecAsync ran the statements after a result that ran out of memory.
-- sqlmath - bugfix - doublearray_jsonfrom() and doublearray_jsonto() crashed on out of memory.
-- sqlmath - bugfix - python db_exec() bound subclasses of int, float and str as json text, e.g. np.float64 and IntEnum.
-- sqlmath - bugfix - python db_exec() bound 0.0 and 1.0 as integer; dbExecAsync() bound an invalid date as text 'null'.
-- sqlmath - bugfix - worker.terminate() during a query aborted node.
-- sqlmath - bugfix - json results over 500 MB took quadratic time, 550 MB over 45 s -> 3 s.
-- sqlmath - bugfix - dbExecAsync json text with many control characters took quadratic time, 8 MB 5.8 s -> 0.04 s.
-- shell - bugfix - sqlar_uncompress(x, -1), a symlink, ran out of memory.
-- sqlmath - bugfix - window STDEV() was wrong after a NULL row, and on frames ending k FOLLOWING.
-- sqlmath - Cut to what betadog needs, net -2,605 lines: 22 sql-functions, sha256, lastblob, lgbm file io, pool and arraybuffer modes; win_sinefit2 fixes as v2026.11.29.
-- sqlmath - bugfix - csv cells quoted, NULL as empty; empty errmsg fails as '?'.
-- python - Mirror node: one bind loop, nested nan/inf json binds as null.
-- test - Node and python tests tightened, 100% js coverage, 11 mutants killed.
-- sqlmath - Replace hasOwnProperty() with Object.hasOwn().
-- jslint - Allow destructuring defaults on any target, arrow-function 'async () => await aa' and '() => import(aa)'.
-- jslint - Warn 'aa.hasOwnProperty(bb)', naming 'Object.hasOwn(aa, bb)'.
-- jslint - Warn '(aa?.[0]) = bb', 'new Aa?.()' and a '??' that never varies.
+- sqlmath - Import xlsx, xls, xlsb, ods in dbTableImportAsync(); csvFromListofList(), csvToListofList() take mode csv, json, tsv, xlsx.
+- sqlmath - Bugfix: a bad addon argument crashed node; dbExecAsync returns REAL bit-exact.
+- jslint - Allow destructuring defaults on any target; warn 'aa.hasOwnProperty(bb)', '(aa?.[0]) = bb', 'new Aa?.()'.
 
 # v2026.11.29
 - sqlmath - win_sinefit2 drops dead keys mrr, vrr, rra; window step 3 -> 2, blob layout changed.
