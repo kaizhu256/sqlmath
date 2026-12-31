@@ -6,6 +6,7 @@
 # v2026.12.30
 - sqlmath - Breaking: dbTableImportAsync(), python db_table_import() with no mode read csv, was json; asset_sqlmath_external_rollup.js renamed .mjs.
 - sqlmath - Breaking: cut js exports SQLITE_OPEN_*, LGBM_DTYPE_*, LGBM_FEATURE_IMPORTANCE_*, LGBM_MATRIX_TYPE_*, LGBM_PREDICT_CONTRIB, LGBM_PREDICT_LEAF_INDEX, LGBM_PREDICT_RAW_SCORE, DB_EXEC_PROFILE_DICT, DB_STATE, SQLMATH_NODE, assertInt64, assertNumericalEqual, dbExecAndReturnLastBlob, libPlatformArchExt, listOrEmptyList; python db_exec_and_return_lastblob.
+- sqlmath - Breaking: sha256() is cut, use sqlite's sha3(); its digests differ.
 - sqlmath - Import xlsx, xls, xlsb, ods in dbTableImportAsync(); csvFromListofList(), csvToListofList() take mode csv, json, tsv, xlsx; browser saves tsv, xlsx.
 - sqlmath - bugfix - a bad addon argument crashed node.
 - sqlmath - bugfix - dbExecAsync returns REAL bit-exact, sqlite misrounds below 1e-50.

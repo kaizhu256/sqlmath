@@ -37,7 +37,7 @@
     - [Arrays](#arrays)
     - [Date/Time](#datetime)
     - [Time Series / Signal Processing](#time-series--signal-processing)
-    - [Compression](#compression)
+    - [Compression & Hashing](#compression--hashing)
     - [Type Casting](#type-casting)
 
 5. [Machine Learning with LightGBM](#machine-learning-with-lightgbm)
@@ -49,7 +49,7 @@
 6. [Use Cases](#use-cases)
     - [Financial Data Analysis](#financial-data-analysis)
     - [Embedded ML Pipelines](#embedded-ml-pipelines)
-    - [Data Compression](#data-compression)
+    - [Data Compression & Hashing](#data-compression--hashing)
 
 7. [Why sqlmath vs Alternatives?](#why-sqlmath-vs-alternatives)
 
@@ -244,14 +244,20 @@ sqlmath extends SQLite's date functions with integer-format conversions (YYYYMMD
 
 <br><br>
 
-### Compression
+### Compression & Hashing
 
 | Function | Description |
 |----------|-------------|
 | `GZIP_COMPRESS(blob)` | Compress BLOB with gzip |
 | `GZIP_UNCOMPRESS(blob)` | Decompress gzip BLOB |
+| `sha3(data, bits)` | SHA-3 hash (returns BLOB), bits 224, 256 (default), 384 or 512 |
 
-> **Note:** Input must be BLOB. Use `CAST(text AS BLOB)` for text data.
+> **Note:** `GZIP_*` input must be BLOB. Use `CAST(text AS BLOB)` for text data.
+
+```sql
+SELECT HEX(sha3('hello')) AS hash;
+-- 3338BE694F50C5F338814986CDF0686453A888B84F424D792AF4B9202398F392
+```
 
 
 <br><br>
@@ -462,12 +468,18 @@ db_file_save(db=db, filename="scored_data.sqlite")
 
 <br><br>
 
-### Data Compression
+### Data Compression & Hashing
 
 ```sql
 -- Compress large text fields
 UPDATE documents SET
     content_compressed = GZIP_COMPRESS(CAST(content AS BLOB));
+
+-- Generate content hashes for deduplication
+SELECT HEX(sha3(content)) AS content_hash, COUNT(*)
+FROM documents
+GROUP BY content_hash
+HAVING COUNT(*) > 1;
 ```
 
 
