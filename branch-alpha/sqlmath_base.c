@@ -2340,16 +2340,16 @@ static void sql3_lgbm_predictfortable_step(
 
 // SQLMATH_FUNC sql3_lgbm_predictfortable_func - end
 
-// SQLMATH_FUNC sql2_stdev_func - start
-// r2 2026-12-18: aggregate only - no caller uses it as a window, and its
-// inverse lost a removal when the next step's value was NULL.
+// SQLMATH_FUNC sql3_stdev_func - start
+// Window again 2026-12-31: inverse removes its row at once, so NULL rows and
+// frames ending k FOLLOWING are right, unlike the pre-2026-12-18 version.
 typedef struct AggStdev {
     double mxx;                 // x-mean
     double nnn;                 // number of elements
     double vxx;                 // x-M2 (sum of squared deviations from mxx)
 } AggStdev;
 
-SQLMATH_FUNC static void sql2_stdev_final(
+SQLMATH_FUNC static void sql3_stdev_value(
     sqlite3_context * context
 ) {
 // This function will aggregate elements and calculate sample-stdev.
@@ -2363,7 +2363,40 @@ SQLMATH_FUNC static void sql2_stdev_final(
         agg->nnn == 1 ? 0 : sqrt(agg->vxx / (agg->nnn - 1)));
 }
 
-static void sql2_stdev_step(
+SQLMATH_FUNC static void sql3_stdev_final(
+    sqlite3_context * context
+) {
+// This function will aggregate elements and calculate sample-stdev.
+    sql3_stdev_value(context);
+}
+
+SQLMATH_FUNC static void sql3_stdev_inverse(
+    sqlite3_context * context,
+    int argc,
+    sqlite3_value ** argv
+) {
+// This function will remove one row from the running mean and variance.
+    UNUSED_PARAMETER(argc);
+    // agg - init
+    SQLITE3_AGGREGATE_CONTEXT(AggStdev);
+    if (sqlite3_value_numeric_type(argv[0]) == SQLITE_NULL) {
+        return;
+    }
+    // agg - last row out - reset, so no rounding error is carried over
+    if (agg->nnn <= 1) {
+        memset(agg, 0, sizeof(*agg));
+        return;
+    }
+    // agg - welford - decrement agg->vxx
+    const double xx = sqlite3_value_double(argv[0]);
+    const double dx = xx - agg->mxx;
+    agg->nnn -= 1;
+    agg->mxx -= dx / agg->nnn;
+    // rounding can leave a constant frame below 0
+    agg->vxx = fmax(0, agg->vxx - dx * (xx - agg->mxx));
+}
+
+static void sql3_stdev_step(
     sqlite3_context * context,
     int argc,
     sqlite3_value ** argv
@@ -2382,7 +2415,7 @@ static void sql2_stdev_step(
     }
 }
 
-// SQLMATH_FUNC sql2_stdev_func - end
+// SQLMATH_FUNC sql3_stdev_func - end
 
 // SQLMATH_FUNC sql3_win_coinflip2_func - start
 // FOLLOWING-FRAME [measured 2026-11-10]: correct on shrinking frames,
@@ -3423,7 +3456,7 @@ int sqlite3_sqlmath_base_init(
     SQL_CREATE_FUNC2(columntype, 1, 0);
     SQL_CREATE_FUNC2(lgbm_trainfromtable, -1, 0);
     SQL_CREATE_FUNC3(lgbm_predictfortable, -1, 0);
-    SQL_CREATE_FUNC2(stdev, 1, 0);
+    SQL_CREATE_FUNC3(stdev, 1, 0);
     SQL_CREATE_FUNC3(win_coinflip2, -1, 0);
     SQL_CREATE_FUNC3(win_quantile2, -1, 0);
     SQL_CREATE_FUNC3(win_sinefit2, -1, 0);

@@ -237,7 +237,7 @@ sqlmath extends SQLite's date functions with integer-format conversions (YYYYMMD
 | `WIN_SINEFIT2(...)` | Fit sine wave to data (aggregate window function) |
 | `SINEFIT_REFITLAST(...)` | Refit sine wave with new data point |
 
-> `STDEV`, `WIN_QUANTILE2` and `WIN_SINEFIT2` assume a window frame ending at
+> `WIN_QUANTILE2` and `WIN_SINEFIT2` assume a window frame ending at
 > `CURRENT ROW`. With `k FOLLOWING` (k > 0), the last k rows return stale
 > values.
 

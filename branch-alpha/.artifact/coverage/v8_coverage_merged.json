@@ -22033,12 +22033,12 @@
      "functionName": "assertInt64",
      "ranges": [
       {
-       "count": 11429,
+       "count": 11464,
        "endOffset": 4074,
        "startOffset": 3660
       },
       {
-       "count": 11425,
+       "count": 11460,
        "endOffset": 3881,
        "startOffset": 3845
       },
@@ -22054,7 +22054,7 @@
      "functionName": "assertJsonEqual",
      "ranges": [
       {
-       "count": 3197,
+       "count": 3202,
        "endOffset": 4652,
        "startOffset": 4076
       },
@@ -22090,7 +22090,7 @@
      "functionName": "assertOrThrow",
      "ranges": [
       {
-       "count": 32490,
+       "count": 32550,
        "endOffset": 4952,
        "startOffset": 4654
       },
@@ -22552,62 +22552,62 @@
      "functionName": "dbCallAsync",
      "ranges": [
       {
-       "count": 3187,
+       "count": 3197,
        "endOffset": 26464,
        "startOffset": 20460
       },
       {
-       "count": 1646,
+       "count": 1651,
        "endOffset": 20881,
        "startOffset": 20857
       },
       {
-       "count": 1544,
+       "count": 1549,
        "endOffset": 22806,
        "startOffset": 20883
       },
       {
-       "count": 1541,
+       "count": 1546,
        "endOffset": 22279,
        "startOffset": 21226
       },
       {
-       "count": 267,
+       "count": 272,
        "endOffset": 22147,
        "startOffset": 22026
       },
       {
-       "count": 1541,
+       "count": 1546,
        "endOffset": 22790,
        "startOffset": 22601
       },
       {
-       "count": 272,
+       "count": 277,
        "endOffset": 22776,
        "startOffset": 22684
       },
       {
-       "count": 1643,
+       "count": 1648,
        "endOffset": 23097,
        "startOffset": 22806
       },
       {
-       "count": 5152,
+       "count": 5167,
        "endOffset": 23130,
        "startOffset": 23097
       },
       {
-       "count": 1643,
+       "count": 1648,
        "endOffset": 24762,
        "startOffset": 23130
       },
       {
-       "count": 1618,
+       "count": 1623,
        "endOffset": 24930,
        "startOffset": 24762
       },
       {
-       "count": 1542,
+       "count": 1547,
        "endOffset": 24930,
        "startOffset": 24840
       },
@@ -22638,7 +22638,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 13006,
+       "count": 13046,
        "endOffset": 24436,
        "startOffset": 23194
       },
@@ -22648,22 +22648,22 @@
        "startOffset": 23235
       },
       {
-       "count": 6614,
+       "count": 6634,
        "endOffset": 23293,
        "startOffset": 23279
       },
       {
-       "count": 8158,
+       "count": 8183,
        "endOffset": 23317,
        "startOffset": 23302
       },
       {
-       "count": 11418,
+       "count": 11453,
        "endOffset": 24041,
        "startOffset": 23326
       },
       {
-       "count": 11411,
+       "count": 11446,
        "endOffset": 23558,
        "startOffset": 23505
       },
@@ -22673,7 +22673,7 @@
        "startOffset": 23581
       },
       {
-       "count": 1575,
+       "count": 1580,
        "endOffset": 24210,
        "startOffset": 24050
       },
@@ -22726,12 +22726,12 @@
      "functionName": "dbExecAndReturnLastRow",
      "ranges": [
       {
-       "count": 79,
+       "count": 84,
        "endOffset": 27227,
        "startOffset": 26939
       },
       {
-       "count": 65,
+       "count": 70,
        "endOffset": 27154,
        "startOffset": 27114
       },
@@ -22779,7 +22779,7 @@
      "functionName": "dbExecAsync",
      "ranges": [
       {
-       "count": 1548,
+       "count": 1553,
        "endOffset": 29721,
        "startOffset": 27687
       },
@@ -22789,7 +22789,7 @@
        "startOffset": 28022
       },
       {
-       "count": 1547,
+       "count": 1552,
        "endOffset": 28831,
        "startOffset": 28045
       },
@@ -22799,12 +22799,12 @@
        "startOffset": 28831
       },
       {
-       "count": 419,
+       "count": 424,
        "endOffset": 28882,
        "startOffset": 28879
       },
       {
-       "count": 1465,
+       "count": 1470,
        "endOffset": 29227,
        "startOffset": 28935
       },
@@ -22819,12 +22819,12 @@
        "startOffset": 29249
       },
       {
-       "count": 175,
+       "count": 180,
        "endOffset": 29694,
        "startOffset": 29328
       },
       {
-       "count": 1465,
+       "count": 1470,
        "endOffset": 29720,
        "startOffset": 29700
       }
@@ -22851,7 +22851,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 157,
+       "count": 162,
        "endOffset": 29692,
        "startOffset": 29387
       }
@@ -22862,7 +22862,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 2401,
+       "count": 2406,
        "endOffset": 29680,
        "startOffset": 29476
       }
@@ -22873,7 +22873,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 13542,
+       "count": 13557,
        "endOffset": 29635,
        "startOffset": 29556
       }
@@ -22916,12 +22916,12 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 990,
+       "count": 1066,
        "endOffset": 30265,
        "startOffset": 30163
       },
       {
-       "count": 355,
+       "count": 294,
        "endOffset": 30257,
        "startOffset": 30233
       }
@@ -23233,7 +23233,7 @@
      "functionName": "jsbatonCreate",
      "ranges": [
       {
-       "count": 1650,
+       "count": 1655,
        "endOffset": 38577,
        "startOffset": 38120
       }
@@ -23266,12 +23266,12 @@
      "functionName": "jsbatonSetValue",
      "ranges": [
       {
-       "count": 8458,
+       "count": 8463,
        "endOffset": 44078,
        "startOffset": 39156
       },
       {
-       "count": 8433,
+       "count": 8438,
        "endOffset": 39393,
        "startOffset": 39380
       },
@@ -23281,7 +23281,7 @@
        "startOffset": 39395
       },
       {
-       "count": 8125,
+       "count": 8130,
        "endOffset": 39476,
        "startOffset": 39456
       },
@@ -23361,7 +23361,7 @@
        "startOffset": 40258
       },
       {
-       "count": 3459,
+       "count": 3464,
        "endOffset": 40502,
        "startOffset": 40352
       },
@@ -23411,7 +23411,7 @@
        "startOffset": 41293
       },
       {
-       "count": 1625,
+       "count": 1630,
        "endOffset": 41995,
        "startOffset": 41663
       },
@@ -23421,12 +23421,12 @@
        "startOffset": 42175
       },
       {
-       "count": 3514,
+       "count": 3519,
        "endOffset": 42967,
        "startOffset": 42206
       },
       {
-       "count": 1575,
+       "count": 1580,
        "endOffset": 42395,
        "startOffset": 42311
       },
@@ -23446,7 +23446,7 @@
        "startOffset": 43893
       },
       {
-       "count": 8452,
+       "count": 8457,
        "endOffset": 44077,
        "startOffset": 44058
       }
@@ -23457,7 +23457,7 @@
      "functionName": "jsonParseArraybuffer",
      "ranges": [
       {
-       "count": 1466,
+       "count": 1471,
        "endOffset": 44325,
        "startOffset": 44080
       },
@@ -23467,7 +23467,7 @@
        "startOffset": 44239
       },
       {
-       "count": 1465,
+       "count": 1470,
        "endOffset": 44288,
        "startOffset": 44283
       },
@@ -23505,22 +23505,22 @@
      "functionName": "objectDeepCopyWithKeysSorted",
      "ranges": [
       {
-       "count": 16303,
+       "count": 16343,
        "endOffset": 45334,
        "startOffset": 44762
       },
       {
-       "count": 5837,
+       "count": 5847,
        "endOffset": 44932,
        "startOffset": 44925
       },
       {
-       "count": 12859,
+       "count": 12889,
        "endOffset": 44961,
        "startOffset": 44934
       },
       {
-       "count": 3444,
+       "count": 3454,
        "endOffset": 45046,
        "startOffset": 44961
       },
@@ -23530,7 +23530,7 @@
        "startOffset": 45046
       },
       {
-       "count": 1254,
+       "count": 1264,
        "endOffset": 45333,
        "startOffset": 45107
       }
@@ -23541,7 +23541,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 2366,
+       "count": 2396,
        "endOffset": 45311,
        "startOffset": 45227
       }
@@ -23701,7 +23701,7 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 139314,
+       "endOffset": 140775,
        "startOffset": 0
       }
      ],
@@ -24408,7 +24408,7 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 134431,
+       "endOffset": 135892,
        "startOffset": 33670
       }
      ],
@@ -25117,7 +25117,7 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 63208,
+       "endOffset": 64669,
        "startOffset": 59994
       }
      ],
@@ -25222,12 +25222,23 @@
      "isBlockCoverage": true
     },
     {
+     "functionName": "",
+     "ranges": [
+      {
+       "count": 5,
+       "endOffset": 64660,
+       "startOffset": 63433
+      }
+     ],
+     "isBlockCoverage": true
+    },
+    {
      "functionName": "test_sqlite_extension_win_coinflip2",
      "ranges": [
       {
        "count": 1,
-       "endOffset": 70174,
-       "startOffset": 63297
+       "endOffset": 71635,
+       "startOffset": 64758
       }
      ],
      "isBlockCoverage": true
@@ -25237,8 +25248,8 @@
      "ranges": [
       {
        "count": 7,
-       "endOffset": 64928,
-       "startOffset": 63899
+       "endOffset": 66389,
+       "startOffset": 65360
       }
      ],
      "isBlockCoverage": true
@@ -25248,8 +25259,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 81467,
-       "startOffset": 70263
+       "endOffset": 82928,
+       "startOffset": 71724
       }
      ],
      "isBlockCoverage": true
@@ -25259,13 +25270,13 @@
      "ranges": [
       {
        "count": 14,
-       "endOffset": 72351,
-       "startOffset": 70385
+       "endOffset": 73812,
+       "startOffset": 71846
       },
       {
        "count": 7,
-       "endOffset": 70778,
-       "startOffset": 70638
+       "endOffset": 72239,
+       "startOffset": 72099
       }
      ],
      "isBlockCoverage": true
@@ -25275,8 +25286,8 @@
      "ranges": [
       {
        "count": 168,
-       "endOffset": 72288,
-       "startOffset": 71779
+       "endOffset": 73749,
+       "startOffset": 73240
       }
      ],
      "isBlockCoverage": true
@@ -25286,23 +25297,23 @@
      "ranges": [
       {
        "count": 1680,
-       "endOffset": 72241,
-       "startOffset": 71850
+       "endOffset": 73702,
+       "startOffset": 73311
       },
       {
        "count": 140,
-       "endOffset": 71993,
-       "startOffset": 71982
+       "endOffset": 73454,
+       "startOffset": 73443
       },
       {
        "count": 14,
-       "endOffset": 72088,
-       "startOffset": 71995
+       "endOffset": 73549,
+       "startOffset": 73456
       },
       {
        "count": 1666,
-       "endOffset": 72190,
-       "startOffset": 72088
+       "endOffset": 73651,
+       "startOffset": 73549
       }
      ],
      "isBlockCoverage": true
@@ -25312,8 +25323,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 73975,
-       "startOffset": 72685
+       "endOffset": 75436,
+       "startOffset": 74146
       }
      ],
      "isBlockCoverage": true
@@ -25323,8 +25334,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 73067,
-       "startOffset": 72843
+       "endOffset": 74528,
+       "startOffset": 74304
       }
      ],
      "isBlockCoverage": true
@@ -25334,8 +25345,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 73374,
-       "startOffset": 73144
+       "endOffset": 74835,
+       "startOffset": 74605
       }
      ],
      "isBlockCoverage": true
@@ -25345,8 +25356,8 @@
      "ranges": [
       {
        "count": 2,
-       "endOffset": 76370,
-       "startOffset": 74660
+       "endOffset": 77831,
+       "startOffset": 76121
       }
      ],
      "isBlockCoverage": true
@@ -25356,8 +25367,8 @@
      "ranges": [
       {
        "count": 14,
-       "endOffset": 74897,
-       "startOffset": 74812
+       "endOffset": 76358,
+       "startOffset": 76273
       }
      ],
      "isBlockCoverage": true
@@ -25367,8 +25378,8 @@
      "ranges": [
       {
        "count": 14,
-       "endOffset": 75056,
-       "startOffset": 74962
+       "endOffset": 76517,
+       "startOffset": 76423
       }
      ],
      "isBlockCoverage": true
@@ -25378,8 +25389,8 @@
      "ranges": [
       {
        "count": 14,
-       "endOffset": 75400,
-       "startOffset": 75123
+       "endOffset": 76861,
+       "startOffset": 76584
       }
      ],
      "isBlockCoverage": true
@@ -25389,8 +25400,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 134427,
-       "startOffset": 81555
+       "endOffset": 135888,
+       "startOffset": 83016
       }
      ],
      "isBlockCoverage": true
@@ -25400,8 +25411,8 @@
      "ranges": [
       {
        "count": 5,
-       "endOffset": 82192,
-       "startOffset": 81743
+       "endOffset": 83653,
+       "startOffset": 83204
       }
      ],
      "isBlockCoverage": true
@@ -25411,8 +25422,8 @@
      "ranges": [
       {
        "count": 80,
-       "endOffset": 82168,
-       "startOffset": 81974
+       "endOffset": 83629,
+       "startOffset": 83435
       }
      ],
      "isBlockCoverage": true
@@ -25422,8 +25433,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 88359,
-       "startOffset": 82201
+       "endOffset": 89820,
+       "startOffset": 83662
       }
      ],
      "isBlockCoverage": true
@@ -25433,23 +25444,23 @@
      "ranges": [
       {
        "count": 10,
-       "endOffset": 88296,
-       "startOffset": 84877
+       "endOffset": 89757,
+       "startOffset": 86338
       },
       {
        "count": 1,
-       "endOffset": 87913,
-       "startOffset": 87753
+       "endOffset": 89374,
+       "startOffset": 89214
       },
       {
        "count": 1,
-       "endOffset": 88090,
-       "startOffset": 87930
+       "endOffset": 89551,
+       "startOffset": 89391
       },
       {
        "count": 8,
-       "endOffset": 88235,
-       "startOffset": 88107
+       "endOffset": 89696,
+       "startOffset": 89568
       }
      ],
      "isBlockCoverage": true
@@ -25459,8 +25470,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 95007,
-       "startOffset": 93684
+       "endOffset": 96468,
+       "startOffset": 95145
       }
      ],
      "isBlockCoverage": true
@@ -25470,8 +25481,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 94070,
-       "startOffset": 93841
+       "endOffset": 95531,
+       "startOffset": 95302
       }
      ],
      "isBlockCoverage": true
@@ -25481,8 +25492,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 94475,
-       "startOffset": 94227
+       "endOffset": 95936,
+       "startOffset": 95688
       }
      ],
      "isBlockCoverage": true
@@ -25492,8 +25503,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 96852,
-       "startOffset": 95025
+       "endOffset": 98313,
+       "startOffset": 96486
       }
      ],
      "isBlockCoverage": true
@@ -25503,8 +25514,8 @@
      "ranges": [
       {
        "count": 64,
-       "endOffset": 95299,
-       "startOffset": 95184
+       "endOffset": 96760,
+       "startOffset": 96645
       }
      ],
      "isBlockCoverage": true
@@ -25514,8 +25525,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 96776,
-       "startOffset": 96537
+       "endOffset": 98237,
+       "startOffset": 97998
       }
      ],
      "isBlockCoverage": true
@@ -25525,8 +25536,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 99094,
-       "startOffset": 96870
+       "endOffset": 100555,
+       "startOffset": 98331
       }
      ],
      "isBlockCoverage": true
@@ -25536,8 +25547,8 @@
      "ranges": [
       {
        "count": 64,
-       "endOffset": 97144,
-       "startOffset": 97029
+       "endOffset": 98605,
+       "startOffset": 98490
       }
      ],
      "isBlockCoverage": true
@@ -25547,8 +25558,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 99018,
-       "startOffset": 98760
+       "endOffset": 100479,
+       "startOffset": 100221
       }
      ],
      "isBlockCoverage": true
@@ -25558,8 +25569,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 102966,
-       "startOffset": 99175
+       "endOffset": 104427,
+       "startOffset": 100636
       }
      ],
      "isBlockCoverage": true
@@ -25569,8 +25580,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 106319,
-       "startOffset": 103055
+       "endOffset": 107780,
+       "startOffset": 104516
       }
      ],
      "isBlockCoverage": true
@@ -25580,8 +25591,8 @@
      "ranges": [
       {
        "count": 17,
-       "endOffset": 103789,
-       "startOffset": 103397
+       "endOffset": 105250,
+       "startOffset": 104858
       }
      ],
      "isBlockCoverage": true
@@ -25591,8 +25602,8 @@
      "ranges": [
       {
        "count": 7,
-       "endOffset": 104903,
-       "startOffset": 104527
+       "endOffset": 106364,
+       "startOffset": 105988
       }
      ],
      "isBlockCoverage": true
@@ -25602,8 +25613,8 @@
      "ranges": [
       {
        "count": 7,
-       "endOffset": 104867,
-       "startOffset": 104594
+       "endOffset": 106328,
+       "startOffset": 106055
       }
      ],
      "isBlockCoverage": true
@@ -25613,8 +25624,8 @@
      "ranges": [
       {
        "count": 8,
-       "endOffset": 105545,
-       "startOffset": 105152
+       "endOffset": 107006,
+       "startOffset": 106613
       }
      ],
      "isBlockCoverage": true
@@ -25624,8 +25635,8 @@
      "ranges": [
       {
        "count": 8,
-       "endOffset": 105492,
-       "startOffset": 105219
+       "endOffset": 106953,
+       "startOffset": 106680
       }
      ],
      "isBlockCoverage": true
@@ -25635,8 +25646,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 105898,
-       "startOffset": 105651
+       "endOffset": 107359,
+       "startOffset": 107112
       }
      ],
      "isBlockCoverage": true
@@ -25646,8 +25657,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 106270,
-       "startOffset": 106026
+       "endOffset": 107731,
+       "startOffset": 107487
       }
      ],
      "isBlockCoverage": true
@@ -25657,8 +25668,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 106980,
-       "startOffset": 106413
+       "endOffset": 108441,
+       "startOffset": 107874
       }
      ],
      "isBlockCoverage": true
@@ -25668,8 +25679,8 @@
      "ranges": [
       {
        "count": 5,
-       "endOffset": 106963,
-       "startOffset": 106638
+       "endOffset": 108424,
+       "startOffset": 108099
       }
      ],
      "isBlockCoverage": true
@@ -25679,8 +25690,8 @@
      "ranges": [
       {
        "count": 5,
-       "endOffset": 106924,
-       "startOffset": 106705
+       "endOffset": 108385,
+       "startOffset": 108166
       }
      ],
      "isBlockCoverage": true
@@ -25690,8 +25701,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 108434,
-       "startOffset": 107066
+       "endOffset": 109895,
+       "startOffset": 108527
       }
      ],
      "isBlockCoverage": true
@@ -25701,8 +25712,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 109821,
-       "startOffset": 108523
+       "endOffset": 111282,
+       "startOffset": 109984
       }
      ],
      "isBlockCoverage": true
@@ -25712,8 +25723,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 134406,
-       "startOffset": 111273
+       "endOffset": 135867,
+       "startOffset": 112734
       }
      ],
      "isBlockCoverage": true
@@ -25723,8 +25734,8 @@
      "ranges": [
       {
        "count": 1012,
-       "endOffset": 131172,
-       "startOffset": 130918
+       "endOffset": 132633,
+       "startOffset": 132379
       }
      ],
      "isBlockCoverage": true
@@ -25734,8 +25745,8 @@
      "ranges": [
       {
        "count": 1012,
-       "endOffset": 133702,
-       "startOffset": 133036
+       "endOffset": 135163,
+       "startOffset": 134497
       }
      ],
      "isBlockCoverage": true
@@ -25745,18 +25756,18 @@
      "ranges": [
       {
        "count": 7084,
-       "endOffset": 133678,
-       "startOffset": 133425
+       "endOffset": 135139,
+       "startOffset": 134886
       },
       {
        "count": 6072,
-       "endOffset": 133583,
-       "startOffset": 133567
+       "endOffset": 135044,
+       "startOffset": 135028
       },
       {
        "count": 1012,
-       "endOffset": 133621,
-       "startOffset": 133616
+       "endOffset": 135082,
+       "startOffset": 135077
       }
      ],
      "isBlockCoverage": true
@@ -25766,8 +25777,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 134757,
-       "startOffset": 134487
+       "endOffset": 136218,
+       "startOffset": 135948
       }
      ],
      "isBlockCoverage": true
@@ -25777,8 +25788,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 134753,
-       "startOffset": 134602
+       "endOffset": 136214,
+       "startOffset": 136063
       }
      ],
      "isBlockCoverage": true
@@ -25788,8 +25799,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 139209,
-       "startOffset": 134797
+       "endOffset": 140670,
+       "startOffset": 136258
       }
      ],
      "isBlockCoverage": true
@@ -25799,8 +25810,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 135467,
-       "startOffset": 134887
+       "endOffset": 136928,
+       "startOffset": 136348
       }
      ],
      "isBlockCoverage": true
@@ -25810,8 +25821,8 @@
      "ranges": [
       {
        "count": 1,
-       "endOffset": 139205,
-       "startOffset": 135555
+       "endOffset": 140666,
+       "startOffset": 137016
       }
      ],
      "isBlockCoverage": true
@@ -25821,8 +25832,8 @@
      "ranges": [
       {
        "count": 3,
-       "endOffset": 139196,
-       "startOffset": 138831
+       "endOffset": 140657,
+       "startOffset": 140292
       }
      ],
      "isBlockCoverage": true
@@ -25832,8 +25843,8 @@
      "ranges": [
       {
        "count": 3,
-       "endOffset": 139163,
-       "startOffset": 138900
+       "endOffset": 140624,
+       "startOffset": 140361
       }
      ],
      "isBlockCoverage": true

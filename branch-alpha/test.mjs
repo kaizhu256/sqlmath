@@ -1879,6 +1879,52 @@ SELECT
                 );
             }));
         }));
+        // window - each frame equals the plain aggregate over its own rows,
+        // with NULLs entering, leaving and filling a frame
+        await Promise.all([
+            [5, 0], [2, 0], [0, 0], [1, 1], [3, 2]
+        ].map(async function ([preceding, following]) {
+            assertJsonEqual(await dbExecAndReturnLastRow({
+                db,
+                sql: (`
+WITH
+    __tmp1 AS (
+        SELECT
+                value AS ii,
+                IIF(
+                    value % 7 = 3 OR value BETWEEN 20 AND 29,
+                    NULL,
+                    1000 + (value * value) % 11
+                ) AS xx
+            FROM GENERATE_SERIES(1, 60)
+    ),
+    __tmp2 AS (
+        SELECT
+                ii,
+                STDEV(xx) OVER (
+                    ORDER BY ii ROWS BETWEEN
+                    ${preceding} PRECEDING AND ${following} FOLLOWING
+                ) AS aa
+            FROM __tmp1
+    ),
+    __tmp3 AS (
+        SELECT
+                aa,
+                (
+                    SELECT STDEV(xx) FROM __tmp1
+                    WHERE __tmp1.ii BETWEEN __tmp2.ii - ${preceding}
+                        AND __tmp2.ii + ${following}
+                ) AS bb
+            FROM __tmp2
+    )
+SELECT
+        COUNT(*) AS nn,
+        SUM((aa IS NULL) <> (bb IS NULL)) AS nnull,
+        SUM(ABS(aa - bb) > 1e-6) AS ndiff
+    FROM __tmp3;
+                `)
+            }), {ndiff: 0, nn: 60, nnull: 0}, {following, preceding});
+        }));
     });
     jstestIt((
         "test sqlite-extension-win_coinflip2 handling-behavior"

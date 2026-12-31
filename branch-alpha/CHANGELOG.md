@@ -4,6 +4,12 @@
 - none
 
 # v2026.12.30
+- sqlmath - Breaking: dbTableImportAsync(), python db_table_import() with no mode read csv, was json; asset_sqlmath_external_rollup.js renamed .mjs.
+- sqlmath - Breaking: cut js exports SQLITE_OPEN_*, LGBM_DTYPE_*, LGBM_FEATURE_IMPORTANCE_*, LGBM_MATRIX_TYPE_*, LGBM_PREDICT_CONTRIB, LGBM_PREDICT_LEAF_INDEX, LGBM_PREDICT_RAW_SCORE, DB_EXEC_PROFILE_DICT, DB_STATE, SQLMATH_NODE, assertInt64, assertNumericalEqual, dbExecAndReturnLastBlob, libPlatformArchExt, listOrEmptyList; python db_exec_and_return_lastblob.
+- sqlmath - Import xlsx, xls, xlsb, ods in dbTableImportAsync(); csvFromListofList(), csvToListofList() take mode csv, json, tsv, xlsx; browser saves tsv, xlsx.
+- sqlmath - bugfix - a bad addon argument crashed node.
+- sqlmath - bugfix - dbExecAsync returns REAL bit-exact, sqlite misrounds below 1e-50.
+- sqlmath - bugfix - window STDEV() was wrong after a NULL row, and on frames ending k FOLLOWING.
 - sqlmath - Cut to what betadog needs, net -2,605 lines: 22 sql-functions, sha256, lastblob, lgbm file io, pool and arraybuffer modes; win_sinefit2 fixes as v2026.11.29.
 - sqlmath - bugfix - csv cells quoted, NULL as empty; empty errmsg fails as '?'.
 - python - Mirror node: one bind loop, nested nan/inf json binds as null.
