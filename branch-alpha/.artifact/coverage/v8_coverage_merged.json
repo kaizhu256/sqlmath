@@ -22033,12 +22033,12 @@
      "functionName": "assertInt64",
      "ranges": [
       {
-       "count": 11277,
+       "count": 11429,
        "endOffset": 4074,
        "startOffset": 3660
       },
       {
-       "count": 11273,
+       "count": 11425,
        "endOffset": 3881,
        "startOffset": 3845
       },
@@ -22090,7 +22090,7 @@
      "functionName": "assertOrThrow",
      "ranges": [
       {
-       "count": 32319,
+       "count": 32490,
        "endOffset": 4952,
        "startOffset": 4654
       },
@@ -22552,12 +22552,12 @@
      "functionName": "dbCallAsync",
      "ranges": [
       {
-       "count": 3168,
+       "count": 3187,
        "endOffset": 26464,
        "startOffset": 20460
       },
       {
-       "count": 1627,
+       "count": 1646,
        "endOffset": 20881,
        "startOffset": 20857
       },
@@ -22587,27 +22587,27 @@
        "startOffset": 22684
       },
       {
-       "count": 1624,
+       "count": 1643,
        "endOffset": 23097,
        "startOffset": 22806
       },
       {
-       "count": 5019,
+       "count": 5152,
        "endOffset": 23130,
        "startOffset": 23097
       },
       {
-       "count": 1624,
+       "count": 1643,
        "endOffset": 24762,
        "startOffset": 23130
       },
       {
-       "count": 1599,
+       "count": 1618,
        "endOffset": 24930,
        "startOffset": 24762
       },
       {
-       "count": 1523,
+       "count": 1542,
        "endOffset": 24930,
        "startOffset": 24840
       },
@@ -22638,7 +22638,7 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 12854,
+       "count": 13006,
        "endOffset": 24436,
        "startOffset": 23194
       },
@@ -22648,22 +22648,22 @@
        "startOffset": 23235
       },
       {
-       "count": 6462,
+       "count": 6614,
        "endOffset": 23293,
        "startOffset": 23279
       },
       {
-       "count": 8006,
+       "count": 8158,
        "endOffset": 23317,
        "startOffset": 23302
       },
       {
-       "count": 11266,
+       "count": 11418,
        "endOffset": 24041,
        "startOffset": 23326
       },
       {
-       "count": 11259,
+       "count": 11411,
        "endOffset": 23558,
        "startOffset": 23505
       },
@@ -22916,12 +22916,12 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 871,
+       "count": 990,
        "endOffset": 30265,
        "startOffset": 30163
       },
       {
-       "count": 344,
+       "count": 355,
        "endOffset": 30257,
        "startOffset": 30233
       }
@@ -23233,7 +23233,7 @@
      "functionName": "jsbatonCreate",
      "ranges": [
       {
-       "count": 1631,
+       "count": 1650,
        "endOffset": 38577,
        "startOffset": 38120
       }
@@ -23568,9 +23568,14 @@
      "functionName": "",
      "ranges": [
       {
-       "count": 1,
+       "count": 20,
        "endOffset": 45860,
        "startOffset": 45481
+      },
+      {
+       "count": 1,
+       "endOffset": 45854,
+       "startOffset": 45810
       }
      ],
      "isBlockCoverage": true
