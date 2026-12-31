@@ -183,17 +183,8 @@ shCiBaseCustomArtifactUpload() {(set -e
     rm -f libomp.*
     case "$(uname)" in
     Darwin*)
-        rm -f ./*darwin.so
-        case $(uname -m) in
-        arm64)
-            rm -f ./*darwin*arm64*
-            rm -f ./*macos*arm64*
-            ;;
-        x86_64)
-            rm -f ./*darwin*x64*
-            rm -f ./*macos*x86_64*
-            ;;
-        esac
+        rm -f ./*darwin*
+        rm -f ./*macos*
         # save libomp
         cp ../../../sqlmath/libomp* ./
         ;;
