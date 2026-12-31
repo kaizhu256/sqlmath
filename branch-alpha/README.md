@@ -252,6 +252,10 @@ sqlmath extends SQLite's date functions with integer-format conversions (YYYYMMD
 > `WIN_QUANTILE2` and `WIN_SINEFIT2` assume a window frame ending at
 > `CURRENT ROW`. With `k FOLLOWING` (k > 0), the last k rows return stale
 > values.
+>
+> Windowed `STDEV` keeps a running sum. After a value far larger than the rest
+> leaves the frame, e.g. `1e9` among values near `1`, later rows stay inexact;
+> after an infinite value they stay `NULL`. Filter such rows first.
 
 
 <br><br>

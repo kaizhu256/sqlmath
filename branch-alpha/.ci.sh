@@ -440,6 +440,7 @@ require("assert")(require("./package.json").name !== "sqlmath");
     then
         COVERAGE_EXCLUDE="$COVERAGE_EXCLUDE --exclude=sqlmath.mjs"
     fi
+    NODE_TEST_OPTION="$NODE_TEST_OPTION --expose-gc"
     NODE_TEST_OPTION="$NODE_TEST_OPTION --trace-uncaught --trace-warnings"
     # shellcheck disable=SC2086
     shRunWithCoverage $COVERAGE_EXCLUDE node $NODE_TEST_OPTION test.mjs

@@ -2332,6 +2332,9 @@ static void sql3_lgbm_predictfortable_step(
 // SQLMATH_FUNC sql3_stdev_func - start
 // Window again 2026-12-31: inverse removes its row at once, so NULL rows and
 // frames ending k FOLLOWING are right, unlike the pre-2026-12-18 version.
+// REVIEWED 2026-12-31, KEPT: a row far larger than the rest leaves rounding
+// error of about its square * 1e-16 in vxx after it exits, an infinite one
+// leaves NULL; exact needs a buffered frame. README warns.
 typedef struct AggStdev {
     double mxx;                 // x-mean
     double nnn;                 // number of elements

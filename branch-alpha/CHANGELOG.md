@@ -8,6 +8,10 @@
 - sqlmath - Breaking: dbTableImportAsync(), python db_table_import() with no mode read csv, was json; asset_sqlmath_external_rollup.js renamed .mjs.
 - sqlmath - Import xlsx, xls, xlsb, ods in dbTableImportAsync(); csvFromListofList(), csvToListofList() take mode csv, json, tsv, xlsx.
 - sqlmath - Bugfix: a bad addon argument crashed node; dbExecAsync returns REAL bit-exact.
+- sqlmath - Bugfix: python bound 1.0 as integer, np.float64 as text; node bound an invalid date as text 'null'.
+- sqlmath - Bugfix: worker.terminate() and out of memory crashed; STDEV() NULLs.
+- sqlmath - Large json results take linear time, 550 MB in 3 s, was over 45 s.
+- ci - Drop prebuilt Intel Mac wheel; README fixes; sqlite glue -782 lines.
 - jslint - Allow destructuring defaults on any target; warn 'aa.hasOwnProperty(bb)', '(aa?.[0]) = bb', 'new Aa?.()'.
 
 # v2026.11.29

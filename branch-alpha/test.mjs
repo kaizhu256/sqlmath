@@ -804,11 +804,14 @@ SELECT * FROM testDbExecAsync2;
         "test dbOpenAsync handling-behavior"
     ), async function test_dbOpenAsync() {
         // test auto-finalization handling-behavior
+        // force gc, else ~1 in 20 runs end with this pending 2026-12-31
+        const timerInterval = setInterval(globalThis.gc, 50);
         await new Promise(function (resolve) {
             dbOpenAsync({
                 afterFinalization: resolve
             });
         });
+        clearInterval(timerInterval);
         // test null-case handling-behavior
         await dbOpenAsync({});
     });
